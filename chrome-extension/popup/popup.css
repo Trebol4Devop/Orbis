@@ -1,0 +1,256 @@
+:root {
+    --bg-dark: #0f1013;
+    --card-bg: rgba(23, 24, 28, 0.7);
+    --text-primary: #f5f5f7;
+    --text-secondary: #a1a1aa;
+    --accent-blue: #0a84ff;
+    --accent-green: #30d158;
+    --accent-orange: #ff9f0a;
+    --accent-red: #ff453a;
+    --border-color: rgba(255, 255, 255, 0.1);
+    --glass: rgba(18, 19, 24, 0.65);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    width: 380px;
+    font-family: -apple-system, "SF Pro Text", "SF Pro Display", "Segoe UI", sans-serif;
+    color: var(--text-primary);
+    background: #1e1e1e; /* Color base fallback */
+    background: radial-gradient(circle at top right, rgba(10, 132, 255, 0.15), transparent 300px),
+                radial-gradient(circle at bottom left, rgba(48, 209, 88, 0.1), transparent 300px),
+                var(--bg-dark);
+    padding: 16px;
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    display: grid;
+    gap: 12px;
+}
+
+.hero {
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--glass);
+    backdrop-filter: blur(16px) saturate(180%);
+    padding: 16px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.hero-title {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--text-primary);
+}
+
+.hero-subtitle {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    margin-top: 4px;
+}
+
+.panel {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 14px;
+    backdrop-filter: blur(16px) saturate(180%);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.panel h3 {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+}
+
+.check-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+input[type="checkbox"] {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    position: relative;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+input[type="checkbox"]:checked {
+    background: var(--accent-blue);
+    border-color: var(--accent-blue);
+}
+
+input[type="checkbox"]:checked::after {
+    content: '';
+    position: absolute;
+    width: 4px;
+    height: 8px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    left: 5px;
+    top: 1px;
+}
+
+.control-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+button {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    border-radius: 8px;
+    padding: 8px;
+    font-weight: 500;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+button:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--text-secondary);
+}
+
+button.full-width {
+    grid-column: 1 / -1;
+}
+
+#disableBoth {
+    color: var(--accent-red);
+    background: rgba(255, 69, 58, 0.08);
+    border-color: rgba(255, 69, 58, 0.25);
+}
+
+#disableBoth:hover {
+    background: rgba(255, 69, 58, 0.15);
+    border-color: rgba(255, 69, 58, 0.4);
+}
+
+.status-box {
+    display: grid;
+    gap: 10px;
+}
+
+.status-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+}
+
+.status-badge {
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+.status-badge.on {
+    background: rgba(48, 209, 88, 0.15);
+    color: var(--accent-green);
+    border: 1px solid rgba(48, 209, 88, 0.3);
+}
+
+.status-badge.off {
+    background: rgba(255, 69, 58, 0.15);
+    color: var(--accent-red);
+    border: 1px solid rgba(255, 69, 58, 0.3);
+}
+
+.status-badge.unknown {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+}
+
+.shortcuts {
+    display: grid;
+    gap: 8px;
+}
+
+.shortcut {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+}
+
+.key {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+}
+
+input[type="text"], input[type="password"] {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-primary);
+    padding: 8px 12px;
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+input[type="text"]:focus, input[type="password"]:focus {
+    border-color: var(--accent-blue);
+}
+
+#saveUEDICredentials {
+    background: var(--accent-blue);
+    color: white;
+    border: none;
+    margin-bottom: 8px;
+}
+
+#saveUEDICredentials:hover {
+    background: #007aff; /* Apple Blue solid */
+}
+
+#clearUEDICredentials {
+    background: transparent;
+    color: var(--accent-red);
+    border-color: rgba(255, 69, 58, 0.3);
+}
+
+#clearUEDICredentials:hover {
+    background: rgba(255, 69, 58, 0.1);
+}
+
+#uediStatus {
+    text-align: center;
+    margin-top: 8px;
+    font-size: 0.75rem;
+    min-height: 14px;
+}

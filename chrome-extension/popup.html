@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevSchedule Controls</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="popup/popup.css">
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <div class="hero-title">DevSchedule Extension</div>
+            <p class="hero-subtitle">Control inteligente de Meet y acceso UEDI</p>
+        </div>
+
+        <div class="panel">
+            <h3>Configuración</h3>
+            <label class="check-row">
+                <input type="checkbox" id="enableExtension" checked>
+                <span>Extensión activa</span>
+            </label>
+            <label class="check-row">
+                <input type="checkbox" id="autoDisableAudio" checked>
+                <span>Desactivar micrófono automáticamente</span>
+            </label>
+            <label class="check-row">
+                <input type="checkbox" id="autoDisableVideo" checked>
+                <span>Desactivar cámara automáticamente</span>
+            </label>
+        </div>
+
+        <div class="panel">
+            <h3>Controles</h3>
+            <div class="control-grid">
+            <button id="toggleAudio">Micrófono</button>
+            <button id="toggleVideo">Cámara</button>
+            <button id="disableBoth" class="full-width">Desactivar ambos</button>
+            </div>
+        </div>
+
+        <div class="panel status-box">
+            <h3>Estado en vivo</h3>
+            <div class="status-item">
+                <span>Micrófono:</span>
+                <span class="status-badge unknown" id="audioStatus">-</span>
+            </div>
+            <div class="status-item">
+                <span>Cámara:</span>
+                <span class="status-badge unknown" id="videoStatus">-</span>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>Atajos</h3>
+            <div class="shortcuts">
+            <div class="shortcut">
+                <span>Micrófono</span>
+                <span class="key">Ctrl+D</span>
+            </div>
+            <div class="shortcut">
+                <span>Cámara</span>
+                <span class="key">Ctrl+E</span>
+            </div>
+            <div class="shortcut">
+                <span>Ambos</span>
+                <span class="key">Ctrl+Shift+D</span>
+            </div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>Credenciales UEDI</h3>
+            <label class="check-row">
+                <input type="checkbox" id="autoLoginUEDI" checked>
+                <span>Autologin UEDI activado</span>
+            </label>
+            <div>
+                <input type="text" id="uediUsername" placeholder="Usuario">
+                <input type="password" id="uediPassword" placeholder="Contraseña">
+                <button id="saveUEDICredentials" class="full-width">Guardar credenciales</button>
+                <button id="clearUEDICredentials" class="full-width">Limpiar</button>
+            </div>
+            <div id="uediStatus"></div>
+        </div>
+    </div>
+
+    <script type="module" src="popup/popup.js"></script>
+</body>
+</html>
