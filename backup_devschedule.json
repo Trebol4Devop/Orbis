@@ -1,0 +1,79 @@
+[
+  {
+    "id": 0,
+    "name": "Portal Ingeniería (UEDi)",
+    "platform": "Moodle",
+    "url": "https://auth.ingenieria.usac.edu.gt/auth/realms/fiusac-general/protocol/openid-connect/auth?client_id=cliente-uedi2025&response_type=code&redirect_uri=https%3A%2F%2Fuedi.ingenieria.usac.edu.gt%2Fcampus%2Fadmin%2Foauth2callback.php&state=%2Fauth%2Foauth2%2Flogin.php%3Fwantsurl%26sesskey%3DYJz6iUCdLU%26id%3D1&scope=openid%20profile%20email%20datos-ingenieria",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "startTime": "00:00",
+    "endTime": "23:59"
+  },
+  {
+    "id": 1780337245652,
+    "name": "Analisis y Diseño de Sistemas 1",
+    "platform": "Google Meet",
+    "url": "https://meet.google.com/bse-dzai-vne?pli=1&authuser=1",
+    "startTime": "19:00",
+    "endTime": "21:00",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "id": 1780337347329,
+    "name": "Sistemas de Bases de Datos 2",
+    "platform": "Google Meet",
+    "url": "https://meet.google.com/twz-wayh-ans?pli=1&authuser=1",
+    "startTime": "15:00",
+    "endTime": "17:00",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "id": 1780337420736,
+    "name": "Lab Analisis y Diseño de Sistemas 1",
+    "platform": "Google Meet",
+    "url": "https://meet.google.com/cdv-mpur-sig?pli=1&authuser=1",
+    "startTime": "13:00",
+    "endTime": "15:00",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "id": 1780337511175,
+    "name": "Lab Sistemas de Bases de Datos 2",
+    "platform": "Google Meet",
+    "url": "https://meet.google.com/zpo-nuwb-kxu?pli=1&authuser=1",
+    "startTime": "17:00",
+    "endTime": "19:00",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  }
+]

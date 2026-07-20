@@ -1,0 +1,77 @@
+{
+  "manifest_version": 3,
+  "name": "DevSchedule Auto Audio/Video Control",
+  "version": "1.6",
+  "description": "Desactiva audio/video automáticamente, sincroniza transcripciones, hace autologin y extrae tareas de UEDI.",
+  "icons": {
+    "16": "icons/book-16.png",
+    "32": "icons/book-32.png",
+    "48": "icons/book-48.png",
+    "128": "icons/book-128.png"
+  },
+  "permissions": [
+    "scripting",
+    "activeTab",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://meet.google.com/*",
+    "https://auth.ingenieria.usac.edu.gt/*",
+    "https://uedi.ingenieria.usac.edu.gt/*",
+    "https://*.ingenieria.usac.edu.gt/*",
+    "https://*.atlassian.net/*",
+    "https://*.atlassian.com/*",
+    "https://*/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+
+  "background": {
+    "service_worker": "background/index.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://meet.google.com/*"],
+      "js": [
+        "content/state.js",
+        "content/dom.js",
+        "content/actions.js",
+        "content/messages.js",
+        "content/bootstrap.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://auth.ingenieria.usac.edu.gt/*", 
+        "https://uedi.ingenieria.usac.edu.gt/*"
+      ],
+      "js": ["uedi-autologin.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://uedi.ingenieria.usac.edu.gt/*"
+      ],
+      "js": ["content/scraper.js"]
+    },
+    {
+      "matches": [
+        "http://localhost/*", 
+        "http://127.0.0.1/*"
+      ],
+      "js": ["content/dashboard-bridge.js"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "DevSchedule Controls",
+    "default_icon": {
+      "16": "icons/book-16.png",
+      "32": "icons/book-32.png",
+      "48": "icons/book-48.png",
+      "128": "icons/book-128.png"
+    }
+  }
+}
