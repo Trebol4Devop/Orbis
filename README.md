@@ -34,7 +34,7 @@ Orbis opera de forma local, sin base de datos externa ni dependencias de npm.
 Requisitos: [Node.js 18 o superior](https://nodejs.org/) y un navegador basado en Chromium para la extensión.
 
 ```bash
-git clone https://github.com/0520Jose/Orbis.git
+git clone https://github.com/trebol4devop/Orbis.git
 cd Orbis
 npm start
 ```

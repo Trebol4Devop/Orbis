@@ -16,12 +16,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/0520Jose/Orbis.git"
+    "url": "https://github.com/trebol4devop/Orbis.git"
   },
   "bugs": {
-    "url": "https://github.com/0520Jose/Orbis/issues"
+    "url": "https://github.com/trebol4devop/Orbis/issues"
   },
-  "homepage": "https://github.com/0520Jose/Orbis#readme",
+  "homepage": "https://github.com/trebol4devop/Orbis#readme",
   "keywords": [
     "students",
     "study-dashboard",
