@@ -1,6 +1,6 @@
 {
   "name": "orbis",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "description": "Espacio de estudio todo-en-uno para estudiantes: horario de clases, tareas, calendario, Pomodoro, apuntes con transcripción en vivo y extensión para Google Meet.",
   "license": "MIT",
   "private": true,
