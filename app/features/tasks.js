@@ -385,7 +385,7 @@ function addTodo(text, subject = "", priority = "normal", skipDuplicateCheck = f
 
 function updateSubjectFilter() {
     const subjects = [...new Set(state.tasks.map((t) => t.subject).filter((s) => s))];
-    filterSubject.innerHTML = '<option value="">Todas materias</option>';
+    filterSubject.innerHTML = '<option value="">Materia</option>';
     subjects.forEach((subject) => {
         const option = document.createElement("option");
         option.value = subject;

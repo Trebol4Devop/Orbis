@@ -1145,6 +1145,8 @@ button:active {
     display: flex;
     gap: 0.55rem;
     flex-wrap: wrap;
+    min-width: 0;
+    max-width: 100%;
 }
 
 .sleek-select {
@@ -1158,6 +1160,7 @@ button:active {
     border: none;
     min-height: var(--control-md);
     min-width: 136px;
+    max-width: 220px;
     padding: 0 2.55rem 0 1rem;
     border-radius: var(--radius-md);
     font-family: inherit;
@@ -1167,7 +1170,14 @@ button:active {
     color: var(--text-primary);
     cursor: pointer;
     box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#filter-subject {
+    max-width: 240px;
 }
 
 .sleek-select:hover {
@@ -3194,10 +3204,21 @@ button:active {
         gap: 0.45rem;
     }
 
-    .sleek-select {
+    .dropdown-group {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #filter-subject {
+        grid-column: 1 / -1;
+    }
+
+    .sleek-select,
+    #filter-subject {
         width: 100%;
         min-width: 0;
-        padding: 0.48rem 0.5rem;
+        max-width: 100%;
+        padding: 0 2.2rem 0 0.75rem;
+        background-position: right 0.65rem center;
     }
 
     .stat-grid {
