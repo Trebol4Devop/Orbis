@@ -398,15 +398,11 @@ export function initNotes() {
     const refreshMainStatus = (status) => {
         lastConnectedStatus = Boolean(status?.connected);
         if (lastConnectedStatus) {
-            setAutoStatusPill("NotebookLM conectado · Auto-resumen activo", "is-connected");
+            setAutoStatusPill("Conectado", "is-connected");
         } else {
-            setAutoStatusPill("Auto-resumen activo · Conectar NotebookLM", "");
+            setAutoStatusPill("Sin conectar", "");
         }
     };
-
-    autoStatusPill?.addEventListener("click", () => {
-        document.getElementById("menu-api-btn")?.click();
-    });
 
     initNotebookLMConfig(refreshMainStatus);
 
@@ -688,7 +684,7 @@ export function initNotes() {
                 setAutoStatusPill(`Subido sin IA: ${aiError.message.slice(0, 55)}`, "is-error");
                 customAlert(`Se subió la transcripción a NotebookLM, pero falló el resumen con IA:\n\n${aiError.message}`);
             } else {
-                setAutoStatusPill("NotebookLM conectado · Auto-resumen activo", "is-connected");
+                setAutoStatusPill("Conectado", "is-connected");
             }
             notify(
                 "Enviado a NotebookLM",
