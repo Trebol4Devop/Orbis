@@ -8,7 +8,7 @@
 ## Ejecución local
 
 ```bash
-git clone https://github.com/0520Jose/Orbis.git
+git clone https://github.com/trebol4devop/Orbis.git
 cd Orbis
 npm start
 ```
