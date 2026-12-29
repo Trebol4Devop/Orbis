@@ -399,7 +399,7 @@ summary:focus-visible {
     min-height: 0;
     border-radius: 15px;
     background: var(--window-body-bg);
-    border: 1px solid var(--outline-active);
+    border: none;
     overflow: hidden;
     animation: windowIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
