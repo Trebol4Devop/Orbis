@@ -1,4 +1,8 @@
 /* Tokens de diseño */
+html {
+    font-size: 112.5%;
+}
+
 :root {
     --font-sans: "Google Sans Flex", "Google Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -24,9 +28,9 @@
     --radius-xl: 20px;
     --radius-pill: 999px;
 
-    --control-sm: 36px;
-    --control-md: 40px;
-    --control-lg: 46px;
+    --control-sm: 42px;
+    --control-md: 46px;
+    --control-lg: 52px;
 
     --shell-bg: #ececec;
     --bg-dark: #e4e4e4;
@@ -154,9 +158,9 @@ summary:focus-visible {
 
 /* Barra lateral */
 .app-bar {
-    width: 66px;
+    width: 76px;
     flex-shrink: 0;
-    padding: 14px 0;
+    padding: 16px 0;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -178,8 +182,8 @@ summary:focus-visible {
 
 .bar-logo {
     position: relative;
-    width: 42px;
-    height: 42px;
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
     border: none;
     background: transparent;
@@ -192,14 +196,19 @@ summary:focus-visible {
     transition: background 0.18s ease, color 0.18s ease;
 }
 
+.bar-logo svg {
+    width: 24px;
+    height: 24px;
+}
+
 .bar-logo:hover {
     background: var(--card-bg);
     color: var(--text-primary);
 }
 
 .bar-logo.dock-item.active {
-    width: 42px;
-    height: 42px;
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
     background: var(--accent-blue);
     color: var(--accent-on);
@@ -223,8 +232,8 @@ summary:focus-visible {
 .bar-icon-btn,
 .bar-status-icon {
     position: relative;
-    width: 38px;
-    height: 38px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
     border: none;
     background: transparent;
@@ -232,7 +241,7 @@ summary:focus-visible {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.12rem;
+    font-size: 1.2rem;
 }
 
 .bar-icon-btn {
@@ -686,9 +695,9 @@ button:active {
 }
 
 .day-dot {
-    width: 28px;
-    height: 28px;
-    border-radius: 7px;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -914,14 +923,14 @@ button:active {
     background: var(--soft-surface);
     border: none;
     color: var(--text-primary);
-    width: 42px;
-    height: 42px;
-    border-radius: 12px;
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.1rem;
+    font-size: 1.2rem;
 }
 
 .controls button:hover {
@@ -1529,7 +1538,7 @@ button:active {
     display: flex;
     flex-direction: column;
     gap: 1.35rem;
-    width: 310px;
+    width: 344px;
     background: var(--card-bg);
     border-radius: 20px;
     padding: 1.85rem 1.7rem;
@@ -1678,8 +1687,8 @@ button:active {
 /* Navegación de secciones */
 .dock-item {
     position: relative;
-    width: 38px;
-    height: 38px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
     background: transparent;
     border: none;
@@ -1687,7 +1696,7 @@ button:active {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.15rem;
+    font-size: 1.22rem;
     cursor: pointer;
     transition: width 0.2s cubic-bezier(0.2, 0.9, 0.2, 1), height 0.2s cubic-bezier(0.2, 0.9, 0.2, 1), background 0.18s ease, color 0.18s ease, border-radius 0.2s ease;
 }
@@ -1698,7 +1707,7 @@ button:active {
 }
 
 .dock-item.active {
-    height: 50px;
+    height: 56px;
     border-radius: var(--radius-pill);
     background: var(--accent-blue);
     color: var(--accent-on);
@@ -1733,10 +1742,10 @@ button:active {
     box-shadow: var(--shadow-md);
 }
 
-.modal-sm { width: min(400px, 94vw); }
-.modal-md { width: min(520px, 94vw); }
-.modal-lg { width: min(580px, 94vw); }
-.analytics-content { width: min(660px, 94vw); }
+.modal-sm { width: min(440px, 94vw); }
+.modal-md { width: min(560px, 94vw); }
+.modal-lg { width: min(630px, 94vw); }
+.analytics-content { width: min(720px, 94vw); }
 
 .modal-header-flex {
     display: flex;
@@ -1852,12 +1861,12 @@ button:active {
 }
 
 .input-group input[type="time"] {
-    width: 152px;
+    width: 174px;
     font-variant-numeric: tabular-nums;
 }
 
 .input-group input[type="date"] {
-    width: 210px;
+    width: 236px;
     font-variant-numeric: tabular-nums;
 }
 
@@ -2525,8 +2534,8 @@ button:active {
 }
 
 .orbis-switch-track {
-    width: 42px;
-    height: 24px;
+    width: 48px;
+    height: 28px;
     border-radius: 999px;
     background: var(--soft-surface);
     box-shadow: inset 0 0 0 1px var(--border-color);
@@ -2539,8 +2548,8 @@ button:active {
     position: absolute;
     top: 3px;
     left: 3px;
-    width: 18px;
-    height: 18px;
+    width: 22px;
+    height: 22px;
     border-radius: 50%;
     background: var(--text-secondary);
     transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.2, 1), background 0.2s ease;
@@ -2552,7 +2561,7 @@ button:active {
 }
 
 .orbis-switch input:checked + .orbis-switch-track::after {
-    transform: translateX(18px);
+    transform: translateX(20px);
     background: var(--accent-on);
 }
 
@@ -2985,6 +2994,10 @@ button:active {
 }
 
 @media (max-width: 640px) {
+    html {
+        font-size: 106.25%;
+    }
+
     .app-shell {
         flex-direction: column;
     }
@@ -3014,6 +3027,17 @@ button:active {
     .bar-logo.dock-item.active {
         width: 34px;
         height: 34px;
+    }
+
+    .bar-logo svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .bar-icon-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 1.05rem;
     }
 
     .bar-top {
