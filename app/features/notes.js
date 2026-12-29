@@ -31,6 +31,9 @@ async function fetchWithRetry(url, options, maxRetries = 5) {
         const errorMessage = data.error?.message || "Error en la API";
 
         if (response.status === 401 || response.status === 403 || errorMessage.toLowerCase().includes("authentication")) {
+            if (errorMessage.toLowerCase().includes("billing")) {
+                throw new Error("El proyecto de Google Cloud requiere facturación habilitada: " + errorMessage);
+            }
             throw new Error("Problema de autenticación. Verifica tu API Key: " + errorMessage);
         }
 
@@ -52,35 +55,19 @@ async function fetchWithRetry(url, options, maxRetries = 5) {
 }
 
 async function callAIForSummary(apiKey, promptText) {
-    if (apiKey.startsWith("AQ.")) {
-        const models = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"];
-        let lastErr = null;
-        for (const model of models) {
-            try {
-                const data = await fetchWithRetry(`${getLocalApiBase()}/api/ai/vertex`, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                        apiKey,
-                        model,
-                        contents: [{ role: "user", parts: [{ text: promptText }] }]
-                    })
-                });
-                const text = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
-                if (!text.trim()) throw new Error(`${model} devolvió una respuesta vacía.`);
-                return text.trim();
-            } catch (err) {
-                lastErr = err;
-                if (err.message.includes("autenticación")) throw err;
-            }
-        }
-        throw lastErr || new Error("No se pudo generar el resumen con Vertex AI.");
-    }
+    const geminiModels = [
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash",
+        "gemini-flash-lite-latest",
+        "gemini-flash-latest",
+        "gemini-2.5-flash"
+    ];
 
-    if (apiKey.startsWith("AIza")) {
-        const models = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"];
+    if (apiKey.startsWith("AIza") || apiKey.startsWith("AQ.")) {
         let lastErr = null;
-        for (const model of models) {
+
+        // Intentar primero con Google AI Studio (funciona también con claves AQ. sin facturación).
+        for (const model of geminiModels) {
             try {
                 const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
                 const data = await fetchWithRetry(url, {
@@ -95,9 +82,34 @@ async function callAIForSummary(apiKey, promptText) {
                 return text.trim();
             } catch (err) {
                 lastErr = err;
-                if (err.message.includes("autenticación")) throw err;
+                if (err.message.includes("autenticación")) break;
             }
         }
+
+        // Respaldo a Vertex AI únicamente para claves AQ. vinculadas a proyectos con facturación.
+        if (apiKey.startsWith("AQ.")) {
+            for (const model of geminiModels) {
+                try {
+                    const data = await fetchWithRetry(`${getLocalApiBase()}/api/ai/vertex`, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            apiKey,
+                            model,
+                            contents: [{ role: "user", parts: [{ text: promptText }] }]
+                        })
+                    });
+                    const text = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
+                    if (!text.trim()) throw new Error(`${model} devolvió una respuesta vacía.`);
+                    return text.trim();
+                } catch (err) {
+                    lastErr = err;
+                    if (err.message.includes("autenticación") || err.message.includes("facturación")) throw err;
+                }
+            }
+            throw lastErr || new Error("No se pudo generar el resumen con Gemini.");
+        }
+
         throw lastErr || new Error("No se pudo generar el resumen con Gemini.");
     }
 

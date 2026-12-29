@@ -516,7 +516,7 @@ const server = http.createServer(async (req, res) => {
                 return;
             }
 
-            const model = (body.model || "gemini-2.5-flash").replace(/[^a-zA-Z0-9._-]/g, "");
+            const model = (body.model || "gemini-3.5-flash-lite").replace(/[^a-zA-Z0-9._-]/g, "");
             const payloadStr = JSON.stringify({ contents });
             const url = `https://aiplatform.googleapis.com/v1/publishers/google/models/${model}:generateContent`;
 
