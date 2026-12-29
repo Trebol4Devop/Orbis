@@ -112,7 +112,8 @@ Orbis/
 
 ## Configuración opcional
 
-- **Datos de ejemplo:** importa [examples/schedule.example.json](examples/schedule.example.json) desde **Editar → Importar**.
+- **Guía integrada:** el botón de ayuda en la barra lateral resume cómo funciona cada sección.
+- **Datos de ejemplo:** consulta la estructura JSON en [examples/schedule.example.json](examples/schedule.example.json).
 - **Puerto y host:** consulta [.env.example](.env.example). El servidor escucha por defecto en `127.0.0.1`.
 - **IA y NotebookLM:** revisa [docs/notebooklm-setup.md](docs/notebooklm-setup.md).
 

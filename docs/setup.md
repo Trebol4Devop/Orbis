@@ -30,9 +30,7 @@ Para configuración persistente, copia [.env.example](../.env.example) a `.env`.
 
 ## Horario de ejemplo
 
-1. Abre Orbis en `http://localhost:5500`.
-2. En la barra lateral selecciona **Editar → Importar**.
-3. Elige [examples/schedule.example.json](../examples/schedule.example.json).
+Consulta la estructura JSON de referencia en [examples/schedule.example.json](../examples/schedule.example.json). Dentro de la aplicación, el botón de **Ayuda** en la barra lateral muestra las instrucciones de cada sección.
 
 ## Verificación
 
