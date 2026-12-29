@@ -33,21 +33,29 @@ Orbis opera de forma local, sin base de datos externa ni dependencias de npm.
 
 ## Capturas
 
-| Resumen | Clases |
-| :---: | :---: |
-| ![Resumen](assets/screenshots/resumen.png) | ![Clases](assets/screenshots/clases.png) |
+### Resumen
+![Resumen](assets/screenshots/resumen.png)
 
-| Tareas | Calendario |
-| :---: | :---: |
-| ![Tareas](assets/screenshots/tareas.png) | ![Calendario](assets/screenshots/calendario.png) |
+### Clases
+![Clases](assets/screenshots/clases.png)
 
-| Notas y visor Markdown | Pomodoro |
-| :---: | :---: |
-| ![Notas](assets/screenshots/notas.png) | ![Pomodoro](assets/screenshots/pomodoro.png) |
+### Tareas
+![Tareas](assets/screenshots/tareas.png)
 
-| Temporizadores | Apariencia |
-| :---: | :---: |
-| ![Temporizadores](assets/screenshots/temporizadores.png) | ![Apariencia](assets/screenshots/apariencia.png) |
+### Calendario
+![Calendario](assets/screenshots/calendario.png)
+
+### Notas y visor Markdown
+![Notas](assets/screenshots/notas.png)
+
+### Pomodoro
+![Pomodoro](assets/screenshots/pomodoro.png)
+
+### Temporizadores
+![Temporizadores](assets/screenshots/temporizadores.png)
+
+### Apariencia
+![Apariencia](assets/screenshots/apariencia.png)
 
 ---
 
