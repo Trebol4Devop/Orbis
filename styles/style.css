@@ -310,8 +310,7 @@ html[data-theme="light"] body.has-wallpaper .summary-date {
     transition: background 0.16s ease, color 0.16s ease;
 }
 
-.bar-icon-btn:hover,
-.menu-dropdown.open > .bar-icon-btn {
+.bar-icon-btn:hover {
     background: var(--hover-surface);
     color: var(--text-primary);
 }
@@ -374,70 +373,6 @@ html[data-theme="light"] body.has-wallpaper .summary-date {
 .dock-item[data-label]:hover::before {
     opacity: 1;
     transform: translateY(-50%) translateX(0);
-}
-
-.menu-dropdown.open > .bar-icon-btn::before {
-    opacity: 0;
-}
-
-/* Dropdown de Editar saliendo hacia la derecha */
-.menu-dropdown {
-    position: relative;
-}
-
-.menu-dropdown-panel {
-    display: flex;
-    position: absolute;
-    left: calc(100% + 22px);
-    bottom: -4px;
-    min-width: 196px;
-    padding: 8px;
-    border-radius: 18px;
-    border: none;
-    background: var(--menu-panel-bg);
-    box-shadow: var(--shadow-float);
-    flex-direction: column;
-    gap: 4px;
-    z-index: 2500;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transform: translateX(-16px) scale(0.96);
-    transform-origin: left bottom;
-    transition: opacity var(--dur-exit) var(--ease-exit), transform var(--dur-exit) var(--ease-exit), visibility var(--dur-exit);
-}
-
-.menu-dropdown.open > .menu-dropdown-panel {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transform: translateX(0) scale(1);
-    transition: opacity var(--dur-enter) var(--ease-enter), transform var(--dur-enter) var(--ease-enter), visibility 0s;
-}
-
-.menu-dropdown-item {
-    width: 100%;
-    border: none;
-    background: transparent;
-    color: var(--text-primary);
-    font-family: inherit;
-    font-size: var(--fs-base);
-    font-weight: 500;
-    min-height: var(--control-sm);
-    padding: 0.6rem 0.9rem;
-    border-radius: 12px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 0.65rem;
-    text-align: left;
-    white-space: nowrap;
-    transition: background 0.14s ease, color 0.14s ease;
-}
-
-.menu-dropdown-item:hover {
-    background: var(--accent-blue);
-    color: var(--accent-on);
 }
 
 /* Ventana principal */
@@ -2414,6 +2349,52 @@ button:active {
     display: none;
 }
 
+/* Ayuda e instrucciones */
+.info-content {
+    gap: 1rem;
+    max-height: 86dvh;
+}
+
+.info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    overflow-y: auto;
+    min-height: 0;
+    flex: 1;
+    overscroll-behavior: contain;
+}
+
+.info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    background: var(--input-bg);
+    border-radius: 14px;
+    padding: 0.85rem 1rem;
+}
+
+.info-item i {
+    font-size: 1.25rem;
+    color: var(--accent-blue);
+    margin-top: 0.12rem;
+    flex-shrink: 0;
+}
+
+.info-item strong {
+    display: block;
+    font-size: var(--fs-base);
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.2rem;
+}
+
+.info-item p {
+    font-size: var(--fs-sm);
+    line-height: 1.5;
+    color: var(--text-secondary);
+}
+
 #class-notes {
     flex: 1;
     background: var(--soft-surface);
@@ -4075,15 +4056,6 @@ button:active {
 
     .bar-status {
         padding: 4px;
-    }
-
-    .menu-dropdown-panel {
-        left: auto;
-        right: 0;
-        bottom: calc(100% + 12px);
-        border-radius: 18px;
-        transform: translateY(16px) scale(0.96);
-        transform-origin: right bottom;
     }
 
     .bar-icon-btn[data-label]::before,

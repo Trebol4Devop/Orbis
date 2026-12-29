@@ -419,50 +419,6 @@ function setupClassModalControls() {
     });
 }
 
-function setupBackupControls() {
-    const fileImport = document.getElementById("file-import");
-
-    document.getElementById("btn-export-json")?.addEventListener("click", () => {
-        const dataStr = JSON.stringify(state.classes, null, 2);
-        const blob = new Blob([dataStr], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "backup_orbis.json";
-        a.click();
-        URL.revokeObjectURL(url);
-    });
-
-    document.getElementById("btn-import-json")?.addEventListener("click", () => {
-        fileImport?.click();
-    });
-
-    fileImport?.addEventListener("change", (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-
-        const reader = new FileReader();
-        reader.onload = function onLoad(event) {
-            try {
-                const importedData = JSON.parse(event.target.result);
-                if (Array.isArray(importedData)) {
-                    state.classes = importedData;
-                    saveClasses();
-                    renderClasses();
-                    updateClock();
-                    customAlert("Copia de seguridad restaurada.");
-                } else {
-                    customAlert("Error: formato de datos inválido.");
-                }
-            } catch {
-                customAlert("Error: no se pudo leer el archivo JSON.");
-            }
-            fileImport.value = "";
-        };
-        reader.readAsText(file);
-    });
-}
-
 function normalizeClassName(name) {
     return (name || "")
         .toLowerCase()
@@ -610,7 +566,6 @@ function mergeScrapedClasses(scrapedClasses) {
 export function initClasses() {
     requestNotificationPermission();
     setupClassModalControls();
-    setupBackupControls();
     setupExtraTimeModalControls();
 
     const toggleSwitch = document.getElementById("toggle-auto-sync-portal") || document.getElementById("toggle-auto-sync-usac");

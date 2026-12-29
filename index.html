@@ -7,7 +7,7 @@
     <title>Orbis</title>
     <link rel="icon" type="image/svg+xml" href="assets/icons/orbis-logo.svg?v=2">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon.png?v=2">
-    <link rel="stylesheet" href="styles/style.css?v=31">
+    <link rel="stylesheet" href="styles/style.css?v=32">
     <link rel="stylesheet" type="text/css" href="assets/icons/phosphor/src/regular/style.css">
     <link rel="stylesheet" type="text/css" href="assets/icons/phosphor/src/fill/style.css">
     <link rel="stylesheet" type="text/css" href="assets/icons/phosphor/src/bold/style.css">
@@ -40,14 +40,7 @@
             <div class="bar-bottom">
                 <div class="bar-pill bar-tools">
                     <button class="bar-icon-btn" id="menu-api-btn" type="button" data-label="API" aria-label="API" title="API"><i class="ph-bold ph-key"></i></button>
-                    <div class="menu-dropdown" id="menu-edit-dropdown">
-                        <button class="bar-icon-btn" id="menu-edit-btn" type="button" data-label="Editar" aria-label="Editar" title="Editar" aria-haspopup="true" aria-expanded="false"><i class="ph-bold ph-sliders-horizontal"></i></button>
-                        <div class="menu-dropdown-panel" id="menu-edit-panel" role="menu">
-                            <button id="btn-export-json" class="menu-dropdown-item" type="button"><i class="ph-bold ph-download-simple"></i> Exportar</button>
-                            <button id="btn-import-json" class="menu-dropdown-item" type="button"><i class="ph-bold ph-upload-simple"></i> Importar</button>
-                        </div>
-                    </div>
-                    <input type="file" id="file-import" accept=".json" style="display: none;">
+                    <button class="bar-icon-btn" id="menu-info-btn" type="button" data-label="Ayuda" aria-label="Instrucciones de uso" title="Ayuda"><i class="ph-bold ph-info" aria-hidden="true"></i></button>
                 </div>
 
                 <div class="bar-pill bar-clock">
@@ -734,6 +727,79 @@
         </div>
     </div>
 
+    <div id="info-modal" class="modal" data-drawer="left">
+        <div class="modal-content modal-md info-content">
+            <div class="info-list">
+                <div class="info-item">
+                    <i class="ph-bold ph-compass" aria-hidden="true"></i>
+                    <div>
+                        <strong>Resumen</strong>
+                        <p>Pulsa el logotipo de Orbis en la parte superior para ver la clase activa o próxima, Pomodoro, tareas pendientes y tiempo registrado.</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="ph-fill ph-video-camera" aria-hidden="true"></i>
+                    <div>
+                        <strong>Clases</strong>
+                        <p>Crea, edita o elimina clases con horario y días. Añade tiempo extra desde cada tarjeta y usa el interruptor superior para sincronizar tareas desde el portal.</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="ph-fill ph-kanban" aria-hidden="true"></i>
+                    <div>
+                        <strong>Tareas</strong>
+                        <p>Añade tareas manualmente o desde capturas. Filtra por estado (Hoy, Vencidas, Pendientes o Completadas), prioridad o materia. Pulsa cualquier tarjeta para editar todos sus campos o arrástrala al calendario.</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="ph-fill ph-calendar-blank" aria-hidden="true"></i>
+                    <div>
+                        <strong>Calendario</strong>
+                        <p>Consulta las entregas del mes y arrastra tareas entre días. En móvil se muestran barras de color según prioridad.</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="ph-fill ph-notepad" aria-hidden="true"></i>
+                    <div>
+                        <strong>Notas</strong>
+                        <p>Recibe transcripciones de Google Meet y escribe o lee apuntes en Markdown. Los botones de solo icono permiten alternar edición y vista previa, copiar, descargar .md, guardar o abrir el historial y borrar.</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="ph-fill ph-hourglass-high" aria-hidden="true"></i>
+                    <div>
+                        <strong>Pomodoro</strong>
+                        <p>Ajusta los minutos de trabajo y descanso. Al completar un bloque, pulsa Aceptar para registrar el tiempo y continuar.</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="ph-fill ph-timer" aria-hidden="true"></i>
+                    <div>
+                        <strong>Temporizadores</strong>
+                        <p>Pulsa una tarjeta para expandirla y Escape o clic fuera para volver. El icono de lápiz permite renombrar la categoría o fijar una meta diaria.</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="ph-bold ph-key" aria-hidden="true"></i>
+                    <div>
+                        <strong>API y NotebookLM</strong>
+                        <p>Guarda tu API Key de IA (AIza, AQ., gsk_ o sk-or-) en el botón de llave; permanece en el navegador. Las credenciales OAuth de NotebookLM se configuran en el archivo .env local.</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="ph-bold ph-palette" aria-hidden="true"></i>
+                    <div>
+                        <strong>Apariencia</strong>
+                        <p>Desde el icono de paleta puedes elegir tema claro, oscuro o del sistema, cambiar la tipografía y cargar un fondo de pantalla local con control de atenuación.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="btn-info-close" class="btn-cancel" type="button">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
     <script>
         const apiModal = document.getElementById('api-config-modal');
         const apiBtn = document.getElementById('menu-api-btn');
@@ -777,6 +843,6 @@
             }
         }
     </script>
-    <script type="module" src="app/main.js?v=7"></script>
+    <script type="module" src="app/main.js?v=8"></script>
 </body>
 </html>
