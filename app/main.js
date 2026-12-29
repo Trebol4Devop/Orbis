@@ -4,7 +4,7 @@ import { initTimers } from "./features/timers.js";
 import { initTasks } from "./features/tasks.js";
 import { initPomodoro } from "./features/pomodoro.js";
 import { initNavigation } from "./features/navigation.js";
-import { initNotes } from "./features/notes.js?v=2";
+import { initNotes } from "./features/notes.js?v=3";
 import { initSummary } from "./features/summary.js";
 import { initCustomSelects } from "./core/custom-select.js";
 
