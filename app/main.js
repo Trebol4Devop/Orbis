@@ -35,6 +35,10 @@ function initThemeToggle() {
 
     const applyTheme = (theme) => {
         document.documentElement.setAttribute("data-theme", theme);
+        const themeMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeMeta) {
+            themeMeta.setAttribute("content", theme === "dark" ? "#0e0e0e" : "#ececec");
+        }
         if (icon) {
             if (theme === "dark") {
                 icon.classList.remove("ph-moon");

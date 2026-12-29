@@ -51,9 +51,9 @@ Este documento establece los parámetros visuales, escalas, componentes y reglas
 | `--hover-surface` | `#dedede` | Estado hover |
 | `--text-primary` | `#1a1a1a` | Texto principal |
 | `--text-secondary` | `#5c5c5c` | Texto secundario |
-| `--accent-green` | `#3c7a52` | Éxito y estado conectado |
-| `--accent-orange` | `#c47d24` | Advertencia y prioridad media |
-| `--accent-red` | `#b54d48` | Error, eliminación y prioridad alta |
+| `--accent-green` | `#2a623f` | Éxito y estado conectado |
+| `--accent-orange` | `#945b0e` | Advertencia y prioridad media |
+| `--accent-red` | `#9f3935` | Error, eliminación y prioridad alta |
 
 ---
 

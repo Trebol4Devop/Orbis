@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ececec">
     <title>Orbis</title>
     <link rel="icon" type="image/svg+xml" href="assets/icons/orbis-logo.svg?v=1">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon.png?v=2">
@@ -135,31 +136,31 @@
             <div class="todo-section">
                 <div class="todo-creation-dock">
                     <div class="input-wrapper">
-                        <i class="ph-bold ph-plus-circle"></i>
-                        <input type="text" id="new-todo" placeholder="Nueva tarea...">
+                        <i class="ph-bold ph-plus-circle" aria-hidden="true"></i>
+                        <input type="text" id="new-todo" placeholder="Nueva tarea…" aria-label="Nueva tarea" autocomplete="off">
                     </div>
-                    <button id="btn-upload-screenshot" class="icon-action-btn" type="button"><i class="ph-bold ph-scan"></i> Desde captura</button>
-                    <button id="add-todo-btn" class="btn-action-primary" type="button"><i class="ph-bold ph-plus"></i> Añadir</button>
+                    <button id="btn-upload-screenshot" class="icon-action-btn" type="button"><i class="ph-bold ph-scan" aria-hidden="true"></i> Desde captura</button>
+                    <button id="add-todo-btn" class="btn-action-primary" type="button"><i class="ph-bold ph-plus" aria-hidden="true"></i> Añadir</button>
                 </div>
                 <input type="file" id="screenshot-input" accept="image/*" style="display: none;">
                 <div class="filters-container sleek-filters">
                     <div class="search-bar">
-                        <i class="ph-bold ph-magnifying-glass"></i>
-                        <input type="text" id="search-input" placeholder="Buscar...">
+                        <i class="ph-bold ph-magnifying-glass" aria-hidden="true"></i>
+                        <input type="text" id="search-input" placeholder="Buscar…" aria-label="Buscar tareas" autocomplete="off">
                     </div>
                     <div class="dropdown-group">
-                        <select id="filter-status" class="sleek-select">
+                        <select id="filter-status" class="sleek-select" aria-label="Filtrar por estado">
                             <option value="">Todos</option>
                             <option value="pending">Pendientes</option>
                             <option value="completed">Completadas</option>
                         </select>
-                        <select id="filter-priority" class="sleek-select">
+                        <select id="filter-priority" class="sleek-select" aria-label="Filtrar por prioridad">
                             <option value="">Prioridad</option>
                             <option value="alta">Alta</option>
                             <option value="media">Media</option>
                             <option value="normal">Normal</option>
                         </select>
-                        <select id="filter-subject" class="sleek-select">
+                        <select id="filter-subject" class="sleek-select" aria-label="Filtrar por materia">
                             <option value="">Materia</option>
                         </select>
                     </div>
@@ -172,9 +173,9 @@
             <div class="view-hero calendar-hero">
                 <h2>Calendario</h2>
                 <div class="calendar-header">
-                    <button id="btn-prev-month" class="btn-calendar-nav" type="button" aria-label="Mes anterior"><i class="ph-bold ph-caret-left"></i></button>
-                    <h3 id="calendar-month-year">...</h3>
-                    <button id="btn-next-month" class="btn-calendar-nav" type="button" aria-label="Mes siguiente"><i class="ph-bold ph-caret-right"></i></button>
+                    <button id="btn-prev-month" class="btn-calendar-nav" type="button" aria-label="Mes anterior"><i class="ph-bold ph-caret-left" aria-hidden="true"></i></button>
+                    <h3 id="calendar-month-year">…</h3>
+                    <button id="btn-next-month" class="btn-calendar-nav" type="button" aria-label="Mes siguiente"><i class="ph-bold ph-caret-right" aria-hidden="true"></i></button>
                 </div>
             </div>
             <div class="calendar-container">
@@ -185,7 +186,7 @@
                     <div class="weekday">Mié</div>
                     <div class="weekday">Jue</div>
                     <div class="weekday">Vie</div>
-                    <div class="weekday">Sab</div>
+                    <div class="weekday">Sáb</div>
                 </div>
                 <div id="calendar-grid" class="calendar-grid"></div>
             </div>
@@ -199,7 +200,7 @@
                 <div class="pomodoro-container">
                     <div class="pomodoro-display">
                         <div class="pomodoro-timer">
-                            <h1 id="pomodoro-time">25:00</h1>
+                            <div id="pomodoro-time" class="pomodoro-time-value">25:00</div>
                             <p id="pomodoro-status">Tiempo de trabajo</p>
                         </div>
                         <div class="pomodoro-progress">
@@ -214,12 +215,12 @@
                     </div>
                     <div class="pomodoro-settings">
                         <label class="pill-group">
-                            <span>Trabajo (min)</span>
-                            <input type="number" id="pomodoro-work-time" value="25" min="1">
+                            <span>Trabajo · min</span>
+                            <input type="number" id="pomodoro-work-time" value="25" min="1" aria-label="Minutos de trabajo">
                         </label>
                         <label class="pill-group">
-                            <span>Descanso (min)</span>
-                            <input type="number" id="pomodoro-break-time" value="5" min="1">
+                            <span>Descanso · min</span>
+                            <input type="number" id="pomodoro-break-time" value="5" min="1" aria-label="Minutos de descanso">
                         </label>
                     </div>
                 </div>
@@ -267,16 +268,16 @@
                         <h3><i class="ph-fill ph-waveform"></i> Transcripción</h3>
                         <button id="btn-clear-transcript" class="btn-icon-ghost" type="button" title="Borrar transcripción" aria-label="Borrar transcripción"><i class="ph-bold ph-trash"></i></button>
                     </div>
-                    <div id="live-transcript" class="transcript-box">
-                        <p class="waiting-text">Esperando llamada en Google Meet...</p>
+                    <div id="live-transcript" class="transcript-box" aria-live="polite">
+                        <p class="waiting-text">Esperando llamada en Google Meet…</p>
                     </div>
                 </div>
                 <div class="manual-notes-panel">
                     <div class="panel-header">
-                        <h3><i class="ph-fill ph-pencil-simple"></i> Apuntes</h3>
-                        <button id="btn-clear-notes" class="btn-icon-ghost" type="button" title="Borrar apuntes" aria-label="Borrar apuntes"><i class="ph-bold ph-trash"></i></button>
+                        <h3><i class="ph-fill ph-pencil-simple" aria-hidden="true"></i> Apuntes</h3>
+                        <button id="btn-clear-notes" class="btn-icon-ghost" type="button" title="Borrar apuntes" aria-label="Borrar apuntes"><i class="ph-bold ph-trash" aria-hidden="true"></i></button>
                     </div>
-                    <textarea id="class-notes" placeholder="Escribe tus apuntes..."></textarea>
+                    <textarea id="class-notes" placeholder="Escribe tus apuntes…" aria-label="Apuntes de clase"></textarea>
                 </div>
             </div>
         </section>
@@ -353,15 +354,15 @@
             <div class="form-grid">
                 <div class="input-group full-width">
                     <label for="inp-name">Nombre</label>
-                    <input type="text" id="inp-name" placeholder="Nombre de la clase">
+                    <input type="text" id="inp-name" placeholder="Nombre de la clase" autocomplete="off">
                 </div>
                 <div class="input-group">
                     <label for="inp-platform">Plataforma</label>
-                    <input type="text" id="inp-platform" placeholder="Google Meet">
+                    <input type="text" id="inp-platform" placeholder="Google Meet" autocomplete="off">
                 </div>
                 <div class="input-group">
                     <label for="inp-url">URL</label>
-                    <input type="text" id="inp-url" placeholder="https://...">
+                    <input type="url" id="inp-url" placeholder="https://…" autocomplete="off" spellcheck="false">
                 </div>
                 <div class="input-group">
                     <label for="inp-start">Inicio</label>
@@ -488,8 +489,8 @@
             </div>
             <p id="custom-prompt-text" class="modal-body-text"></p>
             <div class="input-group full-width" style="margin-bottom: 14px;">
-                <input id="custom-prompt-input" type="text">
-                <select id="custom-prompt-select" style="display: none;"></select>
+                <input id="custom-prompt-input" type="text" aria-label="Valor" autocomplete="off">
+                <select id="custom-prompt-select" aria-label="Seleccionar opción" style="display: none;"></select>
             </div>
             <div class="modal-footer">
                 <button id="btn-prompt-cancel" class="btn-cancel" type="button">Cancelar</button>
@@ -570,7 +571,7 @@
             </div>
 
             <div class="input-group full-width">
-                <label for="inp-custom-extra">Personalizado (min)</label>
+                <label for="inp-custom-extra">Personalizado · min</label>
                 <div class="inline-input-row">
                     <input type="number" id="inp-custom-extra" placeholder="25" min="1" max="300">
                     <button id="btn-add-custom-extra" class="btn-save" type="button">Añadir</button>
