@@ -25,7 +25,8 @@
                 </span>
 
                 <nav class="bar-pill bar-workspaces" aria-label="Secciones">
-                    <button class="dock-item active" type="button" data-dock-target="view-clases" data-label="Clases" aria-label="Clases" title="Clases"><i class="ph-fill ph-video-camera"></i></button>
+                    <button class="dock-item active" type="button" data-dock-target="view-resumen" data-label="Resumen" aria-label="Resumen" title="Resumen"><i class="ph-fill ph-squares-four"></i></button>
+                    <button class="dock-item" type="button" data-dock-target="view-clases" data-label="Clases" aria-label="Clases" title="Clases"><i class="ph-fill ph-video-camera"></i></button>
                     <button class="dock-item" type="button" data-dock-target="view-tiempos" data-label="Temporizadores" aria-label="Temporizadores" title="Temporizadores"><i class="ph-fill ph-timer"></i></button>
                     <button class="dock-item" type="button" data-dock-target="view-tareas" data-label="Tareas" aria-label="Tareas" title="Tareas"><i class="ph-fill ph-kanban"></i></button>
                     <button class="dock-item" type="button" data-dock-target="view-calendario" data-label="Calendario" aria-label="Calendario" title="Calendario"><i class="ph-fill ph-calendar-blank"></i></button>
@@ -64,7 +65,70 @@
         <div class="app-workspace">
             <div class="app-window">
                 <main class="main-content">
-        <section id="view-clases" class="view active">
+        <section id="view-resumen" class="view active">
+            <div class="view-hero">
+                <h2>Resumen</h2>
+                <span id="summary-date" class="summary-date"></span>
+            </div>
+            <div class="summary-layout">
+                <article class="summary-card summary-card-featured">
+                    <div class="summary-featured-main">
+                        <div class="summary-card-label">Clase</div>
+                        <h3 id="summary-class-title" class="summary-class-title">Sin clases pendientes hoy</h3>
+                        <p id="summary-class-meta" class="summary-meta">Cargando horario…</p>
+                    </div>
+                    <div class="summary-featured-side">
+                        <div id="summary-class-timer" class="summary-big-time">00:00</div>
+                        <div id="summary-class-timer-label" class="summary-meta">Hora actual</div>
+                    </div>
+                    <div class="summary-featured-footer">
+                        <div class="summary-progress">
+                            <div id="summary-class-bar" class="summary-progress-bar"></div>
+                        </div>
+                        <button id="summary-class-action" class="btn-action-primary" type="button">Ver clases</button>
+                    </div>
+                </article>
+
+                <div class="summary-grid">
+                    <article class="summary-card">
+                        <div class="summary-card-head">
+                            <h3>Pomodoro</h3>
+                        </div>
+                        <div id="summary-pomo-time" class="summary-metric">25:00</div>
+                        <p id="summary-pomo-mode" class="summary-meta">Listo para trabajar</p>
+                        <div class="summary-progress">
+                            <div id="summary-pomo-bar" class="summary-progress-bar"></div>
+                        </div>
+                        <p id="summary-pomo-worked" class="summary-footnote">Acumulado: 0m</p>
+                        <button class="btn-secondary btn-full summary-card-cta" type="button" data-summary-nav="view-pomodoro">Ir a Pomodoro</button>
+                    </article>
+
+                    <article class="summary-card">
+                        <div class="summary-card-head">
+                            <h3>Tareas pendientes</h3>
+                            <span id="summary-tasks-count" class="summary-count">0</span>
+                        </div>
+                        <ul id="summary-tasks-list" class="summary-task-list"></ul>
+                        <button class="btn-secondary btn-full summary-card-cta" type="button" data-summary-nav="view-tareas">Ir a tareas</button>
+                    </article>
+
+                    <article class="summary-card">
+                        <div class="summary-card-head">
+                            <h3>Apuntes y tiempos</h3>
+                            <button class="btn-ghost" type="button" data-summary-nav="view-tiempos">Tiempos</button>
+                        </div>
+                        <div id="summary-timers-total" class="summary-metric">0m</div>
+                        <p class="summary-meta">Tiempo registrado</p>
+                        <div class="summary-divider"></div>
+                        <p id="summary-notes-status" class="summary-footnote">Sin apuntes guardados</p>
+                        <p id="summary-transcript-status" class="summary-footnote">Sin transcripción activa</p>
+                        <button class="btn-secondary btn-full summary-card-cta" type="button" data-summary-nav="view-notas">Abrir notas</button>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-clases" class="view">
             <div class="view-hero">
                 <h2>Clases</h2>
                 <div class="hero-actions">
@@ -364,13 +428,17 @@
                     <label for="inp-url">URL</label>
                     <input type="url" id="inp-url" placeholder="https://…" autocomplete="off" spellcheck="false">
                 </div>
-                <div class="input-group">
-                    <label for="inp-start">Inicio</label>
-                    <input type="time" id="inp-start" required>
-                </div>
-                <div class="input-group">
-                    <label for="inp-end">Fin</label>
-                    <input type="time" id="inp-end" required>
+                <div class="input-group full-width">
+                    <div class="time-range-row">
+                        <div class="input-group time-field">
+                            <label for="inp-start">Inicio</label>
+                            <input type="time" id="inp-start" required>
+                        </div>
+                        <div class="input-group time-field">
+                            <label for="inp-end">Fin</label>
+                            <input type="time" id="inp-end" required>
+                        </div>
+                    </div>
                 </div>
                 <div class="input-group full-width">
                     <label>Días</label>
