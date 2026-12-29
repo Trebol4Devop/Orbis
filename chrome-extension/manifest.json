@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "DevSchedule Auto Audio/Video Control",
+  "name": "Orbis",
   "version": "1.6",
   "description": "Desactiva audio/video automáticamente, sincroniza transcripciones, hace autologin y extrae tareas de UEDI.",
   "icons": {
@@ -20,8 +20,6 @@
     "https://auth.ingenieria.usac.edu.gt/*",
     "https://uedi.ingenieria.usac.edu.gt/*",
     "https://*.ingenieria.usac.edu.gt/*",
-    "https://*.atlassian.net/*",
-    "https://*.atlassian.com/*",
     "https://*/*",
     "http://localhost/*",
     "http://127.0.0.1/*"
@@ -58,6 +56,13 @@
     },
     {
       "matches": [
+        "https://dashboardacademico.ingenieria.usac.edu.gt/cursos-en-linea*",
+        "https://infoestudiantes.ingenieria.usac.edu.gt/horarioCursosAsignados*"
+      ],
+      "js": ["content/courses-scraper.js"]
+    },
+    {
+      "matches": [
         "http://localhost/*", 
         "http://127.0.0.1/*"
       ],
@@ -66,7 +71,7 @@
   ],
   "action": {
     "default_popup": "popup.html",
-    "default_title": "DevSchedule Controls",
+    "default_title": "Orbis",
     "default_icon": {
       "16": "icons/book-16.png",
       "32": "icons/book-32.png",

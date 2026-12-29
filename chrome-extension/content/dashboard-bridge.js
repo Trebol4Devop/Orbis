@@ -1,22 +1,7 @@
 window.addEventListener("message", (event) => {
     if (event.data?.from === "devschedule-dashboard") {
         const type = event.data?.data?.type;
-        if (type === "FETCH_JIRA_TASKS") {
-            console.log("[Bridge] Mensaje recibido del Dashboard (Jira), enviando al Background...", event.data.data);
-            try {
-                chrome.runtime.sendMessage(event.data.data, (response) => {
-                    if (chrome.runtime.lastError) {
-                        console.warn("[Bridge] Error en FETCH_JIRA_TASKS:", chrome.runtime.lastError);
-                        return;
-                    }
-                    console.log("[Bridge] Respuesta recibida del Background (Jira), devolviendo al Dashboard...", response);
-                    window.postMessage({ from: "devschedule-ext", data: { type: "JIRA_TASKS_RESULT", response } }, "*");
-                });
-            } catch (error) {
-                console.error("[Bridge] Exception en FETCH_JIRA_TASKS:", error);
-                alert("La conexión con la extensión se perdió (probablemente se actualizó). Por favor, recarga esta página (F5).");
-            }
-        } else if (type === "GET_TRANSCRIPT") {
+        if (type === "GET_TRANSCRIPT") {
             console.log("[Bridge] Solicitando GET_TRANSCRIPT al Background...");
             try {
                 chrome.runtime.sendMessage(event.data.data, (response) => {
@@ -33,7 +18,13 @@ window.addEventListener("message", (event) => {
                 });
             } catch (error) {
                 console.error("[Bridge] Exception en GET_TRANSCRIPT:", error);
-                alert("La conexión con la extensión se perdió al actualizar. Por favor, recarga el Dashboard (F5).");
+                window.postMessage({
+                    from: "devschedule-ext",
+                    data: {
+                        type: "EXTENSION_DISCONNECTED",
+                        message: "La conexión con la extensión se perdió al actualizar. Recarga la página (F5)."
+                    }
+                }, "*");
             }
         } else if (type === "CLEAR_TRANSCRIPT") {
             console.log("[Bridge] Enviando CLEAR_TRANSCRIPT al Background...");
@@ -41,7 +32,13 @@ window.addEventListener("message", (event) => {
                 chrome.runtime.sendMessage(event.data.data);
             } catch (error) {
                 console.error("[Bridge] Exception en CLEAR_TRANSCRIPT:", error);
-                alert("La conexión con la extensión se perdió al actualizar. Por favor, recarga el Dashboard (F5).");
+                window.postMessage({
+                    from: "devschedule-ext",
+                    data: {
+                        type: "EXTENSION_DISCONNECTED",
+                        message: "La conexión con la extensión se perdió al actualizar. Recarga la página (F5)."
+                    }
+                }, "*");
             }
         } else if (type === "ADD_EXTRA_TIME") {
             console.log("[Bridge] Enviando ADD_EXTRA_TIME al Background...", event.data.data);
@@ -49,6 +46,45 @@ window.addEventListener("message", (event) => {
                 chrome.runtime.sendMessage(event.data.data);
             } catch (error) {
                 console.error("[Bridge] Exception en ADD_EXTRA_TIME:", error);
+            }
+        } else if (type === "GET_SCRAPED_CLASSES") {
+            try {
+                chrome.runtime.sendMessage(event.data.data, (response) => {
+                    if (chrome.runtime.lastError || !response) return;
+                    window.postMessage({ from: "devschedule-ext", data: response }, "*");
+                });
+            } catch (error) {
+                console.error("[Bridge] Exception en GET_SCRAPED_CLASSES:", error);
+            }
+        } else if (type === "GET_SCRAPED_TASKS") {
+            try {
+                chrome.runtime.sendMessage(event.data.data, (response) => {
+                    if (chrome.runtime.lastError || !response) return;
+                    window.postMessage({ from: "devschedule-ext", data: response }, "*");
+                });
+            } catch (error) {
+                console.error("[Bridge] Exception en GET_SCRAPED_TASKS:", error);
+            }
+        } else if (type === "GET_PENDING_CALL_ENDED") {
+            try {
+                chrome.runtime.sendMessage(event.data.data, (response) => {
+                    if (chrome.runtime.lastError || !response) return;
+                    window.postMessage({ from: "devschedule-ext", data: response }, "*");
+                });
+            } catch (error) {
+                console.error("[Bridge] Exception en GET_PENDING_CALL_ENDED:", error);
+            }
+        } else if (type === "ACK_PENDING_CALL_ENDED") {
+            try {
+                chrome.runtime.sendMessage(event.data.data);
+            } catch (error) {
+                console.error("[Bridge] Exception en ACK_PENDING_CALL_ENDED:", error);
+            }
+        } else if (type === "TRIGGER_AUTO_SCRAPE_USAC") {
+            try {
+                chrome.runtime.sendMessage(event.data.data);
+            } catch (error) {
+                console.error("[Bridge] Exception en TRIGGER_AUTO_SCRAPE_USAC:", error);
             }
         }
     }
@@ -58,7 +94,7 @@ try {
     console.log("[Bridge] Registrando runtime.onMessage listener...");
     chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         console.log("[Bridge] Mensaje recibido desde Background:", message);
-        if (message.type === "NEW_TRANSCRIPT_LINE" || message.type === "NEW_SCRAPED_TASKS") {
+        if (message.type === "NEW_TRANSCRIPT_LINE" || message.type === "NEW_SCRAPED_TASKS" || message.type === "MEET_CALL_ENDED" || message.type === "NEW_SCRAPED_CLASSES" || message.type === "USAC_SYNC_STATUS") {
             console.log("[Bridge] Reenviando mensaje al Dashboard window via postMessage");
             window.postMessage({ from: "devschedule-ext", data: message }, "*");
         }

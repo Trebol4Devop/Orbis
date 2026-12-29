@@ -1,14 +1,14 @@
 :root {
-    --bg-dark: #0f1013;
-    --card-bg: rgba(23, 24, 28, 0.7);
-    --text-primary: #f5f5f7;
-    --text-secondary: #a1a1aa;
-    --accent-blue: #0a84ff;
-    --accent-green: #30d158;
-    --accent-orange: #ff9f0a;
-    --accent-red: #ff453a;
-    --border-color: rgba(255, 255, 255, 0.1);
-    --glass: rgba(18, 19, 24, 0.65);
+    --bg-dark: #0e0e0e;
+    --card-bg: #191919;
+    --surface-elevated: #262626;
+    --text-primary: #e6e6e6;
+    --text-secondary: #ababab;
+    --accent: #e6e6e6;
+    --accent-ink: #131313;
+    --accent-green: #b5ccba;
+    --accent-red: #d98883;
+    --border-color: rgba(255, 255, 255, 0.08);
 }
 
 * {
@@ -19,12 +19,9 @@
 
 body {
     width: 380px;
-    font-family: -apple-system, "SF Pro Text", "SF Pro Display", "Segoe UI", sans-serif;
+    font-family: "Inter", -apple-system, "Segoe UI", sans-serif;
     color: var(--text-primary);
-    background: #1e1e1e; /* Color base fallback */
-    background: radial-gradient(circle at top right, rgba(10, 132, 255, 0.15), transparent 300px),
-                radial-gradient(circle at bottom left, rgba(48, 209, 88, 0.1), transparent 300px),
-                var(--bg-dark);
+    background: var(--bg-dark);
     padding: 16px;
     -webkit-font-smoothing: antialiased;
 }
@@ -37,11 +34,17 @@ body {
 .hero {
     border: 1px solid var(--border-color);
     border-radius: 12px;
-    background: var(--glass);
-    backdrop-filter: blur(16px) saturate(180%);
+    background: var(--card-bg);
     padding: 16px;
     text-align: center;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.hero-brand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--text-primary);
 }
 
 .hero-title {
@@ -61,8 +64,6 @@ body {
     border: 1px solid var(--border-color);
     border-radius: 12px;
     padding: 14px;
-    backdrop-filter: blur(16px) saturate(180%);
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 }
 
 .panel h3 {
@@ -95,8 +96,8 @@ input[type="checkbox"] {
 }
 
 input[type="checkbox"]:checked {
-    background: var(--accent-blue);
-    border-color: var(--accent-blue);
+    background: var(--accent);
+    border-color: var(--accent);
 }
 
 input[type="checkbox"]:checked::after {
@@ -104,7 +105,7 @@ input[type="checkbox"]:checked::after {
     position: absolute;
     width: 4px;
     height: 8px;
-    border: solid white;
+    border: solid var(--accent-ink);
     border-width: 0 2px 2px 0;
     transform: rotate(45deg);
     left: 5px;
@@ -141,13 +142,13 @@ button.full-width {
 
 #disableBoth {
     color: var(--accent-red);
-    background: rgba(255, 69, 58, 0.08);
-    border-color: rgba(255, 69, 58, 0.25);
+    background: rgba(217, 136, 131, 0.08);
+    border-color: rgba(217, 136, 131, 0.25);
 }
 
 #disableBoth:hover {
-    background: rgba(255, 69, 58, 0.15);
-    border-color: rgba(255, 69, 58, 0.4);
+    background: rgba(217, 136, 131, 0.16);
+    border-color: rgba(217, 136, 131, 0.45);
 }
 
 .status-box {
@@ -170,15 +171,15 @@ button.full-width {
 }
 
 .status-badge.on {
-    background: rgba(48, 209, 88, 0.15);
+    background: rgba(181, 204, 186, 0.14);
     color: var(--accent-green);
-    border: 1px solid rgba(48, 209, 88, 0.3);
+    border: 1px solid rgba(181, 204, 186, 0.3);
 }
 
 .status-badge.off {
-    background: rgba(255, 69, 58, 0.15);
+    background: rgba(217, 136, 131, 0.14);
     color: var(--accent-red);
-    border: 1px solid rgba(255, 69, 58, 0.3);
+    border: 1px solid rgba(217, 136, 131, 0.3);
 }
 
 .status-badge.unknown {
@@ -224,28 +225,29 @@ input[type="text"], input[type="password"] {
 }
 
 input[type="text"]:focus, input[type="password"]:focus {
-    border-color: var(--accent-blue);
+    border-color: var(--accent);
 }
 
 #saveUEDICredentials {
-    background: var(--accent-blue);
-    color: white;
+    background: var(--accent);
+    color: var(--accent-ink);
     border: none;
+    font-weight: 600;
     margin-bottom: 8px;
 }
 
 #saveUEDICredentials:hover {
-    background: #007aff; /* Apple Blue solid */
+    background: #ffffff;
 }
 
 #clearUEDICredentials {
     background: transparent;
     color: var(--accent-red);
-    border-color: rgba(255, 69, 58, 0.3);
+    border-color: rgba(217, 136, 131, 0.3);
 }
 
 #clearUEDICredentials:hover {
-    background: rgba(255, 69, 58, 0.1);
+    background: rgba(217, 136, 131, 0.1);
 }
 
 #uediStatus {

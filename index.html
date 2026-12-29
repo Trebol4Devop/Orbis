@@ -3,333 +3,312 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DevSchedule</title>
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon.png">
+    <title>Orbis</title>
+    <link rel="icon" type="image/svg+xml" href="assets/icons/orbis-logo.svg?v=1">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon.png?v=2">
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
-    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/style.css?v=7">
     <link rel="stylesheet" type="text/css" href="assets/icons/phosphor/src/regular/style.css">
     <link rel="stylesheet" type="text/css" href="assets/icons/phosphor/src/fill/style.css">
     <link rel="stylesheet" type="text/css" href="assets/icons/phosphor/src/bold/style.css">
 </head>
 <body>
-    <div class="menubar">
-        <div class="menubar-left">
-            <span class="menu-app"><i class="ph-fill ph-apple-logo"></i> DevSchedule</span>
-            <button class="menu-item" id="menu-api-btn">API</button>
-            <button class="menu-item">Archivo</button>
-            <button class="menu-item">Editar</button>
-            <button class="menu-item">Ver</button>
-            <button class="menu-item">Ventana</button>
-            <button class="menu-item">Ayuda</button>
-        </div>
-        <div class="menubar-right">
-            <button id="btn-theme-toggle" class="menu-item theme-toggle">
-                <i class="ph-bold ph-moon"></i><span class="theme-label">Modo oscuro</span>
-            </button>
-            <span class="menu-status"><i class="ph-bold ph-wifi-high"></i></span>
-            <span class="menu-status"><i class="ph-bold ph-battery-high"></i></span>
-            <span class="menu-time" id="menubar-time">09:41</span>
-        </div>
-    </div>
+    <div class="caelestia-shell">
+        <aside class="caelestia-bar" aria-label="Navegación principal">
+            <div class="bar-top">
+                <span class="bar-logo" title="Orbis" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="8"></circle>
+                        <path d="M12 4a8 8 0 0 0 0 16 5 5 0 0 1 0-16Z" fill="currentColor" stroke="none"></path>
+                        <circle cx="17.5" cy="6.5" r="1.4" fill="currentColor" stroke="none"></circle>
+                    </svg>
+                </span>
 
-    <div class="desktop">
-        <div class="window window-finder">
-            <div class="window-titlebar">
-                <div class="traffic-lights">
-                    <span class="traffic close"></span>
-                    <span class="traffic minimize"></span>
-                    <span class="traffic zoom"></span>
+                <nav class="bar-pill bar-workspaces" aria-label="Secciones">
+                    <button class="dock-item active" type="button" data-dock-target="view-clases" data-label="Clases" aria-label="Clases" title="Clases"><i class="ph-fill ph-video-camera"></i></button>
+                    <button class="dock-item" type="button" data-dock-target="view-tiempos" data-label="Temporizadores" aria-label="Temporizadores" title="Temporizadores"><i class="ph-fill ph-timer"></i></button>
+                    <button class="dock-item" type="button" data-dock-target="view-tareas" data-label="Tareas" aria-label="Tareas" title="Tareas"><i class="ph-fill ph-kanban"></i></button>
+                    <button class="dock-item" type="button" data-dock-target="view-calendario" data-label="Calendario" aria-label="Calendario" title="Calendario"><i class="ph-fill ph-calendar-blank"></i></button>
+                    <button class="dock-item" type="button" data-dock-target="view-pomodoro" data-label="Pomodoro" aria-label="Pomodoro" title="Pomodoro"><i class="ph-fill ph-hourglass-high"></i></button>
+                    <button class="dock-item" type="button" data-dock-target="view-notas" data-label="Notas" aria-label="Notas" title="Notas"><i class="ph-fill ph-notepad"></i></button>
+                </nav>
+            </div>
+
+            <div class="bar-spacer"></div>
+
+            <div class="bar-bottom">
+                <div class="bar-pill bar-tools">
+                    <button class="bar-icon-btn" id="menu-api-btn" type="button" data-label="API" aria-label="API" title="API"><i class="ph-bold ph-key"></i></button>
+                    <div class="menu-dropdown" id="menu-edit-dropdown">
+                        <button class="bar-icon-btn" id="menu-edit-btn" type="button" data-label="Editar" aria-label="Editar" title="Editar" aria-haspopup="true" aria-expanded="false"><i class="ph-bold ph-sliders-horizontal"></i></button>
+                        <div class="menu-dropdown-panel" id="menu-edit-panel" role="menu">
+                            <button id="btn-export-json" class="menu-dropdown-item" type="button"><i class="ph-bold ph-download-simple"></i> Exportar</button>
+                            <button id="btn-import-json" class="menu-dropdown-item" type="button"><i class="ph-bold ph-upload-simple"></i> Importar</button>
+                        </div>
+                    </div>
+                    <input type="file" id="file-import" accept=".json" style="display: none;">
                 </div>
-                <div class="window-title">DevSchedule</div>
-                <div class="window-toolbar">
-                    <div class="toolbar-pill"><i class="ph-bold ph-magnifying-glass"></i><span>Buscar</span></div>
+
+                <div class="bar-pill bar-clock">
+                    <span class="menu-time" id="menubar-time"><span class="clock-hour">09</span><span class="clock-minute">41</span></span>
+                </div>
+
+                <div class="bar-pill bar-status">
+                    <button id="btn-theme-toggle" class="bar-icon-btn theme-toggle" type="button" data-label="Tema" aria-label="Cambiar tema" title="Cambiar tema">
+                        <i class="ph-bold ph-moon"></i>
+                    </button>
+                    <span class="bar-status-icon" aria-hidden="true"><i class="ph-bold ph-wifi-high"></i></span>
+                    <span class="bar-status-icon" aria-hidden="true"><i class="ph-bold ph-battery-high"></i></span>
                 </div>
             </div>
-            <div class="window-body">
-                <aside class="finder-sidebar">
-                    <div class="sidebar-section">
-                        <div class="sidebar-title">Secciones</div>
-                        <ul class="nav-links">
-                            <li><button class="nav-btn active" data-target="view-clases"><i class="ph-fill ph-video-camera"></i> Clases</button></li>
-                            <li><button class="nav-btn" data-target="view-tiempos"><i class="ph-fill ph-timer"></i> Temporizadores</button></li>
-                            <li><button class="nav-btn" data-target="view-tareas"><i class="ph-fill ph-kanban"></i> Tareas</button></li>
-                            <li><button class="nav-btn" data-target="view-calendario"><i class="ph-fill ph-calendar-blank"></i> Calendario</button></li>
-                            <li><button class="nav-btn" data-target="view-pomodoro"><i class="ph-fill ph-hourglass-high"></i> Pomodoro</button></li>
-                            <li><button class="nav-btn" data-target="view-notas"><i class="ph-fill ph-notepad"></i> Notas con IA</button></li>
-                        </ul>
-                    </div>
-                    <div class="sidebar-section">
-                        <div class="sidebar-title">Datos</div>
-                        <div class="backup-section">
-                            <button id="btn-export-json" class="nav-btn"><i class="ph-bold ph-download-simple"></i> Exportar</button>
-                            <button id="btn-import-json" class="nav-btn"><i class="ph-bold ph-upload-simple"></i> Importar</button>
-                            <input type="file" id="file-import" accept=".json" style="display: none;">
-                        </div>
-                    </div>
-                </aside>
+        </aside>
 
+        <div class="hypr-workspace">
+            <div class="hypr-window">
                 <main class="main-content">
-                    <section id="view-clases" class="view active">
-                        <div class="view-hero">
-                            <div class="hero-titles">
-                                <h2>Mis Clases Virtuales</h2>
-                            </div>
-                            <button id="btn-add-class" class="btn-action-primary"><i class="ph-bold ph-plus"></i> Nueva Clase</button>
-                        </div>
-                        <div class="container">
-                            <div id="grid"></div>
-                        </div>
-                    </section>
+        <section id="view-clases" class="view active">
+            <div class="view-hero">
+                <h2>Clases</h2>
+                <div class="hero-actions">
+                    <label class="orbis-switch" id="wrap-auto-sync-usac" title="Sincronización automática USAC">
+                        <input type="checkbox" id="toggle-auto-sync-usac" aria-label="Sincronización automática USAC">
+                        <span class="orbis-switch-track"></span>
+                    </label>
+                    <button id="btn-add-class" class="btn-action-primary" type="button"><i class="ph-bold ph-plus"></i> Nueva clase</button>
+                </div>
+            </div>
+            <div id="grid"></div>
+        </section>
 
-                    <section id="view-tiempos" class="view">
-                        <div class="view-hero">
-                            <div class="hero-titles">
-                                <h2>Temporizadores</h2>
-                            </div>
+        <section id="view-tiempos" class="view">
+            <div class="view-hero">
+                <h2>Temporizadores</h2>
+            </div>
+            <div class="tracker-section">
+                <div class="timers">
+                    <div class="timer-card" data-type="estudio">
+                        <button class="btn-close-timer" type="button" aria-label="Cerrar"><i class="ph-bold ph-x"></i></button>
+                        <h3>Estudio</h3>
+                        <div class="time-display">00:00:00</div>
+                        <div class="controls">
+                            <button class="btn-start" type="button" aria-label="Iniciar"><i class="ph-fill ph-play"></i></button>
+                            <button class="btn-pause" type="button" aria-label="Pausar"><i class="ph-fill ph-pause"></i></button>
+                            <button class="btn-reset" type="button" aria-label="Reiniciar"><i class="ph-fill ph-stop"></i></button>
                         </div>
-                        <div class="tracker-section">
-                            <div class="timers">
-                                <div class="timer-card" data-type="estudio">
-                                    <button class="btn-close-timer"><i class="ph-bold ph-x"></i></button>
-                                    <h3>Estudio</h3>
-                                    <div class="time-display">00:00:00</div>
-                                    <div class="controls">
-                                        <button class="btn-start"><i class="ph-fill ph-play"></i></button>
-                                        <button class="btn-pause"><i class="ph-fill ph-pause"></i></button>
-                                        <button class="btn-reset"><i class="ph-fill ph-stop"></i></button>
-                                    </div>
-                                </div>
-                                <div class="timer-card" data-type="trabajo">
-                                    <button class="btn-close-timer"><i class="ph-bold ph-x"></i></button>
-                                    <h3>Trabajo</h3>
-                                    <div class="time-display">00:00:00</div>
-                                    <div class="controls">
-                                        <button class="btn-start"><i class="ph-fill ph-play"></i></button>
-                                        <button class="btn-pause"><i class="ph-fill ph-pause"></i></button>
-                                        <button class="btn-reset"><i class="ph-fill ph-stop"></i></button>
-                                    </div>
-                                </div>
-                                <div class="timer-card" data-type="ejercicio">
-                                    <button class="btn-close-timer"><i class="ph-bold ph-x"></i></button>
-                                    <h3>Ejercicio</h3>
-                                    <div class="time-display">00:00:00</div>
-                                    <div class="controls">
-                                        <button class="btn-start"><i class="ph-fill ph-play"></i></button>
-                                        <button class="btn-pause"><i class="ph-fill ph-pause"></i></button>
-                                        <button class="btn-reset"><i class="ph-fill ph-stop"></i></button>
-                                    </div>
-                                </div>
-                                <div class="timer-card" data-type="ocio">
-                                    <button class="btn-close-timer"><i class="ph-bold ph-x"></i></button>
-                                    <h3>Ocio</h3>
-                                    <div class="time-display">00:00:00</div>
-                                    <div class="controls">
-                                        <button class="btn-start"><i class="ph-fill ph-play"></i></button>
-                                        <button class="btn-pause"><i class="ph-fill ph-pause"></i></button>
-                                        <button class="btn-reset"><i class="ph-fill ph-stop"></i></button>
-                                    </div>
-                                </div>
-                            </div>
+                    </div>
+                    <div class="timer-card" data-type="trabajo">
+                        <button class="btn-close-timer" type="button" aria-label="Cerrar"><i class="ph-bold ph-x"></i></button>
+                        <h3>Trabajo</h3>
+                        <div class="time-display">00:00:00</div>
+                        <div class="controls">
+                            <button class="btn-start" type="button" aria-label="Iniciar"><i class="ph-fill ph-play"></i></button>
+                            <button class="btn-pause" type="button" aria-label="Pausar"><i class="ph-fill ph-pause"></i></button>
+                            <button class="btn-reset" type="button" aria-label="Reiniciar"><i class="ph-fill ph-stop"></i></button>
                         </div>
-                    </section>
+                    </div>
+                    <div class="timer-card" data-type="ejercicio">
+                        <button class="btn-close-timer" type="button" aria-label="Cerrar"><i class="ph-bold ph-x"></i></button>
+                        <h3>Ejercicio</h3>
+                        <div class="time-display">00:00:00</div>
+                        <div class="controls">
+                            <button class="btn-start" type="button" aria-label="Iniciar"><i class="ph-fill ph-play"></i></button>
+                            <button class="btn-pause" type="button" aria-label="Pausar"><i class="ph-fill ph-pause"></i></button>
+                            <button class="btn-reset" type="button" aria-label="Reiniciar"><i class="ph-fill ph-stop"></i></button>
+                        </div>
+                    </div>
+                    <div class="timer-card" data-type="ocio">
+                        <button class="btn-close-timer" type="button" aria-label="Cerrar"><i class="ph-bold ph-x"></i></button>
+                        <h3>Ocio</h3>
+                        <div class="time-display">00:00:00</div>
+                        <div class="controls">
+                            <button class="btn-start" type="button" aria-label="Iniciar"><i class="ph-fill ph-play"></i></button>
+                            <button class="btn-pause" type="button" aria-label="Pausar"><i class="ph-fill ph-pause"></i></button>
+                            <button class="btn-reset" type="button" aria-label="Reiniciar"><i class="ph-fill ph-stop"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-                    <section id="view-tareas" class="view">
-                        <div class="view-hero">
-                            <div class="hero-titles">
-                                <h2>Panel de Tareas</h2>
-                            </div>
-                            <button id="btn-stats" class="btn-secondary"><i class="ph-fill ph-chart-line-up"></i> Analíticas</button>
-                        </div>
-                        <div class="todo-section">
-                            <div class="todo-creation-dock">
-                                <div class="input-wrapper">
-                                    <i class="ph-fill ph-lightning"></i>
-                                    <input type="text" id="new-todo" placeholder="Escribe una nueva tarea y presiona Enter...">
-                                </div>
-                                <button id="btn-upload-screenshot" class="icon-action-btn"><i class="ph-bold ph-scan"></i> Analizar IA</button>
-                                <button id="add-todo-btn" class="btn-action-primary"><i class="ph-bold ph-plus"></i> Añadir</button>
-                            </div>
-                            <input type="file" id="screenshot-input" accept="image/*" style="display: none;">
-                            <div class="filters-container sleek-filters">
-                                <div class="search-bar">
-                                    <i class="ph-bold ph-magnifying-glass"></i>
-                                    <input type="text" id="search-input" placeholder="Buscar en tareas...">
-                                </div>
-                                <div class="dropdown-group">
-                                    <select id="filter-status" class="sleek-select">
-                                        <option value="">Estado: Todos</option>
-                                        <option value="pending">Pendientes</option>
-                                        <option value="completed">Completadas</option>
-                                    </select>
-                                    <select id="filter-priority" class="sleek-select">
-                                        <option value="">Prioridad: Todas</option>
-                                        <option value="alta">Alta</option>
-                                        <option value="media">Media</option>
-                                        <option value="normal">Normal</option>
-                                    </select>
-                                    <select id="filter-subject" class="sleek-select">
-                                        <option value="">Materia: Todas</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <ul id="todo-list" class="todo-list-draggable"></ul>
-                        </div>
-                    </section>
+        <section id="view-tareas" class="view">
+            <div class="view-hero">
+                <h2>Tareas</h2>
+                <button id="btn-stats" class="btn-secondary" type="button"><i class="ph-fill ph-chart-line-up"></i> Analíticas</button>
+            </div>
+            <div class="todo-section">
+                <div class="todo-creation-dock">
+                    <div class="input-wrapper">
+                        <i class="ph-bold ph-plus-circle"></i>
+                        <input type="text" id="new-todo" placeholder="Nueva tarea...">
+                    </div>
+                    <button id="btn-upload-screenshot" class="icon-action-btn" type="button"><i class="ph-bold ph-scan"></i> Analizar IA</button>
+                    <button id="add-todo-btn" class="btn-action-primary" type="button"><i class="ph-bold ph-plus"></i> Añadir</button>
+                </div>
+                <input type="file" id="screenshot-input" accept="image/*" style="display: none;">
+                <div class="filters-container sleek-filters">
+                    <div class="search-bar">
+                        <i class="ph-bold ph-magnifying-glass"></i>
+                        <input type="text" id="search-input" placeholder="Buscar...">
+                    </div>
+                    <div class="dropdown-group">
+                        <select id="filter-status" class="sleek-select">
+                            <option value="">Todos</option>
+                            <option value="pending">Pendientes</option>
+                            <option value="completed">Completadas</option>
+                        </select>
+                        <select id="filter-priority" class="sleek-select">
+                            <option value="">Prioridad</option>
+                            <option value="alta">Alta</option>
+                            <option value="media">Media</option>
+                            <option value="normal">Normal</option>
+                        </select>
+                        <select id="filter-subject" class="sleek-select">
+                            <option value="">Materia</option>
+                        </select>
+                    </div>
+                </div>
+                <ul id="todo-list" class="todo-list-draggable"></ul>
+            </div>
+        </section>
 
-                    <section id="view-calendario" class="view">
-                        <div class="view-hero centered-hero">
-                            <div class="hero-titles">
-                                <h2>Calendario</h2>
-                            </div>
-                        </div>
-                        <div class="calendar-container glass-panel">
-                            <div class="calendar-header sleek-cal-header">
-                                <button id="btn-prev-month" class="btn-calendar-nav"><i class="ph-bold ph-caret-left"></i></button>
-                                <h3 id="calendar-month-year">...</h3>
-                                <button id="btn-next-month" class="btn-calendar-nav"><i class="ph-bold ph-caret-right"></i></button>
-                            </div>
-                            <div class="calendar-weekdays">
-                                <div class="weekday">Dom</div>
-                                <div class="weekday">Lun</div>
-                                <div class="weekday">Mar</div>
-                                <div class="weekday">Mié</div>
-                                <div class="weekday">Jue</div>
-                                <div class="weekday">Vie</div>
-                                <div class="weekday">Sab</div>
-                            </div>
-                            <div id="calendar-grid" class="calendar-grid"></div>
-                        </div>
-                    </section>
+        <section id="view-calendario" class="view">
+            <div class="view-hero calendar-hero">
+                <h2>Calendario</h2>
+                <div class="calendar-header">
+                    <button id="btn-prev-month" class="btn-calendar-nav" type="button" aria-label="Mes anterior"><i class="ph-bold ph-caret-left"></i></button>
+                    <h3 id="calendar-month-year">...</h3>
+                    <button id="btn-next-month" class="btn-calendar-nav" type="button" aria-label="Mes siguiente"><i class="ph-bold ph-caret-right"></i></button>
+                </div>
+            </div>
+            <div class="calendar-container">
+                <div class="calendar-weekdays">
+                    <div class="weekday">Dom</div>
+                    <div class="weekday">Lun</div>
+                    <div class="weekday">Mar</div>
+                    <div class="weekday">Mié</div>
+                    <div class="weekday">Jue</div>
+                    <div class="weekday">Vie</div>
+                    <div class="weekday">Sab</div>
+                </div>
+                <div id="calendar-grid" class="calendar-grid"></div>
+            </div>
+        </section>
 
-                    <section id="view-pomodoro" class="view">
-                        <div class="view-hero centered-hero">
-                            <div class="hero-titles">
-                                <h2>Deep Focus</h2>
-                            </div>
+        <section id="view-pomodoro" class="view">
+            <div class="view-hero">
+                <h2>Pomodoro</h2>
+            </div>
+            <div class="pomodoro-layout">
+                <div class="pomodoro-container">
+                    <div class="pomodoro-display">
+                        <div class="pomodoro-timer">
+                            <h1 id="pomodoro-time">25:00</h1>
+                            <p id="pomodoro-status">Tiempo de trabajo</p>
                         </div>
-                        <div class="pomodoro-layout">
-                            <div class="pomodoro-container">
-                                <div class="pomodoro-display">
-                                    <div class="pomodoro-timer">
-                                        <h1 id="pomodoro-time">25:00</h1>
-                                        <p id="pomodoro-status">Mente clara</p>
-                                    </div>
-                                    <div class="pomodoro-progress">
-                                        <div id="pomodoro-bar" class="progress-bar"></div>
-                                    </div>
-                                </div>
-                                <div class="pomodoro-controls sleek-controls">
-                                    <button id="btn-pomodoro-start" class="btn-pomodoro"><i class="ph-fill ph-play"></i> Iniciar</button>
-                                    <button id="btn-pomodoro-pause" class="btn-pomodoro" style="display:none;"><i class="ph-fill ph-pause"></i> Pausar</button>
-                                    <button id="btn-pomodoro-accept" class="btn-pomodoro" style="display:none; background: var(--accent-orange); color: white;"><i class="ph-fill ph-check-circle"></i> Aceptar</button>
-                                    <button id="btn-pomodoro-reset" class="btn-pomodoro danger"><i class="ph-fill ph-stop"></i> Reiniciar</button>
-                                </div>
-                                <div class="pomodoro-settings glass-pill">
-                                    <div class="pill-group">
-                                        <span>Trabajo</span>
-                                        <input type="number" id="pomodoro-work-time" value="25" min="1">
-                                    </div>
-                                    <div class="pill-group">
-                                        <span>Descanso</span>
-                                        <input type="number" id="pomodoro-break-time" value="5" min="1">
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="pomodoro-stats-sidebar glass-panel">
-                                <div class="stat-box">
-                                    <i class="ph-fill ph-briefcase"></i>
-                                    <div class="stat-info">
-                                        <span class="stat-value" id="pomodoro-work-time-stat">0h 0m</span>
-                                        <span class="stat-label">Tiempo de Trabajo</span>
-                                    </div>
-                                </div>
-                                <div class="stat-box">
-                                    <i class="ph-fill ph-coffee"></i>
-                                    <div class="stat-info">
-                                        <span class="stat-value" id="pomodoro-break-time-stat">0h 0m</span>
-                                        <span class="stat-label">Tiempo de Descanso</span>
-                                    </div>
-                                </div>
-                                <div class="stat-box">
-                                    <i class="ph-fill ph-clock"></i>
-                                    <div class="stat-info">
-                                        <span class="stat-value" id="pomodoro-total-time-stat">0h 0m</span>
-                                        <span class="stat-label">Tiempo Total</span>
-                                    </div>
-                                </div>
-                                <button id="btn-pomodoro-reset-stats" class="btn-secondary" style="margin-top: 1rem; width: 100%;"><i class="ph-bold ph-arrow-counter-clockwise"></i> Reiniciar Contadores</button>
-                            </div>
+                        <div class="pomodoro-progress">
+                            <div id="pomodoro-bar" class="progress-bar"></div>
                         </div>
-                    </section>
+                    </div>
+                    <div class="pomodoro-controls">
+                        <button id="btn-pomodoro-start" class="btn-pomodoro btn-pomodoro-primary" type="button"><i class="ph-fill ph-play"></i> Iniciar</button>
+                        <button id="btn-pomodoro-pause" class="btn-pomodoro btn-pomodoro-primary" type="button" style="display:none;"><i class="ph-fill ph-pause"></i> Pausar</button>
+                        <button id="btn-pomodoro-accept" class="btn-pomodoro btn-pomodoro-accept" type="button" style="display:none;"><i class="ph-fill ph-check-circle"></i> Aceptar</button>
+                        <button id="btn-pomodoro-reset" class="btn-pomodoro danger" type="button"><i class="ph-fill ph-stop"></i> Reiniciar</button>
+                    </div>
+                    <div class="pomodoro-settings">
+                        <label class="pill-group">
+                            <span>Trabajo (min)</span>
+                            <input type="number" id="pomodoro-work-time" value="25" min="1">
+                        </label>
+                        <label class="pill-group">
+                            <span>Descanso (min)</span>
+                            <input type="number" id="pomodoro-break-time" value="5" min="1">
+                        </label>
+                    </div>
+                </div>
+                <aside class="pomodoro-stats-sidebar">
+                    <div class="stat-box">
+                        <i class="ph-fill ph-briefcase"></i>
+                        <div class="stat-info">
+                            <span class="stat-value" id="pomodoro-work-time-stat">0m</span>
+                            <span class="stat-label">Trabajo</span>
+                        </div>
+                    </div>
+                    <div class="stat-box">
+                        <i class="ph-fill ph-coffee"></i>
+                        <div class="stat-info">
+                            <span class="stat-value" id="pomodoro-break-time-stat">0m</span>
+                            <span class="stat-label">Descanso</span>
+                        </div>
+                    </div>
+                    <div class="stat-box">
+                        <i class="ph-fill ph-clock"></i>
+                        <div class="stat-info">
+                            <span class="stat-value" id="pomodoro-total-time-stat">0m</span>
+                            <span class="stat-label">Total</span>
+                        </div>
+                    </div>
+                    <button id="btn-pomodoro-reset-stats" class="btn-secondary btn-full" type="button"><i class="ph-bold ph-arrow-counter-clockwise"></i> Reiniciar</button>
+                </aside>
+            </div>
+        </section>
 
-                    <section id="view-notas" class="view">
-                        <div class="view-hero">
-                            <div class="hero-titles">
-                                <h2>Notas y Transcripción IA</h2>
-                                <p class="subtitle" style="color: var(--accent-green);">● Analizando clase en Google Meet</p>
-                            </div>
-                            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-                                <button id="btn-clear-transcript" class="btn-secondary"><i class="ph-bold ph-trash"></i> Borrar Transcripción</button>
-                                <button id="btn-clear-notes" class="btn-secondary"><i class="ph-bold ph-trash"></i> Borrar Apuntes</button>
-                                <button id="btn-export-notes" class="btn-secondary" style="background: linear-gradient(135deg, #4f46e5, #7c3aed); color: white; border: none; box-shadow: 0 4px 12px rgba(124, 58, 237, 0.25);"><i class="ph-bold ph-folder-notch-plus"></i> Exportar a Obsidian</button>
-                                <button id="btn-summarize" class="btn-action-primary" style="background: linear-gradient(135deg, #a855f7, #6366f1); box-shadow: 0 4px 12px rgba(168, 85, 247, 0.3);"><i class="ph-fill ph-robot"></i> Exportar & Copiar para Antigravity</button>
-                            </div>
-                        </div>
+        <section id="view-notas" class="view">
+            <div class="view-hero">
+                <h2>Notas</h2>
+                <div class="hero-actions">
+                    <button id="notes-auto-status" class="auto-status-pill" type="button" title="Configurar NotebookLM y API">
+                        <i class="ph-bold ph-notebook"></i>
+                        <span id="notes-auto-status-text">Resumen automático activo</span>
+                    </button>
+                </div>
+            </div>
 
-                        <div class="notes-layout">
-                            <div class="transcription-panel glass-panel">
-                                <h3><i class="ph-fill ph-waveform"></i> Transcripción Cruda</h3>
-                                <div id="live-transcript" class="transcript-box">
-                                    <p class="waiting-text">Esperando a que inicie una llamada en Google Meet...</p>
-                                </div>
-                            </div>
-                            <div class="manual-notes-panel glass-panel">
-                                <h3><i class="ph-fill ph-pencil-simple"></i> Apuntes de Clase</h3>
-                                <textarea id="class-notes" placeholder="Tus notas y resúmenes generados por IA aparecerán aquí..."></textarea>
-                            </div>
-                        </div>
-                    </section>
+            <div class="notes-layout">
+                <div class="transcription-panel">
+                    <div class="panel-header">
+                        <h3><i class="ph-fill ph-waveform"></i> Transcripción</h3>
+                        <button id="btn-clear-transcript" class="btn-icon-ghost" type="button" title="Borrar transcripción" aria-label="Borrar transcripción"><i class="ph-bold ph-trash"></i></button>
+                    </div>
+                    <div id="live-transcript" class="transcript-box">
+                        <p class="waiting-text">Esperando llamada en Google Meet...</p>
+                    </div>
+                </div>
+                <div class="manual-notes-panel">
+                    <div class="panel-header">
+                        <h3><i class="ph-fill ph-pencil-simple"></i> Apuntes</h3>
+                        <button id="btn-clear-notes" class="btn-icon-ghost" type="button" title="Borrar apuntes" aria-label="Borrar apuntes"><i class="ph-bold ph-trash"></i></button>
+                    </div>
+                    <textarea id="class-notes" placeholder="Escribe tus apuntes..."></textarea>
+                </div>
+            </div>
+        </section>
                 </main>
             </div>
-        </div>
-    </div>
-
-    <div class="dock-wrapper">
-        <div class="dock">
-            <button class="dock-item active" data-dock-target="view-clases"><i class="ph-fill ph-video-camera"></i></button>
-            <button class="dock-item" data-dock-target="view-tiempos"><i class="ph-fill ph-timer"></i></button>
-            <button class="dock-item" data-dock-target="view-tareas"><i class="ph-fill ph-kanban"></i></button>
-            <button class="dock-item" data-dock-target="view-calendario"><i class="ph-fill ph-calendar-blank"></i></button>
-            <button class="dock-item" data-dock-target="view-pomodoro"><i class="ph-fill ph-hourglass-high"></i></button>
-            <button class="dock-item" data-dock-target="view-notas"><i class="ph-fill ph-notepad"></i></button>
         </div>
     </div>
 
     <div id="analytics-modal" class="modal">
         <div class="modal-content analytics-content">
             <div class="modal-header-flex">
-                <h3><i class="ph-fill ph-chart-pie-slice"></i> Analíticas de Tareas</h3>
-                <button id="btn-close-analytics" class="btn-close-modal"><i class="ph-bold ph-x"></i></button>
+                <h3>Analíticas</h3>
+                <button id="btn-close-analytics" class="btn-close-modal" type="button" aria-label="Cerrar"><i class="ph-bold ph-x"></i></button>
             </div>
-            
+
             <div class="stat-grid">
                 <div class="stat-card">
-                    <div class="stat-icon"><i class="ph-fill ph-kanban"></i></div>
                     <div class="stat-value" id="stat-total">0</div>
                     <div class="stat-label">Total</div>
                 </div>
                 <div class="stat-card stat-success">
-                    <div class="stat-icon"><i class="ph-fill ph-check-circle"></i></div>
                     <div class="stat-value" id="stat-completed">0</div>
                     <div class="stat-label">Completadas</div>
                 </div>
                 <div class="stat-card stat-warning">
-                    <div class="stat-icon"><i class="ph-fill ph-clock"></i></div>
                     <div class="stat-value" id="stat-pending">0</div>
                     <div class="stat-label">Pendientes</div>
                 </div>
                 <div class="stat-card stat-primary">
-                    <div class="stat-icon"><i class="ph-fill ph-trend-up"></i></div>
                     <div class="stat-value" id="stat-rate">0%</div>
                     <div class="stat-label">Eficiencia</div>
                 </div>
@@ -337,7 +316,7 @@
 
             <div class="analytics-row">
                 <div class="analytics-panel">
-                    <h4>Distribución por Prioridad</h4>
+                    <h4>Prioridad</h4>
                     <div class="priority-bars">
                         <div class="priority-bar-item">
                             <span>Alta</span>
@@ -357,39 +336,46 @@
                     </div>
                 </div>
                 <div class="analytics-panel">
-                    <h4>Atención Requerida (Sobrecarga)</h4>
+                    <h4>Sobrecarga</h4>
                     <ul id="overloaded-days-list" class="overloaded-list"></ul>
                 </div>
+            </div>
+
+            <div class="modal-footer">
+                <button id="btn-done-analytics" class="btn-cancel" type="button">Cerrar</button>
             </div>
         </div>
     </div>
 
     <div id="class-modal" class="modal">
-        <div class="modal-content" style="width: 500px;">
-            <h3 id="modal-title" style="color:var(--text-primary); margin-bottom:1.5rem; font-weight: 600;">Editar Clase</h3>
+        <div class="modal-content modal-lg">
+            <div class="modal-header-flex">
+                <h3 id="modal-title">Clase</h3>
+                <button id="btn-close-class" class="btn-close-modal" type="button" aria-label="Cerrar"><i class="ph-bold ph-x"></i></button>
+            </div>
             <div class="form-grid">
                 <div class="input-group full-width">
-                    <label>Nombre:</label>
-                    <input type="text" id="inp-name" placeholder="Ej. Teoría de Sistemas">
+                    <label for="inp-name">Nombre</label>
+                    <input type="text" id="inp-name" placeholder="Nombre de la clase">
                 </div>
                 <div class="input-group">
-                    <label>Plataforma:</label>
-                    <input type="text" id="inp-platform" placeholder="Ej. Google Meet">
+                    <label for="inp-platform">Plataforma</label>
+                    <input type="text" id="inp-platform" placeholder="Google Meet">
                 </div>
                 <div class="input-group">
-                    <label>URL:</label>
+                    <label for="inp-url">URL</label>
                     <input type="text" id="inp-url" placeholder="https://...">
                 </div>
                 <div class="input-group">
-                    <label>Inicio:</label>
+                    <label for="inp-start">Inicio</label>
                     <input type="time" id="inp-start" required>
                 </div>
                 <div class="input-group">
-                    <label>Fin:</label>
+                    <label for="inp-end">Fin</label>
                     <input type="time" id="inp-end" required>
                 </div>
                 <div class="input-group full-width">
-                    <label>Días:</label>
+                    <label>Días</label>
                     <div class="days-checkboxes">
                         <label><input type="checkbox" value="0" class="day-cb"> D</label>
                         <label><input type="checkbox" value="1" class="day-cb"> L</label>
@@ -401,84 +387,150 @@
                     </div>
                 </div>
             </div>
-            <div style="margin-top:2rem; display:flex; gap:1rem; justify-content:flex-end;">
-                <button id="btn-cancel-class" class="btn-cancel">Cancelar</button>
-                <button id="btn-save-class" class="btn-save">Guardar</button>
+            <div class="modal-footer">
+                <button id="btn-cancel-class" class="btn-cancel" type="button">Cancelar</button>
+                <button id="btn-save-class" class="btn-save" type="button">Guardar</button>
             </div>
         </div>
     </div>
 
     <div id="custom-alert-modal" class="modal">
-        <div class="modal-content" style="width: 400px; text-align: center;">
-            <h3 style="color: var(--accent-red); margin-bottom: 1rem; font-weight: 600;">Alerta</h3>
-            <p id="custom-alert-text" style="margin-bottom: 2rem; font-size: 0.9rem; color: var(--text-primary);"></p>
-            <button id="btn-alert-ok" class="btn-action-primary" style="width: 100%; justify-content: center; font-size: 1rem;">Aceptar</button>
+        <div class="modal-content modal-sm">
+            <div class="modal-header-flex">
+                <h3>Aviso</h3>
+                <button id="btn-close-alert" class="btn-close-modal" type="button" aria-label="Cerrar"><i class="ph-bold ph-x"></i></button>
+            </div>
+            <p id="custom-alert-text" class="modal-body-text"></p>
+            <div class="modal-footer">
+                <button id="btn-alert-ok" class="btn-save" type="button">Aceptar</button>
+            </div>
         </div>
     </div>
 
     <div id="api-config-modal" class="modal">
-        <div class="modal-content" style="width: 500px; max-width: 94vw;">
-            <h3 style="color: #a855f7; margin-bottom: 0.8rem; font-weight: 600; display: flex; align-items: center; gap: 0.5rem;"><i class="ph-fill ph-key"></i> Configuración Universal de IA</h3>
-            <p style="margin-bottom: 1.2rem; font-size: 0.85rem; color: var(--text-secondary); line-height: 1.4;">Elige o pega tu API Key. El sistema detecta y se conecta automáticamente a cualquiera de estos 3 proveedores:</p>
-            
-            <div style="background: rgba(168, 85, 247, 0.06); border: 1px solid rgba(168, 85, 247, 0.25); border-radius: 6px; padding: 0.8rem; margin-bottom: 1.2rem; font-size: 0.8rem;">
-                <div style="margin-bottom: 0.5rem; color: var(--text-primary);"><strong>🚀 Recomendados (100% Gratis y sin colas de espera):</strong></div>
-                <ul style="padding-left: 1.2rem; color: var(--text-secondary); display: flex; flex-direction: column; gap: 0.4rem;">
-                    <li><strong>Google Gemini API Key:</strong> <a href="https://aistudio.google.com/app/apikey" target="_blank" style="color: #a855f7; text-decoration: underline;">Obtener gratis aquí</a> (1 Millón de tokens, ideal para clases infinitas). Empieza con <code>AIzaSy...</code></li>
-                    <li><strong>Groq API Key:</strong> <a href="https://console.groq.com/keys" target="_blank" style="color: #a855f7; text-decoration: underline;">Obtener gratis aquí</a> (500 tokens/segundo ultraveloz con Llama 3.3 70B). Empieza con <code>gsk_...</code></li>
-                    <li><strong>OpenRouter API Key:</strong> <a href="https://openrouter.ai/keys" target="_blank" style="color: #a855f7; text-decoration: underline;">Obtener en OpenRouter</a> (Modelos libres multi-proveedor). Empieza con <code>sk-or-v1-...</code></li>
-                </ul>
+        <div class="modal-content modal-md">
+            <div class="modal-header-flex">
+                <h3>API</h3>
+                <button id="btn-close-api" class="btn-close-modal" type="button" aria-label="Cerrar"><i class="ph-bold ph-x"></i></button>
             </div>
 
             <div class="input-group full-width">
-                <label style="font-size: 0.8rem; color: var(--text-primary); font-weight: 500; margin-bottom: 0.3rem;">API Key:</label>
-                <input type="password" id="global-api-key" placeholder="AIzaSy... o gsk_... o sk-or-v1-..." style="padding: 0.7rem; border-radius: 6px; border: 1px solid var(--border-color); background: var(--bg-dark); color: var(--text-primary); font-family: monospace;">
+                <label for="global-api-key">API Key</label>
+                <input type="password" id="global-api-key" placeholder="AQ... / AIza... / gsk_... / sk-or-..." class="input-mono" autocomplete="off">
             </div>
 
-            <div style="margin-top: 1.8rem; display: flex; gap: 0.8rem; justify-content: flex-end;">
-                <button id="btn-delete-api" class="btn-cancel" style="color: var(--accent-red); border-color: var(--accent-red);">Borrar Key</button>
-                <button id="btn-cancel-api" class="btn-cancel">Cerrar</button>
-                <button id="btn-save-api" class="btn-save" style="background: linear-gradient(135deg, #a855f7, #6366f1); color: #fff;">Guardar API Key</button>
+            <div class="provider-pills">
+                <a class="provider-pill" href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Gemini <i class="ph-bold ph-arrow-up-right"></i></a>
+                <a class="provider-pill" href="https://console.groq.com/keys" target="_blank" rel="noopener">Groq <i class="ph-bold ph-arrow-up-right"></i></a>
+                <a class="provider-pill" href="https://openrouter.ai/keys" target="_blank" rel="noopener">OpenRouter <i class="ph-bold ph-arrow-up-right"></i></a>
+            </div>
+
+            <hr class="modal-divider">
+
+            <div class="notebooklm-section">
+                <div class="notebooklm-header">
+                    <h4>NotebookLM</h4>
+                    <span id="notebooklm-status-badge" class="status-badge">Sin conectar</span>
+                </div>
+                <div class="notebooklm-actions">
+                    <button id="btn-notebooklm-connect" class="btn-secondary" type="button"><i class="ph-bold ph-google-logo"></i> Conectar</button>
+                    <button id="btn-notebooklm-disconnect" class="btn-ghost-danger" type="button" style="display: none;">Desconectar</button>
+                </div>
+                <details id="notebooklm-config-details" class="notebooklm-details">
+                    <summary>Credenciales</summary>
+                    <div class="form-grid">
+                        <div class="input-group full-width">
+                            <label for="notebooklm-project-id">Project ID</label>
+                            <input type="text" id="notebooklm-project-id" placeholder="mi-proyecto-gcp" class="input-mono" autocomplete="off">
+                        </div>
+                        <div class="input-group">
+                            <label for="notebooklm-client-id">Client ID</label>
+                            <input type="text" id="notebooklm-client-id" placeholder="...apps.googleusercontent.com" class="input-mono" autocomplete="off">
+                        </div>
+                        <div class="input-group">
+                            <label for="notebooklm-client-secret">Client Secret</label>
+                            <input type="password" id="notebooklm-client-secret" placeholder="GOCSPX-..." class="input-mono" autocomplete="off">
+                        </div>
+                    </div>
+                    <div class="notebooklm-redirect-row">
+                        <span>Redirect</span>
+                        <code id="notebooklm-redirect-uri">http://localhost:5500/api/notebooklm/callback</code>
+                    </div>
+                </details>
+            </div>
+
+            <div class="modal-footer modal-footer-between">
+                <button id="btn-delete-api" class="btn-ghost-danger" type="button">Borrar</button>
+                <div class="modal-footer-group">
+                    <button id="btn-cancel-api" class="btn-cancel" type="button">Cancelar</button>
+                    <button id="btn-save-api" class="btn-save" type="button">Guardar</button>
+                </div>
             </div>
         </div>
     </div>
 
     <div id="custom-confirm-modal" class="modal">
-        <div class="modal-content" style="width: 400px; text-align: center;">
-            <h3 style="color: var(--accent-orange); margin-bottom: 1rem; font-weight: 600;">Confirmación Requerida</h3>
-            <p id="custom-confirm-text" style="margin-bottom: 2rem; font-size: 0.9rem; color: var(--text-primary);"></p>
-            <div style="display: flex; gap: 1rem; justify-content: center;">
-                <button id="btn-confirm-cancel" class="btn-cancel" style="flex: 1;">Cancelar</button>
-                <button id="btn-confirm-ok" class="btn-save" style="flex: 1; background: rgba(115, 115, 115, 0.1); border-color: var(--accent-orange); color: var(--accent-orange);">Confirmar</button>
+        <div class="modal-content modal-sm">
+            <div class="modal-header-flex">
+                <h3>Confirmar</h3>
+                <button id="btn-close-confirm" class="btn-close-modal" type="button" aria-label="Cerrar"><i class="ph-bold ph-x"></i></button>
+            </div>
+            <p id="custom-confirm-text" class="modal-body-text"></p>
+            <div class="modal-footer">
+                <button id="btn-confirm-cancel" class="btn-cancel" type="button">Cancelar</button>
+                <button id="btn-confirm-ok" class="btn-save" type="button">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="custom-prompt-modal" class="modal">
+        <div class="modal-content modal-sm">
+            <div class="modal-header-flex">
+                <h3 id="custom-prompt-title">Editar</h3>
+                <button id="btn-close-prompt" class="btn-close-modal" type="button" aria-label="Cerrar"><i class="ph-bold ph-x"></i></button>
+            </div>
+            <p id="custom-prompt-text" class="modal-body-text"></p>
+            <div class="input-group full-width" style="margin-bottom: 14px;">
+                <input id="custom-prompt-input" type="text">
+                <select id="custom-prompt-select" style="display: none;"></select>
+            </div>
+            <div class="modal-footer">
+                <button id="btn-prompt-cancel" class="btn-cancel" type="button">Cancelar</button>
+                <button id="btn-prompt-ok" class="btn-save" type="button">Aceptar</button>
             </div>
         </div>
     </div>
 
     <div id="focus-mode-modal" class="modal">
-        <div class="modal-content" style="width: 600px; max-width: 90vw; position: relative;">
-            <button id="btn-close-focus" class="btn-close-modal" style="position: absolute; top: 1rem; right: 1rem; background: none; border: none; color: var(--text-primary); cursor: pointer; font-size: 1.5rem;"><i class="ph-bold ph-x"></i></button>
-            <h3 style="color: var(--accent-blue); margin-bottom: 2rem;">Modo Enfoque</h3>
+        <div class="modal-content modal-lg">
+            <div class="modal-header-flex">
+                <h3>Tarea</h3>
+                <button id="btn-close-focus" class="btn-close-modal" type="button" aria-label="Cerrar"><i class="ph-bold ph-x"></i></button>
+            </div>
             <div id="focus-task-content" class="focus-task-card"></div>
-            <div style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: flex-end;">
-                <button id="btn-focus-exit" class="btn-cancel"><i class="ph-bold ph-x"></i> Salir Focus</button>
+            <div class="modal-footer">
+                <button id="btn-focus-exit" class="btn-cancel" type="button">Cerrar</button>
             </div>
         </div>
     </div>
 
     <div id="ocr-preview-modal" class="modal">
-        <div class="modal-content" style="width: 500px;">
-            <h3 style="color: var(--accent-green); margin-bottom: 1.5rem;">Vista Previa de Tarea (OCR)</h3>
+        <div class="modal-content modal-md">
+            <div class="modal-header-flex">
+                <h3>Nueva tarea</h3>
+                <button id="btn-close-ocr" class="btn-close-modal" type="button" aria-label="Cerrar"><i class="ph-bold ph-x"></i></button>
+            </div>
             <div class="form-grid">
                 <div class="input-group full-width">
-                    <label>Tarea:</label>
-                    <input type="text" id="ocr-task-name" placeholder="Nombre de la tarea">
+                    <label for="ocr-task-name">Tarea</label>
+                    <input type="text" id="ocr-task-name" placeholder="Título">
                 </div>
-                <div class="input-group" style="flex: 1;">
-                    <label>Materia/Curso:</label>
-                    <input type="text" id="ocr-task-subject" placeholder="Ej: Redes 1, Sistemas...">
+                <div class="input-group">
+                    <label for="ocr-task-subject">Materia</label>
+                    <input type="text" id="ocr-task-subject" placeholder="Materia">
                 </div>
-                <div class="input-group" style="flex: 1;">
-                    <label>Prioridad:</label>
+                <div class="input-group">
+                    <label for="ocr-task-priority">Prioridad</label>
                     <select id="ocr-task-priority">
                         <option value="normal">Normal</option>
                         <option value="media">Media</option>
@@ -486,169 +538,100 @@
                     </select>
                 </div>
                 <div class="input-group full-width">
-                    <label>Descripción (opcional):</label>
-                    <textarea id="ocr-task-desc" placeholder="Descripción extraída..." style="resize: vertical; min-height: 80px; padding: 0.5rem; border: 1px solid var(--border-color); border-radius: 4px; background: var(--bg-dark); color: var(--text-primary);"></textarea>
+                    <label for="ocr-task-desc">Descripción</label>
+                    <textarea id="ocr-task-desc" placeholder="Notas" rows="3"></textarea>
                 </div>
                 <div class="input-group full-width">
-                    <label>Fecha límite (opcional):</label>
+                    <label for="ocr-task-date">Fecha</label>
                     <input type="date" id="ocr-task-date">
                 </div>
             </div>
-            <div style="margin-top: 2rem; background: var(--card-bg); padding: 1rem; border-radius: 6px; border: 1px solid var(--border-color); max-height: 150px; overflow-y: auto;">
-                <small style="color: var(--text-secondary);">Texto extraído de la imagen:</small>
-                <pre id="ocr-raw-text" style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.5rem; white-space: pre-wrap; word-break: break-word;"></pre>
-            </div>
-            <div style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: flex-end;">
-                <button id="btn-ocr-cancel" class="btn-cancel">Cancelar</button>
-                <button id="btn-ocr-add" class="btn-save">Agregar Tarea</button>
-            </div>
-        </div>
-    </div>
-
-    <div id="obsidian-export-modal" class="modal">
-        <div class="modal-content" style="width: 550px; max-width: 92vw;">
-            <div class="modal-header-flex" style="margin-bottom: 1.5rem;">
-                <h3 style="color: #a855f7; font-weight: 600; display: flex; align-items: center; gap: 0.5rem;"><i class="ph-bold ph-folder-notch-plus"></i> Exportar a Bóveda Obsidian</h3>
-                <button id="btn-close-obsidian-modal" class="btn-close-modal"><i class="ph-bold ph-x"></i></button>
-            </div>
-            
-            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.5rem;">Guarda y organiza automáticamente tus apuntes y transcripción en formato <strong>Obsidian (.md)</strong> dentro de la carpeta exacta y estructurada por cursos en tu Bóveda (sin descargas sueltas).</p>
-
-            <div class="form-grid">
-                <div class="input-group full-width">
-                    <label style="color: var(--text-primary); font-weight: 500;">Curso / Materia:</label>
-                    <select id="obsidian-course-select" style="padding: 0.6rem; border-radius: 6px; border: 1px solid var(--border-color); background: var(--bg-dark); color: var(--text-primary);">
-                        <option value="">Selecciona una clase...</option>
-                    </select>
-                    <input type="text" id="obsidian-custom-course" placeholder="Escribe el nombre del curso..." style="display: none; margin-top: 0.5rem; padding: 0.6rem; border-radius: 6px; border: 1px solid var(--border-color); background: var(--bg-dark); color: var(--text-primary);">
-                </div>
-
-                <div class="input-group full-width" style="margin-top: 0.5rem;">
-                    <label style="color: var(--text-primary); font-weight: 500;">Tipo de Sesión:</label>
-                    <div style="display: flex; gap: 1.5rem; margin-top: 0.3rem;">
-                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; color: var(--text-primary);">
-                            <input type="radio" name="obsidian-class-type" value="Clase Magistral" checked>
-                            <span>Clase Magistral</span>
-                        </label>
-                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; color: var(--text-primary);">
-                            <input type="radio" name="obsidian-class-type" value="Laboratorio">
-                            <span>Laboratorio</span>
-                        </label>
-                    </div>
-                </div>
-
-                <div class="input-group full-width" style="margin-top: 0.5rem;">
-                    <label style="color: var(--text-primary); font-weight: 500;">Tema o Título del Apunte:</label>
-                    <input type="text" id="obsidian-topic-input" placeholder="Ej. Arquitectura de Hilos y Concurrencia" style="padding: 0.6rem; border-radius: 6px; border: 1px solid var(--border-color); background: var(--bg-dark); color: var(--text-primary);">
-                </div>
-
-                <div class="input-group full-width" style="margin-top: 1rem; background: rgba(168, 85, 247, 0.08); padding: 0.8rem; border-radius: 6px; border: 1px dashed rgba(168, 85, 247, 0.3);">
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <div>
-                            <span style="font-size: 0.8rem; font-weight: 600; color: #a855f7;"><i class="ph-fill ph-hard-drive"></i> Carpeta de Bóveda:</span>
-                            <div id="obsidian-vault-status" style="font-size: 0.75rem; color: var(--accent-green); margin-top: 0.2rem;">Conectado a Servidor Automático: Escritorio/USAC/Bóveda USAC</div>
-                        </div>
-                        <button id="btn-change-obsidian-vault" class="btn-secondary" style="font-size: 0.75rem; padding: 0.4rem 0.8rem;"><i class="ph-bold ph-folder-open"></i> Conectar Bóveda</button>
-                    </div>
-                </div>
-            </div>
-
-            <div style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: flex-end; flex-wrap: wrap;">
-                <button id="btn-download-obsidian-fallback" class="btn-secondary" title="Descargar como archivo .md al navegador (sólo respaldo)"><i class="ph-bold ph-download"></i> Descarga Respaldo .md</button>
-                <button id="btn-confirm-obsidian-export" class="btn-action-primary" style="background: linear-gradient(135deg, #a855f7, #6366f1);"><i class="ph-fill ph-check-circle"></i> Guardar en Bóveda</button>
+            <details class="ocr-raw-details">
+                <summary>Texto detectado</summary>
+                <pre id="ocr-raw-text"></pre>
+            </details>
+            <div class="modal-footer">
+                <button id="btn-ocr-cancel" class="btn-cancel" type="button">Cancelar</button>
+                <button id="btn-ocr-add" class="btn-save" type="button">Guardar</button>
             </div>
         </div>
     </div>
 
     <div id="extra-time-modal" class="modal">
-        <div class="modal-content" style="width: 460px; max-width: 92vw; text-align: center;">
-            <div class="modal-header-flex" style="margin-bottom: 1rem;">
-                <h3 style="color: var(--accent-green); font-weight: 600; display: flex; align-items: center; gap: 0.5rem;"><i class="ph-fill ph-plus-circle"></i> Añadir Tiempo Extra</h3>
-                <button id="btn-close-extra-modal" class="btn-close-modal"><i class="ph-bold ph-x"></i></button>
+        <div class="modal-content modal-sm">
+            <div class="modal-header-flex">
+                <h3>Tiempo extra</h3>
+                <button id="btn-close-extra-modal" class="btn-close-modal" type="button" aria-label="Cerrar"><i class="ph-bold ph-x"></i></button>
             </div>
-            <p id="extra-time-desc" style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.5rem;">Agrega minutos adicionales a la clase en curso. La llamada de Google Meet y el temporizador no se cerrarán hasta que este tiempo extra se agote por completo.</p>
+            <p id="extra-time-desc" class="modal-subtitle"></p>
 
-            <div style="display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1.5rem;">
-                <button class="btn-secondary btn-extra-pill" data-min="10" style="padding: 0.6rem 0.9rem; border-color: var(--accent-green); color: var(--accent-green); font-weight: 600; cursor: pointer;">+10 min</button>
-                <button class="btn-secondary btn-extra-pill" data-min="15" style="padding: 0.6rem 0.9rem; border-color: var(--accent-green); color: var(--accent-green); font-weight: 600; cursor: pointer;">+15 min</button>
-                <button class="btn-secondary btn-extra-pill" data-min="30" style="padding: 0.6rem 0.9rem; border-color: var(--accent-green); color: var(--accent-green); font-weight: 600; cursor: pointer;">+30 min</button>
-                <button class="btn-secondary btn-extra-pill" data-min="60" style="padding: 0.6rem 0.9rem; border-color: var(--accent-green); color: var(--accent-green); font-weight: 600; cursor: pointer;">+60 min</button>
+            <div class="extra-pills">
+                <button class="btn-secondary btn-extra-pill" data-min="10" type="button">+10</button>
+                <button class="btn-secondary btn-extra-pill" data-min="15" type="button">+15</button>
+                <button class="btn-secondary btn-extra-pill" data-min="30" type="button">+30</button>
+                <button class="btn-secondary btn-extra-pill" data-min="60" type="button">+60</button>
             </div>
 
-            <div class="input-group full-width" style="text-align: left; margin-bottom: 1.5rem;">
-                <label style="font-size: 0.8rem; color: var(--text-primary); font-weight: 500;">O ingresa minutos personalizados:</label>
-                <div style="display: flex; gap: 0.5rem; margin-top: 0.3rem;">
-                    <input type="number" id="inp-custom-extra" placeholder="Ej. 25" min="1" max="300" style="flex: 1; padding: 0.6rem; border-radius: 6px; border: 1px solid var(--border-color); background: var(--bg-dark); color: var(--text-primary);">
-                    <button id="btn-add-custom-extra" class="btn-save" style="background: var(--accent-green); cursor: pointer;">Añadir</button>
+            <div class="input-group full-width">
+                <label for="inp-custom-extra">Personalizado (min)</label>
+                <div class="inline-input-row">
+                    <input type="number" id="inp-custom-extra" placeholder="25" min="1" max="300">
+                    <button id="btn-add-custom-extra" class="btn-save" type="button">Añadir</button>
                 </div>
             </div>
 
-            <div id="extra-time-status" style="font-size: 0.8rem; color: var(--text-primary); background: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.3); padding: 0.8rem; border-radius: 6px; margin-bottom: 1.5rem; display: none;"></div>
+            <div id="extra-time-status" class="extra-status-box" style="display: none;"></div>
 
-            <div style="display: flex; gap: 1rem; justify-content: space-between; align-items: center;">
-                <button id="btn-reset-extra" class="btn-cancel" style="color: var(--accent-red); border-color: var(--accent-red); display: none;">Reiniciar a 0 extra</button>
-                <button id="btn-done-extra" class="btn-cancel" style="margin-left: auto;">Cerrar</button>
+            <div class="modal-footer modal-footer-between">
+                <button id="btn-reset-extra" class="btn-ghost-danger" type="button" style="display: none;">Reiniciar</button>
+                <div class="modal-footer-group" style="margin-left: auto;">
+                    <button id="btn-done-extra" class="btn-cancel" type="button">Cerrar</button>
+                </div>
             </div>
         </div>
     </div>
 
     <script>
-        document.querySelectorAll('.dock-item').forEach(item => {
-            item.addEventListener('click', () => {
-                const targetId = item.getAttribute('data-dock-target');
-                if (!targetId) return;
-
-                const originalNavBtn = document.querySelector(`.nav-btn[data-target="${targetId}"]`);
-                if (originalNavBtn) {
-                    originalNavBtn.click();
-                }
-            });
-        });
-
-        document.querySelectorAll('.nav-btn[data-target]').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const targetId = btn.getAttribute('data-target');
-                
-                document.querySelectorAll('.dock-item').forEach(d => {
-                    d.classList.remove('active');
-                    if (d.getAttribute('data-dock-target') === targetId) {
-                        d.classList.add('active');
-                    }
-                });
-            });
-        });
-
         const apiModal = document.getElementById('api-config-modal');
         const apiBtn = document.getElementById('menu-api-btn');
+        const btnCloseApi = document.getElementById('btn-close-api');
         const btnCancelApi = document.getElementById('btn-cancel-api');
         const btnSaveApi = document.getElementById('btn-save-api');
         const btnDeleteApi = document.getElementById('btn-delete-api');
         const apiInput = document.getElementById('global-api-key');
 
-        apiBtn.addEventListener('click', () => {
+        apiBtn?.addEventListener('click', () => {
             apiInput.value = localStorage.getItem('devschedule_api_key') || "";
             apiModal.classList.add('active');
         });
 
-        btnCancelApi.addEventListener('click', () => {
-            apiModal.classList.remove('active');
-        });
+        const closeApiModal = () => apiModal.classList.remove('active');
+        btnCloseApi?.addEventListener('click', closeApiModal);
+        btnCancelApi?.addEventListener('click', closeApiModal);
 
-        btnSaveApi.addEventListener('click', () => {
+        btnSaveApi?.addEventListener('click', () => {
             const val = apiInput.value.trim();
             if (val) {
                 localStorage.setItem('devschedule_api_key', val);
-                apiModal.classList.remove('active');
             }
+            apiModal.classList.remove('active');
         });
 
-        btnDeleteApi.addEventListener('click', () => {
+        btnDeleteApi?.addEventListener('click', () => {
             localStorage.removeItem('devschedule_api_key');
             apiInput.value = "";
         });
 
         if (window.location.protocol === 'file:') {
-            alert('Esta app modular requiere servidor local. Ejecuta: node serve-local.js y abre http://localhost:5500');
+            const alertModal = document.getElementById('custom-alert-modal');
+            const alertText = document.getElementById('custom-alert-text');
+            if (alertModal && alertText) {
+                alertText.textContent = 'Esta app modular requiere servidor local. Ejecuta: node serve-local.js y abre http://localhost:5500';
+                alertModal.classList.add('active');
+                const closeFallback = () => alertModal.classList.remove('active');
+                document.getElementById('btn-alert-ok')?.addEventListener('click', closeFallback);
+                document.getElementById('btn-close-alert')?.addEventListener('click', closeFallback);
+            }
         }
     </script>
     <script type="module" src="app/main.js"></script>

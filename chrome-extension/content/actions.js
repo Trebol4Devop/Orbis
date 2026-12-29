@@ -64,7 +64,7 @@
     }
 
     function getLeaveButton() {
-        const endIcon = Array.from(document.querySelectorAll('i, span')).find(el => el.textContent.trim() === 'call_end');
+        const endIcon = Array.from(document.querySelectorAll('i, span')).find(el => (el.textContent || '').trim() === 'call_end');
         if (endIcon) return endIcon.closest('button');
 
         const labels = ["leave call", "abandonar", "salir"];
@@ -75,7 +75,7 @@
         });
     }
 
-    function setupAutoLeave() {
+    function setupAutoLeave(onBeforeLeave) {
         const params = new URLSearchParams(window.location.search);
         const endTimeStr = params.get("dsEnd");
         if (!endTimeStr) return;
@@ -102,6 +102,7 @@
             if (currentVal >= endTimeVal) {
                 hasLeft = true;
                 console.log("[Meet Extension] Horario de clase agotado (incluyendo tiempo extra). Abandonando llamada...");
+                onBeforeLeave?.("auto-leave");
                 const leaveBtn = getLeaveButton();
                 if (leaveBtn) {
                     forceClick(leaveBtn);
@@ -117,18 +118,31 @@
         try {
             if (chrome && chrome.runtime && chrome.runtime.sendMessage) {
                 console.log(`[Meet Extension] Enviando mensaje al background. Tipo: ${type}`, text);
-                chrome.runtime.sendMessage({
+                Promise.resolve(chrome.runtime.sendMessage({
                     type: type,
                     text: text
-                }).catch(() => {});
+                })).catch(() => {});
             }
         } catch (e) {}
     }
+
+    let flushTranscriptFn = null;
 
     function startTranscriptionEngine() {
         console.log("[Meet Extension] Motor de transcripción iniciado (Node-Tracker).");
         let activeBlocksMap = new Map();
         let lastActiveText = "";
+
+        flushTranscriptFn = () => {
+            for (const [node, data] of activeBlocksMap.entries()) {
+                const cleanText = (data.fullText || "").trim();
+                if (cleanText) {
+                    enviarMensajeExtension("NEW_FINALIZED_LINE", `${data.speaker}: ${cleanText}`);
+                }
+                activeBlocksMap.delete(node);
+            }
+            lastActiveText = "";
+        };
 
         try {
             chrome.runtime.onMessage.addListener((request) => {
@@ -379,6 +393,25 @@
         observer.observe(document.body, { childList: true, subtree: true, characterData: true });
     }
 
+    let callEndedEmitted = false;
+    let loggedInCallGlobal = false;
+
+    function notifyCallEnded(reason) {
+        flushTranscriptFn?.();
+        if (callEndedEmitted) return;
+        callEndedEmitted = true;
+        try {
+            if (chrome && chrome.runtime && chrome.runtime.sendMessage) {
+                Promise.resolve(chrome.runtime.sendMessage({
+                    type: "MEET_CALL_ENDED",
+                    reason: reason || "left-call",
+                    title: document.title || "",
+                    url: window.location.href || ""
+                })).catch(() => {});
+            }
+        } catch (e) {}
+    }
+
     function monitorCallAndSubtitles() {
         console.log("[Meet Extension] Iniciando monitorCallAndSubtitles...");
         let isTranscriptionRunning = false;
@@ -391,7 +424,9 @@
                 if (loggedInCall) {
                     console.log("[Meet Extension] No en llamada activa (botón de salir no encontrado). Reseteando estado de subtítulos.");
                     loggedInCall = false;
+                    loggedInCallGlobal = false;
                     ccAutoActivated = false;
+                    notifyCallEnded("left-call");
                 }
                 return;
             }
@@ -399,6 +434,8 @@
             if (!loggedInCall) {
                 console.log("[Meet Extension] ¡Llamada activa detectada!");
                 loggedInCall = true;
+                loggedInCallGlobal = true;
+                callEndedEmitted = false;
             }
 
             const modalBtns = Array.from(document.querySelectorAll('button'));
@@ -416,13 +453,13 @@
 
             const icons = Array.from(document.querySelectorAll('i, span'));
             const ccIcon = icons.find(icon => {
-                const text = icon.textContent.trim().toLowerCase();
+                const text = (icon.textContent || '').trim().toLowerCase();
                 return text === 'closed_caption_off' || text === 'closed_caption';
             });
 
             if (ccIcon) {
                 ccBtn = ccIcon.closest('button');
-                isOff = ccIcon.textContent.trim().toLowerCase() === 'closed_caption_off';
+                isOff = (ccIcon.textContent || '').trim().toLowerCase() === 'closed_caption_off';
             } else {
                 const btns = Array.from(document.querySelectorAll('button'));
                 ccBtn = btns.find(b => {
@@ -466,7 +503,7 @@
                     startTranscriptionEngine();
                 }
             } else {
-                console.warn("[Meet Extension] No se encontró el botón de subtítulos (CC) visible.");
+                console.debug("[Meet Extension] No se encontró el botón de subtítulos (CC) visible.");
             }
         }, 2000);
     }
@@ -474,8 +511,14 @@
     function setupMeetControls() {
         if (!ctx.extensionEnabled) return;
 
-        setupAutoLeave();
+        setupAutoLeave(notifyCallEnded);
         monitorCallAndSubtitles();
+
+        window.addEventListener("pagehide", () => {
+            if (loggedInCallGlobal) {
+                notifyCallEnded("tab-closed");
+            }
+        });
 
         setTimeout(() => {
             if (ctx.autoDisableAudio) disableMicrophone();

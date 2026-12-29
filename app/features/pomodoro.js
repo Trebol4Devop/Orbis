@@ -1,5 +1,5 @@
 import { state, savePomodoroState } from "../core/state.js";
-import { customAlert } from "../core/alerts.js";
+import { customAlert, customConfirm } from "../core/alerts.js";
 import { playNotificationSound, notify } from "../core/notifications.js";
 
 const pomodoroTime = document.getElementById("pomodoro-time");
@@ -231,12 +231,12 @@ function resetPomodoro() {
 }
 
 function resetPomodoroStats() {
-    if (confirm("¿Estás seguro de que quieres reiniciar los contadores de tiempo?")) {
+    customConfirm("¿Reiniciar los contadores de tiempo?", () => {
         state.pomodoroState.totalWorkSeconds = 0;
         state.pomodoroState.totalBreakSeconds = 0;
         savePomodoroState();
         updatePomodoroDisplay();
-    }
+    });
 }
 
 export function initPomodoro() {

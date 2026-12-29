@@ -44,6 +44,9 @@ function initThemeToggle() {
                 icon.classList.add("ph-moon");
             }
         }
+        const nextLabel = theme === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro";
+        btn.title = nextLabel;
+        btn.setAttribute("aria-label", nextLabel);
         if (label) {
             label.textContent = theme === "dark" ? "Modo claro" : "Modo oscuro";
         }
@@ -64,6 +67,12 @@ function initGlobalShortcuts() {
             document.querySelectorAll(".modal.active").forEach((modal) => {
                 modal.classList.remove("active");
             });
+        }
+    });
+
+    document.addEventListener("click", (e) => {
+        if (e.target.classList?.contains("modal") && e.target.classList.contains("active")) {
+            e.target.classList.remove("active");
         }
     });
 }
