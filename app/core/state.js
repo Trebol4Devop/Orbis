@@ -25,16 +25,28 @@ function loadTasks() {
 
 function loadTimersState() {
     const defaultTimers = {
-        estudio: { accumulated: 0, startTime: 0, isRunning: false },
-        trabajo: { accumulated: 0, startTime: 0, isRunning: false },
-        ejercicio: { accumulated: 0, startTime: 0, isRunning: false },
-        ocio: { accumulated: 0, startTime: 0, isRunning: false }
+        estudio: { accumulated: 0, startTime: 0, isRunning: false, label: "Estudio", goalMinutes: 0 },
+        trabajo: { accumulated: 0, startTime: 0, isRunning: false, label: "Trabajo", goalMinutes: 0 },
+        ejercicio: { accumulated: 0, startTime: 0, isRunning: false, label: "Ejercicio", goalMinutes: 0 },
+        ocio: { accumulated: 0, startTime: 0, isRunning: false, label: "Ocio", goalMinutes: 0 }
     };
     try {
         const raw = localStorage.getItem("devScheduleTimers");
         if (raw) {
             const parsed = JSON.parse(raw);
-            return { ...defaultTimers, ...parsed };
+            const merged = {};
+            for (const key in defaultTimers) {
+                merged[key] = {
+                    ...defaultTimers[key],
+                    ...(parsed?.[key] && typeof parsed[key] === "object" ? parsed[key] : {})
+                };
+                if (!merged[key].label || typeof merged[key].label !== "string") {
+                    merged[key].label = defaultTimers[key].label;
+                }
+                const goal = Number(merged[key].goalMinutes);
+                merged[key].goalMinutes = Number.isFinite(goal) && goal > 0 ? Math.round(goal) : 0;
+            }
+            return merged;
         }
     } catch (e) {}
     return defaultTimers;
@@ -116,7 +128,9 @@ export function saveTimersState() {
             timersToSave[key] = {
                 accumulated: state.timers[key].accumulated,
                 startTime: state.timers[key].startTime,
-                isRunning: state.timers[key].isRunning
+                isRunning: state.timers[key].isRunning,
+                label: state.timers[key].label || key,
+                goalMinutes: Number(state.timers[key].goalMinutes) > 0 ? Math.round(Number(state.timers[key].goalMinutes)) : 0
             };
         }
         localStorage.setItem("devScheduleTimers", JSON.stringify(timersToSave));
