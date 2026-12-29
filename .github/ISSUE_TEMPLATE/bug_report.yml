@@ -1,0 +1,44 @@
+name: Reporte de error
+description: Informa un fallo en Orbis.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: No incluyas API keys, tokens ni enlaces privados de reuniones.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área afectada
+      options:
+        - Dashboard web
+        - Servidor local
+        - Extensión
+        - Interfaz
+        - Documentación
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Descripción
+      placeholder: Qué ocurrió y qué comportamiento se esperaba.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos para reproducir
+      placeholder: |
+        1. Inicia Orbis con npm start
+        2. Abre la sección afectada
+        3. Ejecuta la acción
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Entorno
+      placeholder: Sistema operativo, versión de Node.js y navegador
+    validations:
+      required: false
