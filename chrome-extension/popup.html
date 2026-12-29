@@ -47,11 +47,11 @@
         <div class="panel status-box">
             <h3>Estado en vivo</h3>
             <div class="status-item">
-                <span>Micrófono:</span>
+                <span>Micrófono</span>
                 <span class="status-badge unknown" id="audioStatus">-</span>
             </div>
             <div class="status-item">
-                <span>Cámara:</span>
+                <span>Cámara</span>
                 <span class="status-badge unknown" id="videoStatus">-</span>
             </div>
         </div>
@@ -81,8 +81,8 @@
                 <span>Autologin opcional</span>
             </label>
             <div class="portal-fields">
-                <input type="text" id="uediUsername" placeholder="Usuario">
-                <input type="password" id="uediPassword" placeholder="Contraseña">
+                <input type="text" id="uediUsername" placeholder="Usuario" aria-label="Usuario" autocomplete="off" spellcheck="false">
+                <input type="password" id="uediPassword" placeholder="Contraseña" aria-label="Contraseña" autocomplete="off">
                 <button id="saveUEDICredentials" class="full-width" type="button">Guardar credenciales</button>
                 <button id="clearUEDICredentials" class="full-width" type="button">Limpiar</button>
             </div>
