@@ -1,0 +1,117 @@
+<p align="center">
+  <img src="assets/icons/orbis-logo.svg" alt="Logo de Orbis" width="88" height="88">
+</p>
+
+<h1 align="center">Orbis</h1>
+
+<p align="center">
+  Espacio de estudio local y de código abierto para estudiantes. Reúne horario de clases, tareas, calendario, temporizadores, Pomodoro y apuntes con transcripción en vivo.
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-blue.svg" alt="Licencia MIT"></a>
+  <a href="package.json"><img src="https://img.shields.io/badge/node-%3E%3D18-brightgreen.svg" alt="Node.js >= 18"></a>
+  <a href="docs/extension-guide.md"><img src="https://img.shields.io/badge/extensi%C3%B3n-Manifest%20v3-black.svg" alt="Chrome Manifest v3"></a>
+</p>
+
+---
+
+## Características
+
+- **Clases:** tarjetas con cuenta regresiva, estado en vivo, tiempo extra y barra de progreso.
+- **Tareas y analíticas:** lista priorizable con filtros, arrastrar y soltar en el calendario y extracción asistida desde capturas.
+- **Calendario:** vista mensual de entregas con reorganización directa.
+- **Temporizadores y Pomodoro:** cronómetros por categoría y ciclos de concentración con estadísticas locales.
+- **Notas y transcripción:** captura deduplicada de subtítulos de Google Meet, apuntes manuales, resúmenes con IA e integración opcional con NotebookLM.
+- **Extensión de navegador:** desactiva micrófono y cámara al unirse a Google Meet, sincroniza subtítulos y habilita atajos rápidos.
+
+Orbis opera de forma local, sin base de datos externa ni dependencias de npm.
+
+---
+
+## Inicio rápido
+
+Requisitos: [Node.js 18 o superior](https://nodejs.org/) y un navegador basado en Chromium para la extensión.
+
+```bash
+git clone https://github.com/0520Jose/Orbis.git
+cd Orbis
+npm start
+```
+
+Abre `http://localhost:5500` en tu navegador.
+
+Lanzadores incluidos:
+- **Linux / macOS:** `./scripts/start.sh` y `./scripts/start.sh --stop`
+- **Windows:** `scripts\start.bat`
+
+### Extensión de navegador
+
+1. Abre `chrome://extensions/`.
+2. Activa el **Modo de desarrollador**.
+3. Selecciona **Cargar descomprimida** y elige la carpeta `chrome-extension/`.
+4. Recarga la pestaña de Orbis.
+
+Consulta [docs/extension-guide.md](docs/extension-guide.md) para más información.
+
+---
+
+## Estructura del proyecto
+
+```text
+Orbis/
+├── index.html                  Interfaz principal
+├── serve-local.js              Servidor HTTP local en Node.js
+├── app/                        Módulos ES del cliente
+│   ├── main.js                 Punto de entrada y tema
+│   ├── core/                   Estado, alertas y notificaciones
+│   ├── data/                   Horario de demostración
+│   └── features/               Clases, tareas, Pomodoro, temporizadores y notas
+├── styles/style.css            Tokens y estilos de interfaz
+├── assets/icons/               Logotipo SVG, favicons y fuentes de iconos woff2
+├── chrome-extension/           Extensión Manifest v3
+├── examples/                   Archivos de ejemplo para importación
+├── scripts/                    Lanzadores, utilidades y verificación
+├── docs/                       Guías y documentación técnica
+├── DESIGN.md                   Definición de diseño
+└── .github/                    Plantillas y flujo CI
+```
+
+---
+
+## Configuración opcional
+
+- **Datos de ejemplo:** importa [examples/schedule.example.json](examples/schedule.example.json) desde **Editar → Importar**.
+- **Puerto y host:** consulta [.env.example](.env.example). El servidor escucha por defecto en `127.0.0.1`.
+- **IA y NotebookLM:** revisa [docs/notebooklm-setup.md](docs/notebooklm-setup.md).
+
+---
+
+## Verificación
+
+```bash
+npm run verify
+```
+
+Valida la sintaxis de los archivos JavaScript y la integridad de los archivos JSON.
+
+---
+
+## Documentación
+
+- [Instalación](docs/setup.md)
+- [Arquitectura](docs/architecture.md)
+- [Guía de la extensión](docs/extension-guide.md)
+- [IA y NotebookLM](docs/notebooklm-setup.md)
+- [Definición de diseño](DESIGN.md)
+- [Contribución](CONTRIBUTING.md)
+- [Seguridad](SECURITY.md)
+- [Cambios](CHANGELOG.md)
+
+## Contribución
+
+Consulta [CONTRIBUTING.md](CONTRIBUTING.md) para conocer el flujo de ramas, la convención de commits y los estándares de código y documentación.
+
+## Licencia
+
+Distribuido bajo la licencia [MIT](LICENSE).

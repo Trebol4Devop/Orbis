@@ -1,0 +1,116 @@
+<p align="center">
+  <img src="assets/icons/orbis-logo.svg" alt="Logo de Orbis" width="56" height="56">
+</p>
+
+# Definición de Diseño
+
+Este documento establece los parámetros visuales, escalas, componentes y reglas de redacción de la interfaz de **Orbis**.
+
+---
+
+## Principios
+
+1. **Superficies opacas:** la jerarquía se construye con escalones de luminancia y bordes sutiles, sin depender de transparencias ni desenfoques.
+2. **Legibilidad mínima:** ningún texto de la interfaz utiliza un tamaño inferior a `12px`; el tamaño base es `14px`.
+3. **Objetivos de interacción:** los botones y controles interactivos estándar mantienen una altura o dimensión mínima de `36px`.
+4. **Sobriedad visual:** se muestran únicamente iconos y textos con función directa.
+5. **Consistencia:** el dashboard web y el popup de la extensión comparten paleta, tipografía y radios.
+
+---
+
+## Paleta de colores
+
+### Tema oscuro
+
+| Token | Valor | Uso |
+|---|---|---|
+| `--shell-bg` | `#0e0e0e` | Fondo exterior y barra lateral |
+| `--bg-dark` | `#0d0d0d` | Fondos profundos |
+| `--window-body-bg` | `#131313` | Superficie principal de trabajo |
+| `--card-bg` | `#191919` | Tarjetas y paneles |
+| `--soft-surface` | `#1f1f1f` | Campos y controles suaves |
+| `--hover-surface` | `#262626` | Estado hover |
+| `--text-primary` | `#e6e6e6` | Texto principal |
+| `--text-secondary` | `#ababab` | Texto secundario |
+| `--accent-blue` | `#e2e2e2` | Acento principal neutro |
+| `--accent-on` | `#191919` | Texto sobre acento principal |
+| `--accent-green` | `#b5ccba` | Éxito y estado conectado |
+| `--accent-orange` | `#e0a458` | Advertencia y prioridad media |
+| `--accent-red` | `#d98883` | Error, eliminación y prioridad alta |
+| `--border-color` | `rgba(198, 198, 198, 0.10)` | Borde estándar |
+| `--outline-active` | `rgba(198, 198, 198, 0.28)` | Borde activo y foco |
+
+### Tema claro
+
+| Token | Valor | Uso |
+|---|---|---|
+| `--shell-bg` | `#ececec` | Fondo exterior y barra lateral |
+| `--window-body-bg` | `#f4f4f4` | Superficie principal de trabajo |
+| `--card-bg` | `#ffffff` | Tarjetas y paneles |
+| `--soft-surface` | `#e8e8e8` | Campos y controles suaves |
+| `--hover-surface` | `#dedede` | Estado hover |
+| `--text-primary` | `#1a1a1a` | Texto principal |
+| `--text-secondary` | `#5c5c5c` | Texto secundario |
+| `--accent-green` | `#3c7a52` | Éxito y estado conectado |
+| `--accent-orange` | `#c47d24` | Advertencia y prioridad media |
+| `--accent-red` | `#b54d48` | Error, eliminación y prioridad alta |
+
+---
+
+## Tipografía
+
+```css
+--font-sans: "Google Sans Flex", "Google Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+--font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+```
+
+| Token | Valor | Uso |
+|---|---|---|
+| `--fs-xs` | `0.75rem` | Etiquetas breves, badges y tooltips |
+| `--fs-sm` | `0.8125rem` | Metadatos y texto secundario |
+| `--fs-base` | `0.875rem` | Texto general, botones y campos |
+| `--fs-md` | `0.95rem` | Títulos de elementos y controles destacados |
+| `--fs-lg` | `1.125rem` | Títulos de tarjetas y paneles |
+| `--fs-xl` | `1.55rem` | Encabezado principal de vista |
+
+Los contadores numéricos dinámicos utilizan `font-variant-numeric: tabular-nums`.
+
+---
+
+## Espaciado, radios y dimensiones
+
+### Espaciado
+- `--space-1`: `4px`
+- `--space-2`: `8px`
+- `--space-3`: `12px`
+- `--space-4`: `16px`
+- `--space-5`: `20px`
+- `--space-6`: `24px`
+
+### Radios
+- `--radius-sm`: `8px`
+- `--radius-md`: `10px`
+- `--radius-window`: `15px`
+- `--radius-lg`: `16px`
+- `--radius-xl`: `20px`
+- `--radius-pill`: `999px`
+
+### Controles y estructura
+- `--control-sm`: `36px`
+- `--control-md`: `40px`
+- `--control-lg`: `46px`
+- Ancho de barra lateral en escritorio: `66px`
+
+---
+
+## Identidad gráfica
+
+El logotipo oficial se encuentra en `assets/icons/orbis-logo.svg`. Los favicons e iconos de extensión residen en `assets/icons/` y `chrome-extension/icons/`.
+
+## Redacción de interfaz
+
+- Títulos en mayúscula inicial de oración.
+- Botones con verbo imperativo concreto.
+- Mensajes breves, claros y orientados a la acción.
+- Etiquetas visibles en todos los campos de formulario.
+- Atributo `aria-label` obligatorio en botones que muestran únicamente un icono.
