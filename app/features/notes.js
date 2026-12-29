@@ -419,13 +419,9 @@ function resolveCourseAndType(incomingClassName, notesText, transcriptText, inco
 function initNotebookLMConfig(refreshMainStatus) {
     const apiModal = document.getElementById("api-config-modal");
     const badge = document.getElementById("notebooklm-status-badge");
-    const inpProjectId = document.getElementById("notebooklm-project-id");
-    const inpClientId = document.getElementById("notebooklm-client-id");
-    const inpClientSecret = document.getElementById("notebooklm-client-secret");
-    const redirectEl = document.getElementById("notebooklm-redirect-uri");
+    const envHint = document.getElementById("notebooklm-env-hint");
     const btnConnect = document.getElementById("btn-notebooklm-connect");
     const btnDisconnect = document.getElementById("btn-notebooklm-disconnect");
-    const btnSaveApi = document.getElementById("btn-save-api");
     const apiBtn = document.getElementById("menu-api-btn");
 
     if (!apiModal || !badge) return;
@@ -436,17 +432,8 @@ function initNotebookLMConfig(refreshMainStatus) {
             if (!res.ok) return null;
             const status = await res.json();
 
-            if (inpProjectId && !inpProjectId.value && status.projectId) {
-                inpProjectId.value = status.projectId;
-            }
-            if (inpClientId && !inpClientId.value && status.clientId) {
-                inpClientId.value = status.clientId;
-            }
-            if (inpClientSecret && status.hasClientSecret && !inpClientSecret.value) {
-                inpClientSecret.placeholder = "•••••••• (guardado)";
-            }
-            if (redirectEl && status.redirectUri) {
-                redirectEl.textContent = status.redirectUri;
+            if (envHint) {
+                envHint.hidden = Boolean(status.configured);
             }
 
             if (status.connected) {
@@ -455,7 +442,7 @@ function initNotebookLMConfig(refreshMainStatus) {
                 if (btnConnect) btnConnect.innerHTML = '<i class="ph-bold ph-google-logo"></i> Reconectar';
                 if (btnDisconnect) btnDisconnect.style.display = "inline-flex";
             } else {
-                badge.textContent = status.configured ? "Listo para conectar" : "Sin conectar";
+                badge.textContent = status.configured ? "Listo para conectar" : "Sin configurar";
                 badge.classList.remove("connected");
                 if (btnConnect) btnConnect.innerHTML = '<i class="ph-bold ph-google-logo"></i> Conectar';
                 if (btnDisconnect) btnDisconnect.style.display = "none";
@@ -468,43 +455,13 @@ function initNotebookLMConfig(refreshMainStatus) {
         }
     };
 
-    const saveConfig = async () => {
-        const projectId = (inpProjectId?.value || "").trim();
-        const clientId = (inpClientId?.value || "").trim();
-        const clientSecret = (inpClientSecret?.value || "").trim();
-
-        const res = await fetch(`${getLocalApiBase()}/api/notebooklm/config`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ projectId, clientId, clientSecret })
-        });
-        if (!res.ok) {
-            throw new Error("No se pudo guardar la configuración de NotebookLM.");
-        }
-        if (inpClientSecret && clientSecret) {
-            inpClientSecret.value = "";
-            inpClientSecret.placeholder = "•••••••• (guardado)";
-        }
-    };
-
     apiBtn?.addEventListener("click", loadStatus);
-
-    btnSaveApi?.addEventListener("click", async () => {
-        try {
-            await saveConfig();
-            await loadStatus();
-        } catch (e) {
-            customAlert(e.message);
-        }
-    });
 
     btnConnect?.addEventListener("click", async () => {
         try {
-            await saveConfig();
             const status = await loadStatus();
             if (!status?.configured) {
-                document.getElementById("notebooklm-config-details")?.setAttribute("open", "");
-                customAlert("Completa Project ID, Client ID y Client Secret.");
+                customAlert("Configura NOTEBOOKLM_PROJECT_ID, NOTEBOOKLM_CLIENT_ID y NOTEBOOKLM_CLIENT_SECRET en .env y reinicia el servidor.");
                 return;
             }
             window.open(
