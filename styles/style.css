@@ -32,6 +32,12 @@ html {
     --control-md: 46px;
     --control-lg: 52px;
 
+    --ease-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
+    --ease-exit: cubic-bezier(0.3, 0, 0.8, 0.15);
+    --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+    --dur-enter: 340ms;
+    --dur-exit: 220ms;
+
     --shell-bg: #ececec;
     --bg-dark: #e4e4e4;
     --window-body-bg: #f4f4f4;
@@ -324,22 +330,33 @@ summary:focus-visible {
 }
 
 .menu-dropdown-panel {
-    display: none;
+    display: flex;
     position: absolute;
-    left: calc(100% + 12px);
+    left: calc(100% + 14px);
     bottom: 0;
-    min-width: 156px;
-    padding: 6px;
-    border-radius: 14px;
+    min-width: 176px;
+    padding: 8px;
+    border-radius: 0 20px 20px 0;
+    border: 1px solid var(--border-color);
     background: var(--menu-panel-bg);
-    box-shadow: var(--shadow-float), var(--glass-border);
+    box-shadow: var(--shadow-float);
     flex-direction: column;
-    gap: 2px;
+    gap: 4px;
     z-index: 2500;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateX(-18px) scale(0.96);
+    transform-origin: left bottom;
+    transition: opacity var(--dur-exit) var(--ease-exit), transform var(--dur-exit) var(--ease-exit), visibility var(--dur-exit);
 }
 
 .menu-dropdown.open > .menu-dropdown-panel {
-    display: flex;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(0) scale(1);
+    transition: opacity var(--dur-enter) var(--ease-enter), transform var(--dur-enter) var(--ease-enter), visibility 0s;
 }
 
 .menu-dropdown-item {
@@ -878,8 +895,8 @@ button:active {
     border-radius: 14px;
     box-shadow: var(--shadow-md);
     transform: none;
-    cursor: default;
-    animation: popExpand 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    cursor: pointer;
+    animation: popExpand var(--dur-enter) var(--ease-enter) forwards;
 }
 
 @keyframes popExpand {
@@ -1713,39 +1730,118 @@ button:active {
     color: var(--accent-on);
 }
 
-/* Modales */
+/* Submenús deslizantes acoplados a los bordes */
 .modal {
-    display: none;
+    display: flex;
     position: fixed;
     inset: 0;
     background: var(--scrim);
     z-index: 3000;
     align-items: center;
     justify-content: center;
-    padding: 1rem;
+    padding: 0;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity var(--dur-exit) var(--ease-exit), visibility var(--dur-exit);
 }
 
 .modal.active {
-    display: flex;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity var(--dur-enter) var(--ease-standard), visibility 0s;
 }
 
 .modal-content {
     background: var(--menu-panel-bg);
-    padding: 1.5rem 1.6rem;
-    border-radius: var(--radius-xl);
+    padding: 1.75rem 1.85rem;
+    border-radius: 24px;
     border: 1px solid var(--border-color);
-    max-width: 94vw;
-    max-height: 90vh;
+    max-width: 96vw;
+    max-height: 100dvh;
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
     box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: transform var(--dur-exit) var(--ease-exit), opacity var(--dur-exit) var(--ease-exit);
 }
 
-.modal-sm { width: min(440px, 94vw); }
+.modal.active .modal-content {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition: transform var(--dur-enter) var(--ease-enter), opacity calc(var(--dur-enter) * 0.75) var(--ease-standard);
+}
+
+.modal[data-drawer="right"] {
+    justify-content: flex-end;
+    align-items: stretch;
+}
+
+.modal[data-drawer="right"] .modal-content {
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 24px 0 0 24px;
+    border-right: none;
+    transform: translateX(100%);
+}
+
+.modal[data-drawer="right-center"] {
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.modal[data-drawer="right-center"] .modal-content {
+    border-radius: 24px 0 0 24px;
+    border-right: none;
+    transform: translateX(100%);
+}
+
+.modal[data-drawer="left"] {
+    justify-content: flex-start;
+    align-items: flex-end;
+}
+
+.modal[data-drawer="left"] .modal-content {
+    max-height: 92dvh;
+    border-radius: 0 24px 0 0;
+    border-left: none;
+    border-bottom: none;
+    transform: translateX(-100%);
+}
+
+.modal[data-drawer="bottom"] {
+    justify-content: center;
+    align-items: flex-end;
+}
+
+.modal[data-drawer="bottom"] .modal-content {
+    max-height: 82dvh;
+    border-radius: 24px 24px 0 0;
+    border-bottom: none;
+    transform: translateY(100%);
+}
+
+.modal.active[data-drawer="right"] .modal-content,
+.modal.active[data-drawer="right-center"] .modal-content,
+.modal.active[data-drawer="left"] .modal-content,
+.modal.active[data-drawer="bottom"] .modal-content {
+    transform: translate3d(0, 0, 0);
+}
+
+.modal[data-drawer="right"] .modal-footer {
+    margin-top: auto;
+    padding-top: 1.5rem;
+}
+
+.modal-sm { width: min(460px, 94vw); }
 .modal-md { width: min(560px, 94vw); }
-.modal-lg { width: min(630px, 94vw); }
-.analytics-content { width: min(720px, 94vw); }
+.modal-lg { width: min(620px, 94vw); }
+.analytics-content { width: min(700px, 94vw); }
 
 .modal-header-flex {
     display: flex;
@@ -2021,6 +2117,7 @@ button:active {
 }
 
 .modal-content .btn-cancel,
+.modal-content .btn-secondary,
 .modal-content .provider-pill,
 .modal-content .stat-card,
 .modal-content .analytics-panel,
@@ -2029,9 +2126,11 @@ button:active {
 .modal-content .notebooklm-details,
 .modal-content .status-badge:not(.connected) {
     background: var(--input-bg);
+    box-shadow: none;
 }
 
 .modal-content .btn-cancel:hover,
+.modal-content .btn-secondary:hover,
 .modal-content .provider-pill:hover {
     background: var(--hover-surface);
 }
@@ -3089,7 +3188,10 @@ button:active {
     .menu-dropdown-panel {
         left: auto;
         right: 0;
-        bottom: calc(100% + 10px);
+        bottom: calc(100% + 12px);
+        border-radius: 20px 20px 0 0;
+        transform: translateY(16px) scale(0.96);
+        transform-origin: right bottom;
     }
 
     .bar-icon-btn[data-label]::before,
@@ -3161,9 +3263,29 @@ button:active {
         padding: 1rem 0.85rem;
     }
 
-    .modal-content {
-        padding: 1.15rem;
+    .modal[data-drawer="right"],
+    .modal[data-drawer="right-center"],
+    .modal[data-drawer="left"],
+    .modal[data-drawer="bottom"] {
+        justify-content: center;
+        align-items: flex-end;
+    }
+
+    .modal-content,
+    .modal[data-drawer="right"] .modal-content,
+    .modal[data-drawer="right-center"] .modal-content,
+    .modal[data-drawer="left"] .modal-content,
+    .modal[data-drawer="bottom"] .modal-content {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
         max-height: 88dvh;
+        border-radius: 24px 24px 0 0;
+        border-left: none;
+        border-right: none;
+        border-bottom: none;
+        padding: 1.35rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom, 0px));
+        transform: translateY(100%);
     }
 
     .focus-task-actions {

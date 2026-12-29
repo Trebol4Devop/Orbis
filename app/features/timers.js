@@ -35,15 +35,19 @@ export function initTimers() {
         updateDisplay(type);
 
         card.addEventListener("click", (e) => {
-            if (e.target.closest(".controls") || e.target.closest(".btn-close-timer")) return;
-            if (!card.classList.contains("expanded")) {
-                card.classList.add("expanded");
-            }
+            if (e.target.closest(".controls")) return;
+            card.classList.toggle("expanded");
         });
 
         btnClose?.addEventListener("click", (e) => {
             e.stopPropagation();
             card.classList.remove("expanded");
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && card.classList.contains("expanded")) {
+                card.classList.remove("expanded");
+            }
         });
 
         btnStart?.addEventListener("click", (e) => {
