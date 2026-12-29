@@ -364,12 +364,12 @@
             right: "18px",
             background: "#181818",
             color: "#f5f5f5",
-            padding: "10px 14px",
-            borderRadius: "10px",
+            padding: "12px 16px",
+            borderRadius: "12px",
             fontSize: "13px",
             fontWeight: "600",
-            fontFamily: "system-ui, -apple-system, sans-serif",
-            boxShadow: "0 8px 24px rgba(0, 0, 0, 0.25)",
+            fontFamily: '"Google Sans Flex", "Google Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+            boxShadow: "0 12px 32px rgba(0, 0, 0, 0.35)",
             zIndex: "999999"
         });
         document.body?.appendChild(toast);

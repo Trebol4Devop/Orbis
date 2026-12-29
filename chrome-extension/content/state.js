@@ -6,5 +6,6 @@ Object.assign(window.DevScheduleContent, {
     extensionEnabled: true,
     autoDisableAudio: true,
     autoDisableVideo: true,
+    autoEnableCaptions: true,
     autoJoinExecuted: false
 });

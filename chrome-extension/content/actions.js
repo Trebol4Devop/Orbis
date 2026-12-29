@@ -27,8 +27,7 @@
     function disableMicrophone() {
         const btn = ctx.getMicrophoneButton();
         if (!btn) return;
-        const isOn = isAudioOn();
-        if (isOn === true || isOn === null) {
+        if (isAudioOn() === true) {
             forceClick(btn);
         }
     }
@@ -36,15 +35,14 @@
     function disableCamera() {
         const btn = ctx.getCameraButton();
         if (!btn) return;
-        const isOn = isVideoOn();
-        if (isOn === true || isOn === null) {
+        if (isVideoOn() === true) {
             forceClick(btn);
         }
     }
 
     function disableBoth() {
         disableMicrophone();
-        setTimeout(disableCamera, 800);
+        disableCamera();
     }
 
     function toggleMicrophone() {
@@ -486,7 +484,7 @@
             if (ccBtn && ccBtn.offsetWidth > 0) {
                 // Solo activar subtítulos al iniciar la reunión por primera vez (ccAutoActivated == false)
                 if (isOff) {
-                    if (!ccAutoActivated) {
+                    if (ctx.autoEnableCaptions && !ccAutoActivated) {
                         console.log("[Meet Extension] Los subtítulos están APAGADOS al iniciar la reunión. Activando automáticamente por única vez...");
                         forceClick(ccBtn);
                         ccAutoActivated = true;
