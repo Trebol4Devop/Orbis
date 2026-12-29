@@ -4,8 +4,35 @@ const fs = require("fs");
 const path = require("path");
 
 const root = __dirname;
-const port = Number(process.env.PORT || process.env.DEVSCHEDULE_PORT) || 5500;
+const host = process.env.ORBIS_HOST || "127.0.0.1";
+const port = Number(process.env.PORT || process.env.ORBIS_PORT) || 5500;
 const authFilePath = path.join(root, ".notebooklm-auth.json");
+const MAX_BODY_BYTES = 2 * 1024 * 1024;
+const ALLOWED_ORIGINS = new Set([
+    `http://localhost:${port}`,
+    `http://127.0.0.1:${port}`
+]);
+const BLOCKED_TOP_LEVEL = new Set(["definitions", "node_modules"]);
+
+function escapeHtml(value) {
+    return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
+function isBlockedStaticPath(relPath) {
+    const normalized = relPath.split(path.sep).join("/");
+    const parts = normalized.split("/").filter(Boolean);
+    if (parts.length === 0) return true;
+    if (parts.some((part) => part.startsWith("."))) return true;
+    if (BLOCKED_TOP_LEVEL.has(parts[0])) return true;
+    const base = parts[parts.length - 1].toLowerCase();
+    if (base.endsWith(".local.json") || base.startsWith("backup_")) return true;
+    return false;
+}
 
 const mimeTypes = {
     ".html": "text/html; charset=utf-8",
@@ -52,8 +79,22 @@ function saveNotebookAuth(data) {
 function readRequestBody(req) {
     return new Promise((resolve, reject) => {
         const chunks = [];
-        req.on("data", chunk => chunks.push(chunk));
-        req.on("end", () => resolve(Buffer.concat(chunks).toString("utf8")));
+        let totalBytes = 0;
+        let aborted = false;
+        req.on("data", chunk => {
+            if (aborted) return;
+            totalBytes += chunk.length;
+            if (totalBytes > MAX_BODY_BYTES) {
+                aborted = true;
+                req.destroy();
+                reject(new Error("El cuerpo de la solicitud excede el límite permitido."));
+                return;
+            }
+            chunks.push(chunk);
+        });
+        req.on("end", () => {
+            if (!aborted) resolve(Buffer.concat(chunks).toString("utf8"));
+        });
         req.on("error", reject);
     });
 }
@@ -237,11 +278,23 @@ function sendJson(res, status, data) {
 }
 
 const server = http.createServer(async (req, res) => {
-    res.setHeader("Access-Control-Allow-Origin", "*");
+    const origin = req.headers.origin;
+    if (origin && ALLOWED_ORIGINS.has(origin)) {
+        res.setHeader("Access-Control-Allow-Origin", origin);
+        res.setHeader("Vary", "Origin");
+    }
     res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
     res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.setHeader("X-Frame-Options", "DENY");
+    res.setHeader("Referrer-Policy", "no-referrer");
 
     if (req.method === "OPTIONS") {
+        if (origin && !ALLOWED_ORIGINS.has(origin)) {
+            res.writeHead(403);
+            res.end();
+            return;
+        }
         res.writeHead(204);
         res.end();
         return;
@@ -251,7 +304,7 @@ const server = http.createServer(async (req, res) => {
     const urlPath = reqUrl.pathname;
     const redirectUri = `http://localhost:${port}/api/notebooklm/callback`;
 
-    // API: Estado de conexión NotebookLM
+    // Estado de conexión NotebookLM
     if (urlPath === "/api/notebooklm/status" && req.method === "GET") {
         const auth = loadNotebookAuth();
         const connected = Boolean(auth.refreshToken || (auth.accessToken && auth.expiryDate && auth.expiryDate > Date.now()));
@@ -266,7 +319,7 @@ const server = http.createServer(async (req, res) => {
         return;
     }
 
-    // API: Guardar credenciales OAuth 2.0 de Google Cloud para NotebookLM
+    // Configuración OAuth local para NotebookLM
     if (urlPath === "/api/notebooklm/config" && req.method === "POST") {
         try {
             const bodyStr = await readRequestBody(req);
@@ -297,7 +350,7 @@ const server = http.createServer(async (req, res) => {
         return;
     }
 
-    // API: Iniciar flujo OAuth 2.0 con Google
+    // Inicio del flujo OAuth con Google
     if (urlPath === "/api/notebooklm/auth" && req.method === "GET") {
         const auth = loadNotebookAuth();
         if (!auth.clientId || !auth.clientSecret || !auth.projectId) {
@@ -319,14 +372,14 @@ const server = http.createServer(async (req, res) => {
         return;
     }
 
-    // API: Callback OAuth 2.0 de Google
+    // Callback OAuth de Google
     if (urlPath === "/api/notebooklm/callback" && req.method === "GET") {
         const code = reqUrl.searchParams.get("code");
         const errorParam = reqUrl.searchParams.get("error");
 
         if (errorParam || !code) {
             res.writeHead(400, { "Content-Type": "text/html; charset=utf-8" });
-            res.end(`<!DOCTYPE html><html><body style="font-family:sans-serif;padding:24px;"><h3>Autorización cancelada</h3><p>${errorParam || "No se recibió código de autorización."}</p></body></html>`);
+            res.end(`<!DOCTYPE html><html><body style="font-family:sans-serif;padding:24px;"><h3>Autorización cancelada</h3><p>${escapeHtml(errorParam || "No se recibió código de autorización.")}</p></body></html>`);
             return;
         }
 
@@ -365,18 +418,18 @@ const server = http.createServer(async (req, res) => {
                 <h3>Conectado a NotebookLM</h3>
                 <p>Ya puedes cerrar esta pestaña.</p>
                 <script>
-                    try { window.opener && window.opener.postMessage({ type: "NOTEBOOKLM_AUTH_SUCCESS" }, "*"); } catch (e) {}
+                    try { window.opener && window.opener.postMessage({ type: "NOTEBOOKLM_AUTH_SUCCESS" }, window.location.origin); } catch (e) {}
                     setTimeout(() => window.close(), 600);
                 </script>
             </body></html>`);
         } catch (err) {
             res.writeHead(500, { "Content-Type": "text/html; charset=utf-8" });
-            res.end(`<!DOCTYPE html><html><body style="font-family:sans-serif;padding:24px;"><h3>Error conectando con Google</h3><p>${err.message}</p></body></html>`);
+            res.end(`<!DOCTYPE html><html><body style="font-family:sans-serif;padding:24px;"><h3>Error conectando con Google</h3><p>${escapeHtml(err.message)}</p></body></html>`);
         }
         return;
     }
 
-    // API: Desconectar cuenta de NotebookLM (mantiene Client ID / Secret / Project ID)
+    // Desconexión de cuenta NotebookLM
     if (urlPath === "/api/notebooklm/disconnect" && req.method === "POST") {
         const auth = loadNotebookAuth();
         auth.accessToken = "";
@@ -387,7 +440,7 @@ const server = http.createServer(async (req, res) => {
         return;
     }
 
-    // API: Subir apunte directamente a NotebookLM (sin guardado local)
+    // Carga de apunte en NotebookLM
     if (urlPath === "/api/notebooklm/upload" && req.method === "POST") {
         try {
             const bodyStr = await readRequestBody(req);
@@ -450,7 +503,7 @@ const server = http.createServer(async (req, res) => {
         return;
     }
 
-    // API: Proxy para claves Vertex AI Express Mode (AQ....)
+    // Proxy para Vertex AI Express Mode
     if (urlPath === "/api/ai/vertex" && req.method === "POST") {
         try {
             const bodyStr = await readRequestBody(req);
@@ -484,11 +537,19 @@ const server = http.createServer(async (req, res) => {
         return;
     }
 
-    const sanitizedUrl = decodeURIComponent(urlPath).replace(/^\/+/, "");
+    let sanitizedUrl;
+    try {
+        sanitizedUrl = decodeURIComponent(urlPath).replace(/^\/+/, "");
+    } catch {
+        res.writeHead(400, { "Content-Type": "text/plain; charset=utf-8" });
+        res.end("Bad request");
+        return;
+    }
+
     const filePath = path.resolve(root, sanitizedUrl);
 
     const relToRoot = path.relative(root, filePath);
-    if (relToRoot.startsWith("..") || path.isAbsolute(relToRoot)) {
+    if (relToRoot.startsWith("..") || path.isAbsolute(relToRoot) || isBlockedStaticPath(relToRoot)) {
         res.writeHead(403, { "Content-Type": "text/plain; charset=utf-8" });
         res.end("Forbidden");
         return;
@@ -522,6 +583,6 @@ server.on("error", (err) => {
     process.exit(1);
 });
 
-server.listen(port, () => {
-    console.log(`Orbis disponible en http://localhost:${port}`);
+server.listen(port, host, () => {
+    console.log(`Orbis disponible en http://${host === "127.0.0.1" ? "localhost" : host}:${port}`);
 });
