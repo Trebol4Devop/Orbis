@@ -1,1 +1,35 @@
+# Private local credentials & tokens
 .notebooklm-auth.json
+.env
+.env.*
+!.env.example
+
+# Private AI definitions and project log (never commit)
+definitions/
+
+# Local schedule backups (use examples/schedule.example.json instead)
+backup_devschedule.json
+backup_orbis.json
+*.local.json
+
+# Dependencies & build output
+node_modules/
+dist/
+build/
+coverage/
+
+# Logs & runtime files
+*.log
+*.pid
+npm-debug.log*
+.cache/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+.vscode/
+.idea/

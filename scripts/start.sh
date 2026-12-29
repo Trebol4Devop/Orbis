@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 SERVER_SCRIPT="$PROJECT_DIR/serve-local.js"
-PORT="${PORT:-${DEVSCHEDULE_PORT:-5500}}"
+PORT="${PORT:-${ORBIS_PORT:-5500}}"
 URL="http://localhost:${PORT}"
-PID_FILE="${XDG_RUNTIME_DIR:-/tmp}/devschedule-server-${PORT}.pid"
-LOG_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/devschedule"
+PID_FILE="${XDG_RUNTIME_DIR:-/tmp}/orbis-server-${PORT}.pid"
+LOG_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/orbis"
 LOG_FILE="$LOG_DIR/server.log"
 
 is_server_ready() {
@@ -22,25 +23,24 @@ if [[ "${1:-}" == "--stop" ]]; then
         PID="$(cat "$PID_FILE")"
         if [[ -n "$PID" ]] && kill -0 "$PID" 2>/dev/null; then
             kill "$PID"
-            echo "Servidor DevSchedule detenido (PID $PID)."
+            echo "Servidor Orbis detenido (PID $PID)."
         else
-            echo "El servidor DevSchedule no estaba en ejecución."
+            echo "El servidor Orbis no estaba en ejecución."
         fi
         rm -f "$PID_FILE"
     else
-        echo "No se encontró archivo PID para el puerto ${PORT}."
+        echo "No existe archivo PID para el puerto ${PORT}."
     fi
     exit 0
 fi
 
 if ! command -v node >/dev/null 2>&1; then
     echo "Error: Node.js no está instalado o no se encuentra en PATH." >&2
-    echo "Instala Node.js (por ejemplo, con tu gestor de paquetes o nvm) e inténtalo de nuevo." >&2
     exit 1
 fi
 
 if [[ ! -f "$SERVER_SCRIPT" ]]; then
-    echo "Error: No se encontró serve-local.js en $PROJECT_DIR" >&2
+    echo "Error: No se encontró serve-local.js en $PROJECT_DIR." >&2
     exit 1
 fi
 
@@ -63,9 +63,8 @@ if ! is_server_ready; then
     done
 
     if [[ "$ready" -ne 1 ]]; then
-        echo "Error: No se pudo iniciar DevSchedule en $URL." >&2
+        echo "Error: No se pudo iniciar Orbis en $URL." >&2
         if [[ -f "$LOG_FILE" ]]; then
-            echo "--- Últimas líneas de $LOG_FILE ---" >&2
             tail -n 20 "$LOG_FILE" >&2 || true
         fi
         exit 1
@@ -77,5 +76,5 @@ if [[ "$(uname -s)" == "Darwin" ]] && command -v open >/dev/null 2>&1; then
 elif command -v xdg-open >/dev/null 2>&1 && [[ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]]; then
     xdg-open "$URL" >/dev/null 2>&1 &
 else
-    echo "DevSchedule listo en $URL"
+    echo "Orbis disponible en $URL"
 fi
