@@ -6,15 +6,14 @@
     <title>Orbis</title>
     <link rel="icon" type="image/svg+xml" href="assets/icons/orbis-logo.svg?v=1">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon.png?v=2">
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
-    <link rel="stylesheet" href="styles/style.css?v=7">
+    <link rel="stylesheet" href="styles/style.css?v=8">
     <link rel="stylesheet" type="text/css" href="assets/icons/phosphor/src/regular/style.css">
     <link rel="stylesheet" type="text/css" href="assets/icons/phosphor/src/fill/style.css">
     <link rel="stylesheet" type="text/css" href="assets/icons/phosphor/src/bold/style.css">
 </head>
 <body>
-    <div class="caelestia-shell">
-        <aside class="caelestia-bar" aria-label="Navegación principal">
+    <div class="app-shell">
+        <aside class="app-bar" aria-label="Navegación principal">
             <div class="bar-top">
                 <span class="bar-logo" title="Orbis" aria-hidden="true">
                     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -57,21 +56,19 @@
                     <button id="btn-theme-toggle" class="bar-icon-btn theme-toggle" type="button" data-label="Tema" aria-label="Cambiar tema" title="Cambiar tema">
                         <i class="ph-bold ph-moon"></i>
                     </button>
-                    <span class="bar-status-icon" aria-hidden="true"><i class="ph-bold ph-wifi-high"></i></span>
-                    <span class="bar-status-icon" aria-hidden="true"><i class="ph-bold ph-battery-high"></i></span>
                 </div>
             </div>
         </aside>
 
-        <div class="hypr-workspace">
-            <div class="hypr-window">
+        <div class="app-workspace">
+            <div class="app-window">
                 <main class="main-content">
         <section id="view-clases" class="view active">
             <div class="view-hero">
                 <h2>Clases</h2>
                 <div class="hero-actions">
-                    <label class="orbis-switch" id="wrap-auto-sync-usac" title="Sincronización automática USAC">
-                        <input type="checkbox" id="toggle-auto-sync-usac" aria-label="Sincronización automática USAC">
+                    <label class="orbis-switch" id="wrap-auto-sync-portal" title="Sincronización automática">
+                        <input type="checkbox" id="toggle-auto-sync-portal" aria-label="Sincronización automática de portal">
                         <span class="orbis-switch-track"></span>
                     </label>
                     <button id="btn-add-class" class="btn-action-primary" type="button"><i class="ph-bold ph-plus"></i> Nueva clase</button>
@@ -141,7 +138,7 @@
                         <i class="ph-bold ph-plus-circle"></i>
                         <input type="text" id="new-todo" placeholder="Nueva tarea...">
                     </div>
-                    <button id="btn-upload-screenshot" class="icon-action-btn" type="button"><i class="ph-bold ph-scan"></i> Analizar IA</button>
+                    <button id="btn-upload-screenshot" class="icon-action-btn" type="button"><i class="ph-bold ph-scan"></i> Desde captura</button>
                     <button id="add-todo-btn" class="btn-action-primary" type="button"><i class="ph-bold ph-plus"></i> Añadir</button>
                 </div>
                 <input type="file" id="screenshot-input" accept="image/*" style="display: none;">
@@ -259,7 +256,7 @@
                 <div class="hero-actions">
                     <button id="notes-auto-status" class="auto-status-pill" type="button" title="Configurar NotebookLM y API">
                         <i class="ph-bold ph-notebook"></i>
-                        <span id="notes-auto-status-text">Resumen automático activo</span>
+                        <span id="notes-auto-status-text">Auto-resumen</span>
                     </button>
                 </div>
             </div>
