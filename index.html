@@ -7,7 +7,7 @@
     <title>Orbis</title>
     <link rel="icon" type="image/svg+xml" href="assets/icons/orbis-logo.svg?v=1">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon.png?v=2">
-    <link rel="stylesheet" href="styles/style.css?v=9">
+    <link rel="stylesheet" href="styles/style.css?v=12">
     <link rel="stylesheet" type="text/css" href="assets/icons/phosphor/src/regular/style.css">
     <link rel="stylesheet" type="text/css" href="assets/icons/phosphor/src/fill/style.css">
     <link rel="stylesheet" type="text/css" href="assets/icons/phosphor/src/bold/style.css">
@@ -148,7 +148,6 @@
             <div class="tracker-section">
                 <div class="timers">
                     <div class="timer-card" data-type="estudio">
-                        <button class="btn-close-timer" type="button" aria-label="Cerrar"><i class="ph-bold ph-x"></i></button>
                         <h3>Estudio</h3>
                         <div class="time-display">00:00:00</div>
                         <div class="controls">
@@ -158,7 +157,6 @@
                         </div>
                     </div>
                     <div class="timer-card" data-type="trabajo">
-                        <button class="btn-close-timer" type="button" aria-label="Cerrar"><i class="ph-bold ph-x"></i></button>
                         <h3>Trabajo</h3>
                         <div class="time-display">00:00:00</div>
                         <div class="controls">
@@ -168,7 +166,6 @@
                         </div>
                     </div>
                     <div class="timer-card" data-type="ejercicio">
-                        <button class="btn-close-timer" type="button" aria-label="Cerrar"><i class="ph-bold ph-x"></i></button>
                         <h3>Ejercicio</h3>
                         <div class="time-display">00:00:00</div>
                         <div class="controls">
@@ -178,7 +175,6 @@
                         </div>
                     </div>
                     <div class="timer-card" data-type="ocio">
-                        <button class="btn-close-timer" type="button" aria-label="Cerrar"><i class="ph-bold ph-x"></i></button>
                         <h3>Ocio</h3>
                         <div class="time-display">00:00:00</div>
                         <div class="controls">
@@ -349,11 +345,10 @@
         </div>
     </div>
 
-    <div id="analytics-modal" class="modal">
+    <div id="analytics-modal" class="modal" data-drawer="right">
         <div class="modal-content analytics-content">
             <div class="modal-header-flex">
                 <h3>Analíticas</h3>
-                <button id="btn-close-analytics" class="btn-close-modal" type="button" aria-label="Cerrar"><i class="ph-bold ph-x"></i></button>
             </div>
 
             <div class="stat-grid">
@@ -408,11 +403,10 @@
         </div>
     </div>
 
-    <div id="class-modal" class="modal">
+    <div id="class-modal" class="modal" data-drawer="right">
         <div class="modal-content modal-lg">
             <div class="modal-header-flex">
                 <h3 id="modal-title">Clase</h3>
-                <button id="btn-close-class" class="btn-close-modal" type="button" aria-label="Cerrar"><i class="ph-bold ph-x"></i></button>
             </div>
             <div class="form-grid">
                 <div class="input-group full-width">
@@ -459,11 +453,10 @@
         </div>
     </div>
 
-    <div id="custom-alert-modal" class="modal">
+    <div id="custom-alert-modal" class="modal" data-drawer="bottom">
         <div class="modal-content modal-sm">
             <div class="modal-header-flex">
                 <h3>Aviso</h3>
-                <button id="btn-close-alert" class="btn-close-modal" type="button" aria-label="Cerrar"><i class="ph-bold ph-x"></i></button>
             </div>
             <p id="custom-alert-text" class="modal-body-text"></p>
             <div class="modal-footer">
@@ -472,11 +465,10 @@
         </div>
     </div>
 
-    <div id="api-config-modal" class="modal">
+    <div id="api-config-modal" class="modal" data-drawer="left">
         <div class="modal-content modal-md">
             <div class="modal-header-flex">
                 <h3>API</h3>
-                <button id="btn-close-api" class="btn-close-modal" type="button" aria-label="Cerrar"><i class="ph-bold ph-x"></i></button>
             </div>
 
             <div class="input-group full-width">
@@ -534,11 +526,10 @@
         </div>
     </div>
 
-    <div id="custom-confirm-modal" class="modal">
+    <div id="custom-confirm-modal" class="modal" data-drawer="bottom">
         <div class="modal-content modal-sm">
             <div class="modal-header-flex">
                 <h3>Confirmar</h3>
-                <button id="btn-close-confirm" class="btn-close-modal" type="button" aria-label="Cerrar"><i class="ph-bold ph-x"></i></button>
             </div>
             <p id="custom-confirm-text" class="modal-body-text"></p>
             <div class="modal-footer">
@@ -548,11 +539,10 @@
         </div>
     </div>
 
-    <div id="custom-prompt-modal" class="modal">
+    <div id="custom-prompt-modal" class="modal" data-drawer="bottom">
         <div class="modal-content modal-sm">
             <div class="modal-header-flex">
                 <h3 id="custom-prompt-title">Editar</h3>
-                <button id="btn-close-prompt" class="btn-close-modal" type="button" aria-label="Cerrar"><i class="ph-bold ph-x"></i></button>
             </div>
             <p id="custom-prompt-text" class="modal-body-text"></p>
             <div class="input-group full-width" style="margin-bottom: 14px;">
@@ -566,11 +556,10 @@
         </div>
     </div>
 
-    <div id="focus-mode-modal" class="modal">
+    <div id="focus-mode-modal" class="modal" data-drawer="right">
         <div class="modal-content modal-lg">
             <div class="modal-header-flex">
                 <h3>Tarea</h3>
-                <button id="btn-close-focus" class="btn-close-modal" type="button" aria-label="Cerrar"><i class="ph-bold ph-x"></i></button>
             </div>
             <div id="focus-task-content" class="focus-task-card"></div>
             <div class="modal-footer">
@@ -579,11 +568,10 @@
         </div>
     </div>
 
-    <div id="ocr-preview-modal" class="modal">
+    <div id="ocr-preview-modal" class="modal" data-drawer="right">
         <div class="modal-content modal-md">
             <div class="modal-header-flex">
                 <h3>Nueva tarea</h3>
-                <button id="btn-close-ocr" class="btn-close-modal" type="button" aria-label="Cerrar"><i class="ph-bold ph-x"></i></button>
             </div>
             <div class="form-grid">
                 <div class="input-group full-width">
@@ -622,11 +610,10 @@
         </div>
     </div>
 
-    <div id="extra-time-modal" class="modal">
+    <div id="extra-time-modal" class="modal" data-drawer="right-center">
         <div class="modal-content modal-sm">
             <div class="modal-header-flex">
                 <h3>Tiempo extra</h3>
-                <button id="btn-close-extra-modal" class="btn-close-modal" type="button" aria-label="Cerrar"><i class="ph-bold ph-x"></i></button>
             </div>
             <p id="extra-time-desc" class="modal-subtitle"></p>
 
