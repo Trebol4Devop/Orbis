@@ -189,43 +189,51 @@ summary:focus-visible {
 }
 
 .bar-logo {
+    --bar-logo-bg: var(--card-bg);
     position: relative;
     width: 44px;
     height: 44px;
     padding: 0;
     border-radius: 12px;
     border: none;
-    background: transparent;
+    background: var(--bar-logo-bg);
+    color: var(--text-primary);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     flex-shrink: 0;
-    opacity: 0.86;
-    transition: transform 0.16s ease, opacity 0.16s ease;
+    box-shadow: none;
+    transition: background 0.18s ease, color 0.18s ease, transform 0.16s ease;
 }
 
-.bar-logo-img {
+.bar-logo-svg {
     display: block;
     width: 100%;
     height: 100%;
-    border-radius: 12px;
     pointer-events: none;
 }
 
+.bar-logo-cut {
+    fill: var(--bar-logo-bg);
+    transition: fill 0.18s ease;
+}
+
 .bar-logo:hover {
-    background: transparent;
-    opacity: 1;
+    --bar-logo-bg: var(--hover-surface);
+    background: var(--bar-logo-bg);
+    color: var(--text-primary);
     transform: scale(1.04);
 }
 
 .bar-logo.dock-item.active {
+    --bar-logo-bg: var(--accent-blue);
     width: 44px;
     height: 44px;
     border-radius: 12px;
-    background: transparent;
+    background: var(--bar-logo-bg);
+    color: var(--accent-on);
     box-shadow: none;
-    opacity: 1;
 }
 
 .bar-pill {
@@ -3486,10 +3494,6 @@ button:active {
     .bar-logo.dock-item.active {
         width: 34px;
         height: 34px;
-        border-radius: 9px;
-    }
-
-    .bar-logo-img {
         border-radius: 9px;
     }
 
