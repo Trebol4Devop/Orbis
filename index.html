@@ -527,27 +527,11 @@
                     <button id="btn-notebooklm-connect" class="btn-secondary" type="button"><i class="ph-bold ph-google-logo"></i> Conectar</button>
                     <button id="btn-notebooklm-disconnect" class="btn-ghost-danger" type="button" style="display: none;">Desconectar</button>
                 </div>
-                <details id="notebooklm-config-details" class="notebooklm-details">
-                    <summary>Credenciales</summary>
-                    <div class="form-grid">
-                        <div class="input-group full-width">
-                            <label for="notebooklm-project-id">Project ID</label>
-                            <input type="text" id="notebooklm-project-id" placeholder="mi-proyecto-gcp" class="input-mono" autocomplete="off">
-                        </div>
-                        <div class="input-group">
-                            <label for="notebooklm-client-id">Client ID</label>
-                            <input type="text" id="notebooklm-client-id" placeholder="...apps.googleusercontent.com" class="input-mono" autocomplete="off">
-                        </div>
-                        <div class="input-group">
-                            <label for="notebooklm-client-secret">Client Secret</label>
-                            <input type="password" id="notebooklm-client-secret" placeholder="GOCSPX-..." class="input-mono" autocomplete="off">
-                        </div>
-                    </div>
-                    <div class="notebooklm-redirect-row">
-                        <span>Redirect</span>
-                        <code id="notebooklm-redirect-uri">http://localhost:5500/api/notebooklm/callback</code>
-                    </div>
-                </details>
+                <p id="notebooklm-env-hint" class="modal-subtitle" style="margin: 0.65rem 0 0;">Configura las credenciales OAuth en <code>.env</code>.</p>
+                <div class="notebooklm-redirect-row">
+                    <span>Redirect</span>
+                    <code id="notebooklm-redirect-uri">http://localhost:5500/api/notebooklm/callback</code>
+                </div>
             </div>
 
             <div class="modal-footer modal-footer-between">
@@ -797,6 +781,6 @@
             }
         }
     </script>
-    <script type="module" src="app/main.js?v=5"></script>
+    <script type="module" src="app/main.js?v=6"></script>
 </body>
 </html>

@@ -4,6 +4,36 @@ const fs = require("fs");
 const path = require("path");
 
 const root = __dirname;
+const envFilePath = path.join(root, ".env");
+
+function loadDotEnv(filePath) {
+    try {
+        if (!fs.existsSync(filePath)) return;
+        const lines = fs.readFileSync(filePath, "utf8").split(/\r?\n/);
+        for (const rawLine of lines) {
+            const line = rawLine.trim();
+            if (!line || line.startsWith("#")) continue;
+            const eqIdx = line.indexOf("=");
+            if (eqIdx === -1) continue;
+            const key = line.slice(0, eqIdx).trim();
+            if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(key)) continue;
+            if (Object.prototype.hasOwnProperty.call(process.env, key)) continue;
+            let value = line.slice(eqIdx + 1).trim();
+            if (
+                (value.startsWith('"') && value.endsWith('"'))
+                || (value.startsWith("'") && value.endsWith("'"))
+            ) {
+                value = value.slice(1, -1);
+            }
+            process.env[key] = value;
+        }
+    } catch (err) {
+        console.warn("[Orbis] No se pudo leer .env:", err.message);
+    }
+}
+
+loadDotEnv(envFilePath);
+
 const host = process.env.ORBIS_HOST || "127.0.0.1";
 const port = Number(process.env.PORT || process.env.ORBIS_PORT) || 5500;
 const authFilePath = path.join(root, ".notebooklm-auth.json");
@@ -56,19 +86,42 @@ const mimeTypes = {
 };
 
 function loadNotebookAuth() {
+    let fileAuth = {};
     try {
         if (fs.existsSync(authFilePath)) {
             const raw = fs.readFileSync(authFilePath, "utf8");
-            return JSON.parse(raw || "{}");
+            fileAuth = JSON.parse(raw || "{}");
         }
     } catch (err) {
         console.warn("[NotebookLM] No se pudo leer .notebooklm-auth.json:", err.message);
     }
-    return {};
+
+    const envProjectId = (process.env.NOTEBOOKLM_PROJECT_ID || "").trim();
+    const envClientId = (process.env.NOTEBOOKLM_CLIENT_ID || "").trim();
+    const envClientSecret = (process.env.NOTEBOOKLM_CLIENT_SECRET || "").trim();
+    const hasEnvCreds = Boolean(envProjectId || envClientId || envClientSecret);
+
+    return {
+        ...fileAuth,
+        projectId: envProjectId || (fileAuth.projectId || "").trim(),
+        clientId: envClientId || (fileAuth.clientId || "").trim(),
+        clientSecret: envClientSecret || (fileAuth.clientSecret || "").trim(),
+        credentialsSource: hasEnvCreds ? "env" : (fileAuth.clientId ? "file" : "none")
+    };
 }
 
 function saveNotebookAuth(data) {
-    const payload = JSON.stringify(data, null, 2);
+    const clean = {
+        accessToken: data.accessToken || "",
+        refreshToken: data.refreshToken || "",
+        expiryDate: data.expiryDate || 0
+    };
+    if (data.credentialsSource !== "env") {
+        if (data.projectId) clean.projectId = data.projectId;
+        if (data.clientId) clean.clientId = data.clientId;
+        if (data.clientSecret) clean.clientSecret = data.clientSecret;
+    }
+    const payload = JSON.stringify(clean, null, 2);
     if (process.platform === "win32") {
         fs.writeFileSync(authFilePath, payload, "utf8");
     } else {
@@ -311,42 +364,18 @@ const server = http.createServer(async (req, res) => {
         sendJson(res, 200, {
             configured: Boolean(auth.clientId && auth.clientSecret && auth.projectId),
             connected,
-            projectId: auth.projectId || "",
-            clientId: auth.clientId || "",
-            hasClientSecret: Boolean(auth.clientSecret),
+            credentialsSource: auth.credentialsSource,
             redirectUri
         });
         return;
     }
 
-    // Configuración OAuth local para NotebookLM
+    // Configuración OAuth trasladada a .env
     if (urlPath === "/api/notebooklm/config" && req.method === "POST") {
-        try {
-            const bodyStr = await readRequestBody(req);
-            const body = JSON.parse(bodyStr || "{}");
-            const auth = loadNotebookAuth();
-
-            const nextClientId = (body.clientId ?? auth.clientId ?? "").trim();
-            const nextProjectId = (body.projectId ?? auth.projectId ?? "").trim();
-            const incomingSecret = (body.clientSecret ?? "").trim();
-            const nextClientSecret = incomingSecret || auth.clientSecret || "";
-
-            const clientChanged = Boolean(auth.clientId && nextClientId && auth.clientId !== nextClientId);
-
-            const updated = {
-                clientId: nextClientId,
-                clientSecret: nextClientSecret,
-                projectId: nextProjectId,
-                accessToken: clientChanged ? "" : (auth.accessToken || ""),
-                refreshToken: clientChanged ? "" : (auth.refreshToken || ""),
-                expiryDate: clientChanged ? 0 : (auth.expiryDate || 0)
-            };
-
-            saveNotebookAuth(updated);
-            sendJson(res, 200, { success: true });
-        } catch (err) {
-            sendJson(res, 500, { success: false, error: err.message });
-        }
+        sendJson(res, 410, {
+            success: false,
+            error: "Configura NOTEBOOKLM_PROJECT_ID, NOTEBOOKLM_CLIENT_ID y NOTEBOOKLM_CLIENT_SECRET en .env."
+        });
         return;
     }
 
@@ -355,7 +384,7 @@ const server = http.createServer(async (req, res) => {
         const auth = loadNotebookAuth();
         if (!auth.clientId || !auth.clientSecret || !auth.projectId) {
             res.writeHead(400, { "Content-Type": "text/plain; charset=utf-8" });
-            res.end("Falta configurar Project ID, Client ID y Client Secret en el modal de API.");
+            res.end("Falta configurar NOTEBOOKLM_PROJECT_ID, NOTEBOOKLM_CLIENT_ID y NOTEBOOKLM_CLIENT_SECRET en .env.");
             return;
         }
 

@@ -15,13 +15,20 @@ La clave se almacena únicamente en `localStorage` del navegador.
 
 ## Integración con NotebookLM
 
+Cada usuario debe crear sus propias credenciales OAuth 2.0 en Google Cloud; no se deben compartir ni publicar en el repositorio.
+
 1. Crea credenciales OAuth 2.0 de aplicación web en Google Cloud.
 2. Agrega como URI de redirección autorizada:
    ```text
    http://localhost:5500/api/notebooklm/callback
    ```
-3. Abre **API → NotebookLM → Credenciales** en Orbis.
-4. Ingresa `Project ID`, `Client ID` y `Client Secret`.
-5. Guarda y selecciona **Conectar**.
+3. Copia `.env.example` a `.env` en la raíz del proyecto y completa:
+   ```text
+   NOTEBOOKLM_PROJECT_ID=tu-proyecto-gcp
+   NOTEBOOKLM_CLIENT_ID=tu-client-id.apps.googleusercontent.com
+   NOTEBOOKLM_CLIENT_SECRET=tu-client-secret
+   ```
+4. Reinicia el servidor local (`npm start`).
+5. Abre **API → NotebookLM** en Orbis y selecciona **Conectar**.
 
-Las credenciales locales se guardan en `.notebooklm-auth.json`, ignorado por Git y bloqueado por el servidor estático. En Unix se crea con permisos `0600`.
+El archivo `.env` está ignorado por Git y bloqueado por el servidor estático. Los tokens de sesión (`accessToken` y `refreshToken`) se guardan en `.notebooklm-auth.json`, también ignorado por Git y con permisos `0600` en Unix.
