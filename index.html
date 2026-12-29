@@ -7,7 +7,7 @@
     <title>Orbis</title>
     <link rel="icon" type="image/svg+xml" href="assets/icons/orbis-logo.svg?v=2">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon.png?v=2">
-    <link rel="stylesheet" href="styles/style.css?v=27">
+    <link rel="stylesheet" href="styles/style.css?v=29">
     <link rel="stylesheet" type="text/css" href="assets/icons/phosphor/src/regular/style.css">
     <link rel="stylesheet" type="text/css" href="assets/icons/phosphor/src/fill/style.css">
     <link rel="stylesheet" type="text/css" href="assets/icons/phosphor/src/bold/style.css">
@@ -149,8 +149,13 @@
             <div class="tracker-section">
                 <div class="timers">
                     <div class="timer-card" data-type="estudio">
+                        <button class="btn-timer-config" type="button" aria-label="Configurar temporizador" title="Editar"><i class="ph-bold ph-pencil-simple" aria-hidden="true"></i></button>
                         <h3>Estudio</h3>
                         <div class="time-display">00:00:00</div>
+                        <div class="timer-goal" hidden>
+                            <div class="timer-goal-bar"><div class="timer-goal-fill"></div></div>
+                            <span class="timer-goal-text"></span>
+                        </div>
                         <div class="controls">
                             <button class="btn-start" type="button" aria-label="Iniciar"><i class="ph-fill ph-play"></i></button>
                             <button class="btn-pause" type="button" aria-label="Pausar"><i class="ph-fill ph-pause"></i></button>
@@ -158,8 +163,13 @@
                         </div>
                     </div>
                     <div class="timer-card" data-type="trabajo">
+                        <button class="btn-timer-config" type="button" aria-label="Configurar temporizador" title="Editar"><i class="ph-bold ph-pencil-simple" aria-hidden="true"></i></button>
                         <h3>Trabajo</h3>
                         <div class="time-display">00:00:00</div>
+                        <div class="timer-goal" hidden>
+                            <div class="timer-goal-bar"><div class="timer-goal-fill"></div></div>
+                            <span class="timer-goal-text"></span>
+                        </div>
                         <div class="controls">
                             <button class="btn-start" type="button" aria-label="Iniciar"><i class="ph-fill ph-play"></i></button>
                             <button class="btn-pause" type="button" aria-label="Pausar"><i class="ph-fill ph-pause"></i></button>
@@ -167,8 +177,13 @@
                         </div>
                     </div>
                     <div class="timer-card" data-type="ejercicio">
+                        <button class="btn-timer-config" type="button" aria-label="Configurar temporizador" title="Editar"><i class="ph-bold ph-pencil-simple" aria-hidden="true"></i></button>
                         <h3>Ejercicio</h3>
                         <div class="time-display">00:00:00</div>
+                        <div class="timer-goal" hidden>
+                            <div class="timer-goal-bar"><div class="timer-goal-fill"></div></div>
+                            <span class="timer-goal-text"></span>
+                        </div>
                         <div class="controls">
                             <button class="btn-start" type="button" aria-label="Iniciar"><i class="ph-fill ph-play"></i></button>
                             <button class="btn-pause" type="button" aria-label="Pausar"><i class="ph-fill ph-pause"></i></button>
@@ -176,8 +191,13 @@
                         </div>
                     </div>
                     <div class="timer-card" data-type="ocio">
+                        <button class="btn-timer-config" type="button" aria-label="Configurar temporizador" title="Editar"><i class="ph-bold ph-pencil-simple" aria-hidden="true"></i></button>
                         <h3>Ocio</h3>
                         <div class="time-display">00:00:00</div>
+                        <div class="timer-goal" hidden>
+                            <div class="timer-goal-bar"><div class="timer-goal-fill"></div></div>
+                            <span class="timer-goal-text"></span>
+                        </div>
                         <div class="controls">
                             <button class="btn-start" type="button" aria-label="Iniciar"><i class="ph-fill ph-play"></i></button>
                             <button class="btn-pause" type="button" aria-label="Pausar"><i class="ph-fill ph-pause"></i></button>
@@ -212,6 +232,8 @@
                         <select id="filter-status" class="sleek-select" aria-label="Filtrar por estado">
                             <option value="">Todos</option>
                             <option value="pending">Pendientes</option>
+                            <option value="today">Hoy</option>
+                            <option value="overdue">Vencidas</option>
                             <option value="completed">Completadas</option>
                         </select>
                         <select id="filter-priority" class="sleek-select" aria-label="Filtrar por prioridad">
@@ -337,9 +359,13 @@
                         <h3><i class="ph-fill ph-pencil-simple" aria-hidden="true"></i> Apuntes</h3>
                         <div class="notes-header-actions">
                             <div class="notes-mode-toggle" role="tablist" aria-label="Modo de apuntes">
-                                <button id="btn-notes-edit" class="notes-mode-btn active" type="button" role="tab" aria-selected="true">Editar</button>
-                                <button id="btn-notes-preview" class="notes-mode-btn" type="button" role="tab" aria-selected="false">Vista previa</button>
+                                <button id="btn-notes-edit" class="notes-mode-btn active" type="button" role="tab" aria-selected="true" aria-label="Editar" title="Editar"><i class="ph-bold ph-pencil-simple" aria-hidden="true"></i></button>
+                                <button id="btn-notes-preview" class="notes-mode-btn" type="button" role="tab" aria-selected="false" aria-label="Vista previa" title="Vista previa"><i class="ph-bold ph-eye" aria-hidden="true"></i></button>
                             </div>
+                            <button id="btn-copy-notes" class="btn-icon-ghost" type="button" title="Copiar" aria-label="Copiar apuntes"><i class="ph-bold ph-copy" aria-hidden="true"></i></button>
+                            <button id="btn-download-notes" class="btn-icon-ghost" type="button" title="Descargar Markdown" aria-label="Descargar apuntes en Markdown"><i class="ph-bold ph-download-simple" aria-hidden="true"></i></button>
+                            <button id="btn-save-note-history" class="btn-icon-ghost" type="button" title="Guardar en historial" aria-label="Guardar en historial"><i class="ph-bold ph-floppy-disk" aria-hidden="true"></i></button>
+                            <button id="btn-notes-history" class="btn-icon-ghost" type="button" title="Historial" aria-label="Abrir historial de apuntes"><i class="ph-bold ph-clock-counter-clockwise" aria-hidden="true"></i></button>
                             <button id="btn-clear-notes" class="btn-icon-ghost" type="button" title="Borrar apuntes" aria-label="Borrar apuntes"><i class="ph-bold ph-trash" aria-hidden="true"></i></button>
                         </div>
                     </div>
@@ -651,6 +677,34 @@
         </div>
     </div>
 
+    <div id="notes-history-modal" class="modal" data-drawer="right">
+        <div class="modal-content modal-md">
+            <ul id="notes-history-list" class="notes-history-list"></ul>
+            <div class="modal-footer">
+                <button id="btn-done-notes-history" class="btn-cancel" type="button">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="timer-config-modal" class="modal" data-drawer="right-center">
+        <div class="modal-content modal-sm">
+            <div class="form-grid">
+                <div class="input-group full-width">
+                    <label for="timer-config-label">Nombre</label>
+                    <input type="text" id="timer-config-label" maxlength="32" autocomplete="off">
+                </div>
+                <div class="input-group full-width">
+                    <label for="timer-config-goal">Meta diaria · min</label>
+                    <input type="number" id="timer-config-goal" min="0" max="1440" placeholder="0">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="btn-timer-config-cancel" class="btn-cancel" type="button">Cancelar</button>
+                <button id="btn-timer-config-save" class="btn-save" type="button">Guardar</button>
+            </div>
+        </div>
+    </div>
+
     <script>
         const apiModal = document.getElementById('api-config-modal');
         const apiBtn = document.getElementById('menu-api-btn');
@@ -694,6 +748,6 @@
             }
         }
     </script>
-    <script type="module" src="app/main.js?v=3"></script>
+    <script type="module" src="app/main.js?v=4"></script>
 </body>
 </html>

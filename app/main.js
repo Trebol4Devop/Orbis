@@ -1,10 +1,10 @@
 import { initAlertModals } from "./core/alerts.js";
 import { initClasses, updateClock, openEditModal, deleteClass, copyLink, autoJoinCall, openExtraTimeModal } from "./features/classes.js";
-import { initTimers } from "./features/timers.js";
-import { initTasks } from "./features/tasks.js";
+import { initTimers } from "./features/timers.js?v=2";
+import { initTasks } from "./features/tasks.js?v=2";
 import { initPomodoro } from "./features/pomodoro.js";
 import { initNavigation } from "./features/navigation.js";
-import { initNotes } from "./features/notes.js?v=3";
+import { initNotes } from "./features/notes.js?v=4";
 import { initSummary } from "./features/summary.js";
 import { initCustomSelects } from "./core/custom-select.js";
 

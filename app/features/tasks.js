@@ -419,6 +419,13 @@ function applyFilters() {
 
         if (statusFilter === "pending" && task.completed) matches = false;
         if (statusFilter === "completed" && !task.completed) matches = false;
+        if (statusFilter === "today" || statusFilter === "overdue") {
+            const d = new Date();
+            const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+            const normDate = normalizeDateOnly(task.date);
+            if (statusFilter === "today" && (task.completed || normDate !== today)) matches = false;
+            if (statusFilter === "overdue" && (task.completed || !normDate || normDate >= today)) matches = false;
+        }
         if (priorityFilter && task.priority !== priorityFilter) matches = false;
         if (subjectFilter && task.subject !== subjectFilter) matches = false;
 
@@ -922,13 +929,13 @@ function setupStatsButton() {
         
         if (overloadedDays.length > 0) {
             overloadedDays.forEach(([day, count]) => {
-                const dateObj = new Date(day);
+                const dateObj = new Date(`${day}T00:00:00`);
                 const formatted = dateObj.toLocaleDateString("es-ES", { month: "long", day: "numeric" });
                 
                 const li = document.createElement("li");
                 li.innerHTML = `
                     <span class="overload-date">${formatted}</span>
-                    <span class="overload-badge">${count} Tareas</span>
+                    <span class="overload-badge">${count} tareas</span>
                 `;
                 listEl.appendChild(li);
             });

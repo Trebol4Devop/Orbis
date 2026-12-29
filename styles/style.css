@@ -1032,30 +1032,134 @@ button:active {
     border-radius: 18px;
 }
 
-.btn-close-timer {
+.btn-timer-config {
     position: absolute;
-    top: 1.25rem;
-    right: 1.25rem;
-    background: var(--soft-surface);
+    top: 1.1rem;
+    right: 1.1rem;
+    width: 38px;
+    height: 38px;
     border: none;
-    border-radius: 10px;
-    width: var(--control-sm);
-    height: var(--control-sm);
+    border-radius: 11px;
+    background: transparent;
     color: var(--text-secondary);
-    font-size: 1.1rem;
     cursor: pointer;
-    display: none;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
+    font-size: 1.05rem;
+    opacity: 0.72;
+    transition: background 0.15s ease, color 0.15s ease, opacity 0.15s ease;
 }
 
-.btn-close-timer:hover {
-    color: var(--accent-red);
-    background: var(--accent-red-soft);
+.btn-timer-config:hover {
+    background: var(--soft-surface);
+    color: var(--text-primary);
+    opacity: 1;
 }
 
-.timer-card.expanded .btn-close-timer {
-    display: inline-flex;
+.timer-goal {
+    width: min(260px, 78%);
+    margin: -0.65rem 0 1.35rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.timer-goal[hidden] {
+    display: none;
+}
+
+.timer-card.expanded .timer-goal {
+    width: min(420px, 80%);
+    margin: -1.25rem 0 2rem;
+    gap: 0.55rem;
+}
+
+.timer-goal-bar {
+    width: 100%;
+    height: 6px;
+    border-radius: var(--radius-pill);
+    background: var(--input-bg);
+    overflow: hidden;
+}
+
+.timer-goal-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: var(--radius-pill);
+    background: var(--accent-blue);
+    transition: width 0.3s ease;
+}
+
+.timer-goal-text {
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-secondary);
+}
+
+.timer-card.is-running {
+    background: var(--card-active-bg);
+    color: var(--card-active-fg);
+    box-shadow: var(--card-upcoming-glow);
+}
+
+.timer-card.is-running h3,
+.timer-card.is-running .timer-goal-text {
+    color: var(--card-active-muted);
+}
+
+.timer-card.is-running .time-display {
+    color: var(--card-active-fg);
+}
+
+.timer-card.is-running .timer-goal-bar {
+    background: var(--card-active-soft);
+}
+
+.timer-card.is-running .timer-goal-fill {
+    background: var(--card-active-fg);
+}
+
+.timer-card.is-running .btn-timer-config {
+    color: var(--card-active-muted);
+}
+
+.timer-card.is-running .btn-timer-config:hover {
+    background: var(--card-active-soft);
+    color: var(--card-active-fg);
+}
+
+.timer-card.is-running .controls button {
+    background: var(--card-active-soft);
+    color: var(--card-active-fg);
+}
+
+.timer-card.is-running .controls button:hover {
+    background: var(--card-active-hover);
+}
+
+.timer-card.is-running .controls .btn-pause {
+    background: var(--card-active-fg);
+    color: var(--card-active-bg);
+}
+
+.timer-card.is-running .controls .btn-pause:hover {
+    background: var(--card-active-fg);
+    color: var(--card-active-bg);
+    opacity: 0.9;
+}
+
+.timer-card.is-running .controls .btn-start {
+    background: var(--card-active-soft);
+    color: var(--card-active-fg);
+}
+
+.timer-card.is-running .controls .btn-start:hover {
+    background: var(--card-active-hover);
+    color: var(--card-active-fg);
+    opacity: 1;
 }
 
 /* Tareas */
@@ -1703,7 +1807,7 @@ button:active {
 }
 
 .calendar-day-number {
-    font-size: 0.86rem;
+    font-size: var(--fs-sm);
     font-weight: 600;
     font-variant-numeric: tabular-nums;
     margin-bottom: 4px;
@@ -1713,15 +1817,15 @@ button:active {
 .calendar-day.today .calendar-day-number {
     color: var(--accent-on);
     background: var(--accent-blue);
-    padding: 1px 6px;
+    padding: 1px 7px;
     border-radius: 999px;
 }
 
 .calendar-task-mini {
     padding: 4px 7px;
-    border-radius: 5px;
+    border-radius: 6px;
     margin-bottom: 3px;
-    font-size: 0.76rem;
+    font-size: var(--fs-xs);
     font-weight: 600;
     white-space: nowrap;
     overflow: hidden;
@@ -2048,7 +2152,8 @@ button:active {
 .notes-header-actions {
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
+    gap: 0.25rem;
+    flex-wrap: wrap;
 }
 
 .notes-mode-toggle {
@@ -2058,20 +2163,22 @@ button:active {
     padding: 3px;
     border-radius: var(--radius-pill);
     background: var(--input-bg);
+    margin-right: 0.2rem;
 }
 
 .notes-mode-btn {
     border: none;
     background: transparent;
     color: var(--text-secondary);
-    font-family: inherit;
-    font-size: var(--fs-xs);
-    font-weight: 600;
-    min-height: 30px;
-    padding: 0 0.75rem;
+    width: 34px;
+    height: 32px;
+    padding: 0;
     border-radius: var(--radius-pill);
     cursor: pointer;
-    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
     transition: background 0.15s ease, color 0.15s ease;
 }
 
@@ -2082,6 +2189,71 @@ button:active {
 .notes-mode-btn.active {
     background: var(--accent-blue);
     color: var(--accent-on);
+}
+
+.notes-history-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    flex: 1;
+    overflow-y: auto;
+    margin-bottom: 1rem;
+    min-height: 120px;
+}
+
+.notes-history-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--input-bg);
+    border-radius: 14px;
+    padding: 0.45rem 0.5rem 0.45rem 0.95rem;
+    transition: background 0.15s ease;
+}
+
+.notes-history-item:hover {
+    background: var(--input-bg-hover);
+}
+
+.notes-history-open {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 0.18rem;
+    padding: 0.35rem 0;
+    font-family: inherit;
+}
+
+.notes-history-title {
+    font-size: var(--fs-base);
+    font-weight: 600;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.notes-history-meta {
+    font-size: var(--fs-xs);
+    color: var(--text-secondary);
+}
+
+.notes-history-del {
+    flex-shrink: 0;
+}
+
+.notes-history-empty {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: var(--fs-base);
+    padding: 2.5rem 1rem;
 }
 
 #class-notes {
@@ -2744,25 +2916,6 @@ button:active {
     opacity: 0.9;
 }
 
-.btn-close-modal {
-    width: var(--control-sm);
-    height: var(--control-sm);
-    border-radius: var(--radius-sm);
-    background: transparent;
-    border: none;
-    color: var(--text-secondary);
-    cursor: pointer;
-    font-size: 1.12rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.btn-close-modal:hover {
-    background: var(--soft-surface);
-    color: var(--text-primary);
-}
-
 /* Analíticas */
 .stat-grid {
     display: grid;
@@ -2814,7 +2967,7 @@ button:active {
 
 .analytics-panel h4 {
     margin-bottom: 0.9rem;
-    font-size: 0.88rem;
+    font-size: var(--fs-base);
     font-weight: 600;
     color: var(--text-primary);
 }
@@ -2827,10 +2980,10 @@ button:active {
 
 .priority-bar-item {
     display: grid;
-    grid-template-columns: 56px 1fr 24px;
+    grid-template-columns: 64px 1fr 28px;
     align-items: center;
     gap: 0.75rem;
-    font-size: 0.82rem;
+    font-size: var(--fs-sm);
     font-weight: 500;
 }
 
@@ -2869,10 +3022,10 @@ button:active {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0.6rem 0.8rem;
+    padding: 0.65rem 0.85rem;
     background: var(--card-bg);
-    border-radius: 8px;
-    font-size: 0.82rem;
+    border-radius: 10px;
+    font-size: var(--fs-sm);
 }
 
 .overload-date {
@@ -3631,13 +3784,9 @@ button:active {
 
     .dropdown-group {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         width: 100%;
         gap: 0.45rem;
-    }
-
-    .dropdown-group {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     #filter-subject {
@@ -3830,8 +3979,10 @@ button:active {
     }
 
     .calendar-task-mini {
-        padding: 3px 5px;
-        font-size: var(--fs-xs);
+        height: 7px;
+        padding: 0;
+        font-size: 0;
+        border-radius: 999px;
     }
 
     .pomodoro-settings {

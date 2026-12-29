@@ -541,10 +541,123 @@ export function initNotes() {
     const notesPreview = document.getElementById("class-notes-preview");
     const btnNotesEdit = document.getElementById("btn-notes-edit");
     const btnNotesPreview = document.getElementById("btn-notes-preview");
+    const btnCopyNotes = document.getElementById("btn-copy-notes");
+    const btnDownloadNotes = document.getElementById("btn-download-notes");
+    const btnSaveNoteHistory = document.getElementById("btn-save-note-history");
+    const btnNotesHistory = document.getElementById("btn-notes-history");
+    const notesHistoryModal = document.getElementById("notes-history-modal");
+    const notesHistoryList = document.getElementById("notes-history-list");
+    const btnDoneNotesHistory = document.getElementById("btn-done-notes-history");
     const transcriptBox = document.getElementById("live-transcript");
     const btnClearTranscript = document.getElementById("btn-clear-transcript");
     const btnClearNotes = document.getElementById("btn-clear-notes");
     const autoStatusPill = document.getElementById("notes-auto-status");
+    const NOTES_HISTORY_KEY = "devschedule_notes_history";
+
+    const loadNotesHistory = () => {
+        try {
+            const parsed = JSON.parse(localStorage.getItem(NOTES_HISTORY_KEY) || "[]");
+            return Array.isArray(parsed) ? parsed : [];
+        } catch {
+            return [];
+        }
+    };
+
+    const saveNotesHistory = (items) => {
+        try {
+            localStorage.setItem(NOTES_HISTORY_KEY, JSON.stringify(items.slice(0, 50)));
+        } catch (e) {
+            console.warn("[Notes] No se pudo guardar devschedule_notes_history en localStorage.");
+        }
+    };
+
+    const extractNoteMeta = (content, fallbackCourse = "", fallbackDate = "") => {
+        const raw = String(content || "");
+        const headingMatch = raw.match(/^#\s+(.+)$/m);
+        let title = headingMatch ? headingMatch[1].trim() : "Apunte sin título";
+        let course = fallbackCourse || "";
+        if (title.includes("—")) {
+            const parts = title.split("—").map((p) => p.trim()).filter(Boolean);
+            if (!course && parts.length > 1) course = parts[0];
+            if (parts.length > 1) title = parts.slice(1).join(" — ");
+        }
+        const dateMatch = raw.match(/\*\*Fecha:\*\*\s*(\d{4}-\d{2}-\d{2})/);
+        const now = new Date();
+        const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+        const date = fallbackDate || (dateMatch ? dateMatch[1] : today);
+        return { title: title.slice(0, 90), course: (course || "General").slice(0, 50), date };
+    };
+
+    const archiveNoteEntry = (content, course = "", date = "") => {
+        const trimmed = String(content || "").trim();
+        if (!trimmed) return false;
+        const meta = extractNoteMeta(trimmed, course, date);
+        const history = loadNotesHistory();
+        const duplicateIdx = history.findIndex((item) => item.content === trimmed);
+        if (duplicateIdx !== -1) {
+            history.splice(duplicateIdx, 1);
+        }
+        history.unshift({
+            id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+            title: meta.title,
+            course: meta.course,
+            date: meta.date,
+            content: trimmed
+        });
+        saveNotesHistory(history);
+        return true;
+    };
+
+    const renderNotesHistory = () => {
+        if (!notesHistoryList) return;
+        const history = loadNotesHistory();
+        notesHistoryList.innerHTML = "";
+        if (history.length === 0) {
+            const empty = document.createElement("li");
+            empty.className = "notes-history-empty";
+            empty.textContent = "Sin apuntes guardados";
+            notesHistoryList.appendChild(empty);
+            return;
+        }
+        history.forEach((entry) => {
+            const li = document.createElement("li");
+            li.className = "notes-history-item";
+            li.innerHTML = `
+                <button class="notes-history-open" type="button">
+                    <span class="notes-history-title">${escapeHtml(entry.title || "Apunte")}</span>
+                    <span class="notes-history-meta">${escapeHtml(entry.course || "General")} · ${escapeHtml(entry.date || "")}</span>
+                </button>
+                <button class="btn-icon-ghost notes-history-del" type="button" aria-label="Eliminar apunte" title="Eliminar"><i class="ph-bold ph-trash" aria-hidden="true"></i></button>
+            `;
+            li.querySelector(".notes-history-open")?.addEventListener("click", () => {
+                if (notesArea) {
+                    notesArea.value = entry.content || "";
+                    try {
+                        localStorage.setItem("devschedule_notes", notesArea.value);
+                    } catch (e) {}
+                    setNotesMode("preview");
+                }
+                notesHistoryModal?.classList.remove("active");
+            });
+            li.querySelector(".notes-history-del")?.addEventListener("click", (e) => {
+                e.stopPropagation();
+                const next = loadNotesHistory().filter((item) => item.id !== entry.id);
+                saveNotesHistory(next);
+                renderNotesHistory();
+            });
+            notesHistoryList.appendChild(li);
+        });
+    };
+
+    const flashIcon = (btn, iconClass = "ph-check") => {
+        const icon = btn?.querySelector("i");
+        if (!icon) return;
+        const prev = icon.className;
+        icon.className = `ph-bold ${iconClass}`;
+        setTimeout(() => {
+            icon.className = prev;
+        }, 1400);
+    };
 
     const renderNotesPreview = () => {
         if (!notesPreview || !notesArea) return;
@@ -569,6 +682,55 @@ export function initNotes() {
 
     btnNotesEdit?.addEventListener("click", () => setNotesMode("edit"));
     btnNotesPreview?.addEventListener("click", () => setNotesMode("preview"));
+
+    btnCopyNotes?.addEventListener("click", async () => {
+        const content = (notesArea?.value || "").trim();
+        if (!content) return;
+        try {
+            await navigator.clipboard.writeText(content);
+            flashIcon(btnCopyNotes);
+        } catch {
+            customAlert("No se pudo copiar el texto.");
+        }
+    });
+
+    btnDownloadNotes?.addEventListener("click", () => {
+        const content = (notesArea?.value || "").trim();
+        if (!content) return;
+        const meta = extractNoteMeta(content);
+        const slug = meta.title
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-|-$/g, "")
+            .slice(0, 48) || "apuntes";
+        const blob = new Blob([content], { type: "text/markdown;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `${meta.date}-${slug}.md`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+        flashIcon(btnDownloadNotes);
+    });
+
+    btnSaveNoteHistory?.addEventListener("click", () => {
+        if (archiveNoteEntry(notesArea?.value || "")) {
+            flashIcon(btnSaveNoteHistory);
+        }
+    });
+
+    btnNotesHistory?.addEventListener("click", () => {
+        renderNotesHistory();
+        notesHistoryModal?.classList.add("active");
+    });
+
+    btnDoneNotesHistory?.addEventListener("click", () => {
+        notesHistoryModal?.classList.remove("active");
+    });
 
     let lastConnectedStatus = false;
     const refreshMainStatus = (status) => {
@@ -830,6 +992,7 @@ export function initNotes() {
                         try {
                             localStorage.setItem("devschedule_notes", summaryMd);
                         } catch (e) {}
+                        archiveNoteEntry(summaryMd, notebookTitle || courseName, dateStr);
                         setNotesMode("preview");
                     }
                     const headingMatch = summaryMd.match(/^#\s+[^\n—]+—\s*(.+)$/m) || summaryMd.match(/^#\s+(.+)$/m);
