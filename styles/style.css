@@ -201,7 +201,8 @@ summary:focus-visible {
     justify-content: center;
     cursor: pointer;
     flex-shrink: 0;
-    transition: transform 0.16s ease, box-shadow 0.18s ease, opacity 0.16s ease;
+    opacity: 0.86;
+    transition: transform 0.16s ease, opacity 0.16s ease;
 }
 
 .bar-logo-img {
@@ -214,6 +215,7 @@ summary:focus-visible {
 
 .bar-logo:hover {
     background: transparent;
+    opacity: 1;
     transform: scale(1.04);
 }
 
@@ -222,7 +224,8 @@ summary:focus-visible {
     height: 44px;
     border-radius: 12px;
     background: transparent;
-    box-shadow: 0 0 0 2px var(--accent-blue);
+    box-shadow: none;
+    opacity: 1;
 }
 
 .bar-pill {
@@ -2811,12 +2814,8 @@ button:active {
 
 .summary-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.25rem;
-}
-
-.summary-grid-top {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
 }
 
 .summary-card {
@@ -2830,21 +2829,50 @@ button:active {
     min-width: 0;
 }
 
-.summary-inline-time {
-    font-size: 1.65rem;
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    font-variant-numeric: tabular-nums;
-    color: var(--text-primary);
-    line-height: 1;
+.summary-card-featured {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1rem 1.5rem;
+    align-items: center;
+    padding: 1.75rem 1.9rem;
+}
+
+.summary-card-label {
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+    margin-bottom: 0.35rem;
 }
 
 .summary-class-title {
-    font-size: 1.45rem;
+    font-size: 1.5rem;
     font-weight: 700;
     letter-spacing: -0.025em;
     color: var(--text-primary);
     line-height: 1.2;
+}
+
+.summary-featured-side {
+    text-align: right;
+}
+
+.summary-big-time {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-primary);
+    line-height: 1.05;
+}
+
+.summary-featured-footer {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-top: 0.25rem;
 }
 
 .summary-progress {
@@ -2854,6 +2882,11 @@ button:active {
     background: var(--soft-surface);
     border-radius: var(--radius-pill);
     overflow: hidden;
+}
+
+.summary-featured-footer .summary-progress {
+    flex: 1;
+    width: auto;
 }
 
 .summary-progress-bar {
@@ -3092,9 +3125,21 @@ button:active {
         font-size: 1.6rem;
     }
 
-    .summary-grid,
-    .summary-grid-top {
+    .summary-grid {
         grid-template-columns: 1fr;
+    }
+
+    .summary-card-featured {
+        grid-template-columns: 1fr;
+    }
+
+    .summary-featured-side {
+        text-align: left;
+    }
+
+    .summary-featured-footer {
+        flex-direction: column;
+        align-items: stretch;
     }
 
     .bar-status-icon {

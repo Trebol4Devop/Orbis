@@ -7,7 +7,7 @@
     <title>Orbis</title>
     <link rel="icon" type="image/svg+xml" href="assets/icons/orbis-logo.svg?v=1">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon.png?v=2">
-    <link rel="stylesheet" href="styles/style.css?v=15">
+    <link rel="stylesheet" href="styles/style.css?v=16">
     <link rel="stylesheet" type="text/css" href="assets/icons/phosphor/src/regular/style.css">
     <link rel="stylesheet" type="text/css" href="assets/icons/phosphor/src/fill/style.css">
     <link rel="stylesheet" type="text/css" href="assets/icons/phosphor/src/bold/style.css">
@@ -66,21 +66,25 @@
                 <span id="summary-date" class="summary-date"></span>
             </div>
             <div class="summary-layout">
-                <div class="summary-grid summary-grid-top">
-                    <article class="summary-card summary-card-class">
-                        <div class="summary-card-head">
-                            <h3>Clase</h3>
-                            <div id="summary-class-timer" class="summary-inline-time">00:00</div>
-                        </div>
-                        <div id="summary-class-title" class="summary-class-title">Sin clases pendientes hoy</div>
+                <article class="summary-card summary-card-featured">
+                    <div class="summary-featured-main">
+                        <div class="summary-card-label">Clase</div>
+                        <h3 id="summary-class-title" class="summary-class-title">Sin clases pendientes hoy</h3>
                         <p id="summary-class-meta" class="summary-meta">Cargando horario…</p>
+                    </div>
+                    <div class="summary-featured-side">
+                        <div id="summary-class-timer" class="summary-big-time">00:00</div>
+                        <div id="summary-class-timer-label" class="summary-meta">Hora actual</div>
+                    </div>
+                    <div class="summary-featured-footer">
                         <div class="summary-progress">
                             <div id="summary-class-bar" class="summary-progress-bar"></div>
                         </div>
-                        <p id="summary-class-timer-label" class="summary-footnote">Hora actual</p>
-                        <button id="summary-class-action" class="btn-action-primary btn-full summary-card-cta" type="button">Ver clases</button>
-                    </article>
+                        <button id="summary-class-action" class="btn-action-primary" type="button">Ver clases</button>
+                    </div>
+                </article>
 
+                <div class="summary-grid">
                     <article class="summary-card">
                         <div class="summary-card-head">
                             <h3>Pomodoro</h3>
@@ -93,9 +97,7 @@
                         <p id="summary-pomo-worked" class="summary-footnote">Acumulado: 0m</p>
                         <button class="btn-secondary btn-full summary-card-cta" type="button" data-summary-nav="view-pomodoro">Ir a Pomodoro</button>
                     </article>
-                </div>
 
-                <div class="summary-grid">
                     <article class="summary-card">
                         <div class="summary-card-head">
                             <h3>Tareas pendientes</h3>
