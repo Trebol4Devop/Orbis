@@ -23,10 +23,10 @@ chrome-extension/
 │   ├── courses-scraper.js        Extracción de cursos y horarios
 │   └── dashboard-bridge.js       Puente entre el dashboard local y el service worker
 ├── popup/
-│   ├── popup.js                  Inicialización del popup
-│   ├── popup.css                 Estilos alineados con DESIGN.md
-│   ├── meet-controls.js          Controles de Google Meet
-│   └── portal-controls.js        Gestión de credenciales locales del portal
+│   ├── popup.js                  Inicialización, tema claro/oscuro y pestañas (Meet / Portal)
+│   ├── popup.css                 Estilos opacos sin bordes ni barra de scroll (DESIGN.md)
+│   ├── meet-controls.js          Configuración automática de Google Meet y subtítulos
+│   └── portal-controls.js        Gestión de credenciales locales del portal y autologin
 ├── shared/
 │   └── browser-api.js            Compatibilidad de API entre navegadores Chromium y Firefox
 └── icons/                        Iconos de la extensión en 16, 32, 48 y 128 px
@@ -36,7 +36,8 @@ chrome-extension/
 
 ## Responsabilidades
 
-- **Google Meet:** desactiva micrófono y cámara al unirse según configuración, activa subtítulos al inicio de la llamada respetando el apagado manual posterior, gestiona salida automática con tiempo extra y captura subtítulos deduplicados.
+- **Google Meet:** carga las preferencias guardadas en `chrome.storage.sync` al abrir la llamada (y las actualiza en vivo mediante `chrome.storage.onChanged`), desactiva micrófono y cámara al unirse si el estado detectado es activo, activa subtítulos al inicio de la llamada cuando el interruptor está encendido respetando el apagado manual posterior, gestiona salida automática con tiempo extra y captura subtítulos deduplicados.
+- **Popup:** interfaz compacta con pestañas **Meet** y **Portal**, selector de tema claro/oscuro, superficies sólidas opacas sin bordes ni barra de scroll e interruptores tipo pill (`.orbis-switch`).
 - **Transcripción:** el service worker combina y elimina duplicados antes de enviar las actualizaciones al dashboard web mediante `dashboard-bridge.js`.
 - **Portales académicos:** los scripts en `content/` ejecutan autologin opcional, extracción de tareas y sincronización de horarios configurables en `manifest.json`.
 - **Puente local:** `dashboard-bridge.js` escucha mensajes en `http://localhost/*` y `http://127.0.0.1/*` para sincronizar datos sin exponer directamente el contexto de la extensión.
@@ -54,14 +55,12 @@ chrome-extension/
 
 ## Almacenamiento
 
-- `chrome.storage.local`: transcripción combinada, cursos extraídos, tareas sincronizadas y marcas de tiempo de última sincronización.
-- `chrome.storage.sync`: preferencias de automatización de Google Meet y credenciales opcionales del portal.
+- `chrome.storage.local`: transcripción combinada, cursos extraídos, tareas sincronizadas, marcas de tiempo de última sincronización, tema (`popupTheme`) y pestaña activa (`popupTab`) del popup.
+- `chrome.storage.sync`: preferencias de automatización de Google Meet (`extensionEnabled`, `autoDisableAudio`, `autoDisableVideo`, `autoEnableCaptions`) y credenciales opcionales del portal.
 
 ## Atajos en Google Meet
 
-- `Ctrl+D`: alternar micrófono.
-- `Ctrl+E`: alternar cámara.
-- `Ctrl+Shift+D`: desactivar micrófono y cámara.
+La extensión no intercepta combinaciones de teclado para evitar conflictos con el navegador; puedes seguir utilizando los atajos nativos de Google Meet (`Ctrl+D` para micrófono y `Ctrl+E` para cámara).
 
 ## Adaptación a otros portales
 
