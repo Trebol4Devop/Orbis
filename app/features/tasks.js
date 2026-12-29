@@ -206,6 +206,7 @@ function addTodoFromData(taskData) {
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
     checkbox.checked = taskData.completed;
+    checkbox.setAttribute("aria-label", `Marcar ${taskData.name} como completada`);
     
     const checkmark = document.createElement("span");
     checkmark.className = "checkmark";
@@ -226,16 +227,9 @@ function addTodoFromData(taskData) {
 
     const mainContainer = document.createElement("div");
     mainContainer.className = "task-container";
-    mainContainer.style.display = "flex";
-    mainContainer.style.flexDirection = "column";
-    mainContainer.style.gap = "0.4rem";
-    mainContainer.style.cursor = "pointer";
 
     const headerDiv = document.createElement("div");
     headerDiv.className = "task-header";
-    headerDiv.style.display = "flex";
-    headerDiv.style.alignItems = "center";
-    headerDiv.style.gap = "0.5rem";
 
     const span = document.createElement("span");
     span.className = "task-title";
@@ -245,7 +239,7 @@ function addTodoFromData(taskData) {
     if (taskData.priority && taskData.priority !== "normal") {
         const priorityBadge = document.createElement("span");
         priorityBadge.className = `priority-badge priority-${taskData.priority}`;
-        priorityBadge.textContent = taskData.priority.toUpperCase();
+        priorityBadge.textContent = taskData.priority.charAt(0).toUpperCase() + taskData.priority.slice(1);
         headerDiv.appendChild(priorityBadge);
     }
 
@@ -253,58 +247,41 @@ function addTodoFromData(taskData) {
 
     const contentDiv = document.createElement("div");
     contentDiv.className = "task-content";
-    contentDiv.style.display = "flex";
-    contentDiv.style.flexDirection = "column";
-    contentDiv.style.gap = "0.4rem";
-
-    if (taskData.subject) {
-        const subjectBadge = document.createElement("span");
-        subjectBadge.className = "subject-badge";
-        subjectBadge.style.fontSize = "0.75rem";
-        subjectBadge.style.color = "var(--accent-blue)";
-        subjectBadge.style.fontWeight = "600";
-        subjectBadge.innerHTML = `<i class="ph-bold ph-book-open"></i> ${taskData.subject}`;
-        contentDiv.appendChild(subjectBadge);
-    }
 
     if (taskData.description) {
         const descText = document.createElement("p");
         descText.className = "task-text";
-        descText.style.fontSize = "0.85rem";
-        descText.style.color = "var(--text-secondary)";
         descText.textContent = taskData.description;
         contentDiv.appendChild(descText);
     }
 
-    if (taskData.date) {
-        const dateRow = document.createElement("div");
-        dateRow.style.display = "flex";
-        dateRow.style.alignItems = "center";
-        dateRow.style.gap = "1rem";
-        dateRow.style.fontSize = "0.8rem";
-        dateRow.style.color = "var(--text-secondary)";
-        dateRow.style.flexWrap = "wrap";
+    if (taskData.subject || taskData.date) {
+        const metaRow = document.createElement("div");
+        metaRow.className = "task-meta-row";
 
-        const dateSpan = document.createElement("span");
-        dateSpan.className = "task-date";
-        dateSpan.style.display = "flex";
-        dateSpan.style.alignItems = "center";
-        dateSpan.style.gap = "0.3rem";
-        dateSpan.innerHTML = `<i class="ph-bold ph-calendar-blank"></i> ${formatDisplayDate(taskData.date)}`;
-        dateRow.appendChild(dateSpan);
+        if (taskData.subject) {
+            const subjectBadge = document.createElement("span");
+            subjectBadge.className = "subject-badge";
+            subjectBadge.innerHTML = `<i class="ph-bold ph-book-open" aria-hidden="true"></i> `;
+            subjectBadge.appendChild(document.createTextNode(taskData.subject));
+            metaRow.appendChild(subjectBadge);
+        }
 
-        const countdown = document.createElement("span");
-        countdown.className = "countdown-timer";
-        countdown.setAttribute("data-date", taskData.date);
-        countdown.style.fontWeight = "600";
-        countdown.style.fontSize = "0.75rem";
-        countdown.style.display = "flex";
-        countdown.style.alignItems = "center";
-        countdown.style.gap = "0.3rem";
-        updateCountdown(countdown, taskData.date);
-        dateRow.appendChild(countdown);
+        if (taskData.date) {
+            const dateSpan = document.createElement("span");
+            dateSpan.className = "task-date";
+            dateSpan.innerHTML = `<i class="ph-bold ph-calendar-blank" aria-hidden="true"></i> `;
+            dateSpan.appendChild(document.createTextNode(formatDisplayDate(taskData.date)));
+            metaRow.appendChild(dateSpan);
 
-        contentDiv.appendChild(dateRow);
+            const countdown = document.createElement("span");
+            countdown.className = "countdown-timer";
+            countdown.setAttribute("data-date", taskData.date);
+            updateCountdown(countdown, taskData.date);
+            metaRow.appendChild(countdown);
+        }
+
+        contentDiv.appendChild(metaRow);
     }
 
     if (contentDiv.hasChildNodes()) {
@@ -315,13 +292,13 @@ function addTodoFromData(taskData) {
 
     const actionsDiv = document.createElement("div");
     actionsDiv.className = "task-actions";
-    actionsDiv.style.display = "flex";
-    actionsDiv.style.gap = "0.5rem";
 
     const delBtn = document.createElement("button");
-    delBtn.innerHTML = '<i class="ph-bold ph-trash"></i>';
+    delBtn.type = "button";
+    delBtn.innerHTML = '<i class="ph-bold ph-trash" aria-hidden="true"></i>';
     delBtn.className = "delete-todo";
     delBtn.title = "Eliminar tarea";
+    delBtn.setAttribute("aria-label", `Eliminar ${taskData.name}`);
     delBtn.addEventListener("click", (e) => {
         e.stopPropagation();
         li.style.transform = "scale(0.95)";
@@ -408,7 +385,7 @@ function addTodo(text, subject = "", priority = "normal", skipDuplicateCheck = f
 
 function updateSubjectFilter() {
     const subjects = [...new Set(state.tasks.map((t) => t.subject).filter((s) => s))];
-    filterSubject.innerHTML = '<option value="">Todas materias</option>';
+    filterSubject.innerHTML = '<option value="">Materia</option>';
     subjects.forEach((subject) => {
         const option = document.createElement("option");
         option.value = subject;
@@ -716,6 +693,15 @@ function renderCalendar() {
     }
 }
 
+function escapeTaskHtml(value) {
+    return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
 function openFocusMode(taskId) {
     const task = state.tasks.find((t) => t.id === taskId);
     if (!task) return;
@@ -724,46 +710,84 @@ function openFocusMode(taskId) {
     const content = document.getElementById("focus-task-content");
     if (!modal || !content) return;
 
+    const safeName = escapeTaskHtml(task.name);
+    const safeDesc = escapeTaskHtml(task.description);
+    const safeSubject = escapeTaskHtml(task.subject);
+    const priorityVal = task.priority || "normal";
+    const priorityLabel = priorityVal.charAt(0).toUpperCase() + priorityVal.slice(1);
+
     const html = `
         <div class="focus-task-main">
-            <div class="focus-task-title">${task.name}</div>
-            ${task.description ? `<div class="focus-task-desc">${task.description}</div>` : ""}
+            <div class="focus-task-title">${safeName}</div>
+            ${safeDesc ? `<div class="focus-task-desc">${safeDesc}</div>` : ""}
             <div class="focus-task-meta">
-                ${task.subject ? `<div class="focus-meta-item"><div class="focus-meta-label"><i class="ph-bold ph-book-open"></i> Materia</div><div class="focus-meta-value">${task.subject}</div></div>` : ""}
-                <div class="focus-meta-item"><div class="focus-meta-label"><i class="ph-bold ph-warning"></i> Prioridad</div><div class="focus-meta-value priority-${task.priority || "normal"}">${(task.priority || "normal").toUpperCase()}</div></div>
-                ${task.date ? `<div class="focus-meta-item"><div class="focus-meta-label"><i class="ph-bold ph-calendar"></i> Fecha</div><div class="focus-meta-value">${formatDisplayDate(task.date)}</div></div>` : ""}
-                <div class="focus-meta-item"><div class="focus-meta-label"><i class="ph-bold ph-info"></i> Estado</div><div class="focus-meta-value">${task.completed ? "COMPLETADA" : "PENDIENTE"}</div></div>
+                ${safeSubject ? `<div class="focus-meta-item"><div class="focus-meta-label"><i class="ph-bold ph-book-open" aria-hidden="true"></i> Materia</div><div class="focus-meta-value">${safeSubject}</div></div>` : ""}
+                <div class="focus-meta-item"><div class="focus-meta-label"><i class="ph-bold ph-warning" aria-hidden="true"></i> Prioridad</div><div class="focus-meta-value priority-${priorityVal}">${priorityLabel}</div></div>
+                ${task.date ? `<div class="focus-meta-item"><div class="focus-meta-label"><i class="ph-bold ph-calendar" aria-hidden="true"></i> Fecha</div><div class="focus-meta-value">${escapeTaskHtml(formatDisplayDate(task.date))}</div></div>` : ""}
+                <div class="focus-meta-item"><div class="focus-meta-label"><i class="ph-bold ph-info" aria-hidden="true"></i> Estado</div><div class="focus-meta-value">${task.completed ? "Completada" : "Pendiente"}</div></div>
             </div>
         </div>
         <div class="focus-task-actions">
-            <button class="focus-action-btn" id="focus-toggle-complete"><i class="ph-bold ph-check-circle"></i> ${task.completed ? "Pendiente" : "Completada"}</button>
-            <button class="focus-action-btn" id="focus-change-date"><i class="ph-bold ph-calendar-plus"></i> Fecha</button>
-            <button class="focus-action-btn" id="focus-change-priority"><i class="ph-bold ph-lightning"></i> Prioridad</button>
-            <button class="focus-action-btn danger" id="focus-delete-task"><i class="ph-bold ph-trash"></i> Eliminar</button>
+            <button class="focus-action-btn" id="focus-toggle-complete" type="button"><i class="ph-bold ph-check-circle" aria-hidden="true"></i> ${task.completed ? "Pendiente" : "Completada"}</button>
+            <button class="focus-action-btn" id="focus-change-title" type="button"><i class="ph-bold ph-pencil-simple" aria-hidden="true"></i> Título</button>
+            <button class="focus-action-btn" id="focus-change-subject" type="button"><i class="ph-bold ph-book-open" aria-hidden="true"></i> Materia</button>
+            <button class="focus-action-btn" id="focus-change-desc" type="button"><i class="ph-bold ph-text-align-left" aria-hidden="true"></i> Descripción</button>
+            <button class="focus-action-btn" id="focus-change-date" type="button"><i class="ph-bold ph-calendar-plus" aria-hidden="true"></i> Fecha</button>
+            <button class="focus-action-btn" id="focus-change-priority" type="button"><i class="ph-bold ph-lightning" aria-hidden="true"></i> Prioridad</button>
+            <button class="focus-action-btn danger" id="focus-delete-task" type="button"><i class="ph-bold ph-trash" aria-hidden="true"></i> Eliminar</button>
         </div>
     `;
 
     content.innerHTML = html;
     modal.classList.add("active");
 
-    document.getElementById("focus-toggle-complete")?.addEventListener("click", () => {
-        task.completed = !task.completed;
+    const refreshTaskViews = () => {
         saveTasks();
         openFocusMode(taskId);
+        renderAllTasksSorted();
+        updateSubjectFilter();
         applyFilters();
         renderCalendar();
-        renderAllTasksSorted();
+    };
+
+    document.getElementById("focus-toggle-complete")?.addEventListener("click", () => {
+        task.completed = !task.completed;
+        refreshTaskViews();
+    });
+
+    document.getElementById("focus-change-title")?.addEventListener("click", () => {
+        customPrompt("Escribe el nuevo título:", task.name || "", { title: "Editar título" }, (newTitle) => {
+            const trimmed = (newTitle || "").trim();
+            if (trimmed) {
+                task.name = trimmed;
+                refreshTaskViews();
+            }
+        });
+    });
+
+    document.getElementById("focus-change-subject")?.addEventListener("click", () => {
+        customPrompt("Escribe la materia:", task.subject || "", { title: "Editar materia" }, (newSubject) => {
+            if (typeof newSubject === "string") {
+                task.subject = newSubject.trim();
+                refreshTaskViews();
+            }
+        });
+    });
+
+    document.getElementById("focus-change-desc")?.addEventListener("click", () => {
+        customPrompt("Escribe la descripción:", task.description || "", { title: "Editar descripción" }, (newDesc) => {
+            if (typeof newDesc === "string") {
+                task.description = newDesc.trim();
+                refreshTaskViews();
+            }
+        });
     });
 
     document.getElementById("focus-change-date")?.addEventListener("click", () => {
         customPrompt("Selecciona la nueva fecha:", task.date || "", { title: "Cambiar fecha", type: "date" }, (newDate) => {
             if (newDate && /^\d{4}-\d{2}-\d{2}$/.test(newDate)) {
                 task.date = newDate;
-                saveTasks();
-                openFocusMode(taskId);
-                applyFilters();
-                renderCalendar();
-                renderAllTasksSorted();
+                refreshTaskViews();
             }
         });
     });
@@ -784,11 +808,7 @@ function openFocusMode(taskId) {
             (newPriority) => {
                 if (newPriority && ["normal", "media", "alta"].includes(newPriority)) {
                     task.priority = newPriority;
-                    saveTasks();
-                    openFocusMode(taskId);
-                    applyFilters();
-                    renderCalendar();
-                    renderAllTasksSorted();
+                    refreshTaskViews();
                 }
             }
         );
@@ -812,7 +832,10 @@ function enableTaskDragDrop() {
         const taskId = item.getAttribute("data-task-id");
         item.draggable = true;
 
-        item.querySelector(".task-container")?.addEventListener("click", () => {
+        item.addEventListener("click", (e) => {
+            if (e.target.closest(".custom-checkbox-wrapper") || e.target.closest(".task-actions") || e.target.closest("button") || e.target.closest("input")) {
+                return;
+            }
             openFocusMode(parseInt(taskId, 10));
         });
 
