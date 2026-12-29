@@ -1,21 +1,11 @@
 @echo off
 setlocal
 
-set "PROJECT_DIR=%~dp0"
-
-if not exist "%PROJECT_DIR%serve-local.js" (
-    for /f "delims=" %%F in ('dir /s /b "%USERPROFILE%\OneDrive\Escritorio\serve-local.js" 2^>nul') do (
-        set "PROJECT_DIR=%%~dpF"
-        goto :project_found
-    )
-)
-
-:project_found
-set "SERVER_SCRIPT=%PROJECT_DIR%serve-local.js"
+for %%I in ("%~dp0..") do set "PROJECT_DIR=%%~fI"
+set "SERVER_SCRIPT=%PROJECT_DIR%\serve-local.js"
 
 if not exist "%SERVER_SCRIPT%" (
-    echo No se encontro serve-local.js en:
-    echo %PROJECT_DIR%
+    echo Error: No se encontro serve-local.js en %PROJECT_DIR%
     pause
     exit /b 1
 )
@@ -23,7 +13,6 @@ if not exist "%SERVER_SCRIPT%" (
 where node >nul 2>&1
 if errorlevel 1 (
     echo Error: Node.js no esta instalado o no se encuentra en PATH.
-    echo Descargalo desde https://nodejs.org/ e intentalo de nuevo.
     pause
     exit /b 1
 )
