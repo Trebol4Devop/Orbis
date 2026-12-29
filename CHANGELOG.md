@@ -4,6 +4,26 @@ Registro de cambios relevantes de **Orbis**. Sigue el formato [Keep a Changelog]
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-29
+
+### Added
+- Rediseño del popup de la extensión alineado con `DESIGN.md`: navegación por pestañas segmentadas (**Meet** y **Portal**), tema claro y oscuro con selector manual (`popupTheme`), logotipo oficial de Orbis, interruptores `.orbis-switch` y etiquetas visibles en el formulario del portal.
+- Interruptor **Activar subtítulos al entrar** (`autoEnableCaptions`) en la pestaña **Meet**, sincronizado en `chrome.storage.sync`.
+- Sincronización en vivo de preferencias en Google Meet mediante `chrome.storage.onChanged`.
+
+### Changed
+- Popup de la extensión con superficies 100% opacas (colores hexadecimales sólidos sin transparencias ni bordes) y sin barra de scroll visible.
+- Simplificación de la pestaña **Meet** dejando únicamente **Configuración** (se eliminaron los botones manuales, la sección **Estado en vivo** y el listado de atajos redundantes).
+- Etiqueta **Autologin opcional** simplificada a **Autologin** en el popup.
+- Toast de sincronización en `content/courses-scraper.js` alineado con tipografía, radio y relleno de Orbis.
+- Documentación actualizada en `chrome-extension/README.md` y `docs/extension-guide.md`.
+
+### Fixed
+- Carga inicial de preferencias guardadas desde `chrome.storage.sync` en `content/bootstrap.js` antes de inicializar la automatización en Google Meet.
+- `disableMicrophone()` y `disableCamera()` en `content/actions.js` ahora solo hacen clic cuando el estado es explícitamente `true`, evitando activar dispositivos si la etiqueta es `null`.
+- Eliminado el retraso innecesario de `800 ms` en `disableBoth()`.
+- Eliminada la intercepción de atajos en `content/bootstrap.js` que entraba en conflicto con los atajos nativos de Google Meet (`Ctrl+D` / `Ctrl+E`) y Chrome (`Ctrl+Shift+D`).
+
 ## [1.7.0] - 2026-12-29
 
 ### Added

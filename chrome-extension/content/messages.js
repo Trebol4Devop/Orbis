@@ -13,12 +13,16 @@
             sendResponse({
                 extensionEnabled: ctx.extensionEnabled,
                 autoDisableAudio: ctx.autoDisableAudio,
-                autoDisableVideo: ctx.autoDisableVideo
+                autoDisableVideo: ctx.autoDisableVideo,
+                autoEnableCaptions: ctx.autoEnableCaptions
             });
         } else if (request.action === "setSettings") {
             ctx.extensionEnabled = request.extensionEnabled;
             ctx.autoDisableAudio = request.autoDisableAudio;
             ctx.autoDisableVideo = request.autoDisableVideo;
+            if (typeof request.autoEnableCaptions !== "undefined") {
+                ctx.autoEnableCaptions = request.autoEnableCaptions !== false;
+            }
             sendResponse({ status: "Settings updated" });
         } else if (request.action === "checkStatus") {
             sendResponse({ audioEnabled: ctx.isAudioOn(), videoEnabled: ctx.isVideoOn() });

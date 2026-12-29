@@ -16,15 +16,13 @@ La extensión ubicada en `chrome-extension/` usa Manifest v3 y ejecuta las autom
 - **Scrapers y autologin:** `content/portal-autologin.js`, `content/scraper.js` y `content/courses-scraper.js`.
 - **Puente con el dashboard:** `content/dashboard-bridge.js`.
 - **Service worker:** `background/index.js`.
-- **Popup de control:** `popup.html`, `popup/popup.js`, `popup/popup.css`, `popup/meet-controls.js` y `popup/portal-controls.js`.
+- **Popup de configuración:** `popup.html`, `popup/popup.js`, `popup/popup.css`, `popup/meet-controls.js` y `popup/portal-controls.js` con pestañas **Meet** y **Portal**, selector de tema claro/oscuro e interruptores para extensión activa, micrófono, cámara, subtítulos y autologin.
 
 La especificación completa de arquitectura, almacenamiento y protocolo de mensajes está disponible en [chrome-extension/README.md](../chrome-extension/README.md).
 
 ## Atajos en Google Meet
 
-- `Ctrl+D`: alternar micrófono.
-- `Ctrl+E`: alternar cámara.
-- `Ctrl+Shift+D`: desactivar micrófono y cámara.
+La extensión delega los atajos de teclado directamente a Google Meet (`Ctrl+D` para micrófono y `Ctrl+E` para cámara) para evitar conflictos con el navegador.
 
 ## Permisos
 
