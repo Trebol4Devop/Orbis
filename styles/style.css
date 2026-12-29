@@ -1211,7 +1211,21 @@ button:active {
     align-items: start;
     box-shadow: var(--shadow-sm);
     flex-shrink: 0;
+    cursor: pointer;
     transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease, background 0.15s ease;
+}
+
+@media (min-width: 1024px) {
+    .todo-list-draggable {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.9rem;
+        align-content: start;
+    }
+
+    #todo-list li {
+        height: 100%;
+    }
 }
 
 #todo-list li > .custom-checkbox-wrapper {
@@ -1963,6 +1977,18 @@ button:active {
     padding-top: 1.5rem;
 }
 
+#custom-prompt-modal {
+    z-index: 3200;
+}
+
+#custom-confirm-modal {
+    z-index: 3300;
+}
+
+#custom-alert-modal {
+    z-index: 3400;
+}
+
 .modal-sm { width: min(460px, 94vw); }
 .modal-md { width: min(560px, 94vw); }
 .modal-lg { width: min(620px, 94vw); }
@@ -2561,8 +2587,8 @@ button:active {
     color: var(--text-primary);
 }
 
-.focus-meta-value.priority-alta { color: var(--accent-red); }
-.focus-meta-value.priority-media { color: var(--accent-orange); }
+.focus-meta-value.priority-alta { color: var(--accent-red); background: transparent; }
+.focus-meta-value.priority-media { color: var(--accent-orange); background: transparent; }
 
 .focus-task-actions {
     display: grid;
@@ -2575,9 +2601,10 @@ button:active {
     background: var(--card-bg);
     border: none;
     color: var(--text-primary);
-    padding: 0.7rem;
-    border-radius: 9px;
-    font-size: 0.84rem;
+    min-height: 44px;
+    padding: 0.7rem 0.9rem;
+    border-radius: var(--radius-md);
+    font-size: var(--fs-sm);
     font-weight: 500;
     cursor: pointer;
     display: flex;
@@ -2587,8 +2614,13 @@ button:active {
 }
 
 .focus-action-btn:hover {
-    background: var(--accent-blue-soft);
-    color: var(--accent-blue);
+    background: var(--hover-surface);
+    color: var(--text-primary);
+}
+
+.focus-action-btn.danger {
+    grid-column: 1 / -1;
+    color: var(--accent-red);
 }
 
 .focus-action-btn.danger:hover {

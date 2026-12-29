@@ -693,6 +693,15 @@ function renderCalendar() {
     }
 }
 
+function escapeTaskHtml(value) {
+    return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
 function openFocusMode(taskId) {
     const task = state.tasks.find((t) => t.id === taskId);
     if (!task) return;
@@ -701,46 +710,84 @@ function openFocusMode(taskId) {
     const content = document.getElementById("focus-task-content");
     if (!modal || !content) return;
 
+    const safeName = escapeTaskHtml(task.name);
+    const safeDesc = escapeTaskHtml(task.description);
+    const safeSubject = escapeTaskHtml(task.subject);
+    const priorityVal = task.priority || "normal";
+    const priorityLabel = priorityVal.charAt(0).toUpperCase() + priorityVal.slice(1);
+
     const html = `
         <div class="focus-task-main">
-            <div class="focus-task-title">${task.name}</div>
-            ${task.description ? `<div class="focus-task-desc">${task.description}</div>` : ""}
+            <div class="focus-task-title">${safeName}</div>
+            ${safeDesc ? `<div class="focus-task-desc">${safeDesc}</div>` : ""}
             <div class="focus-task-meta">
-                ${task.subject ? `<div class="focus-meta-item"><div class="focus-meta-label"><i class="ph-bold ph-book-open"></i> Materia</div><div class="focus-meta-value">${task.subject}</div></div>` : ""}
-                <div class="focus-meta-item"><div class="focus-meta-label"><i class="ph-bold ph-warning"></i> Prioridad</div><div class="focus-meta-value priority-${task.priority || "normal"}">${(task.priority || "normal").toUpperCase()}</div></div>
-                ${task.date ? `<div class="focus-meta-item"><div class="focus-meta-label"><i class="ph-bold ph-calendar"></i> Fecha</div><div class="focus-meta-value">${formatDisplayDate(task.date)}</div></div>` : ""}
-                <div class="focus-meta-item"><div class="focus-meta-label"><i class="ph-bold ph-info"></i> Estado</div><div class="focus-meta-value">${task.completed ? "COMPLETADA" : "PENDIENTE"}</div></div>
+                ${safeSubject ? `<div class="focus-meta-item"><div class="focus-meta-label"><i class="ph-bold ph-book-open" aria-hidden="true"></i> Materia</div><div class="focus-meta-value">${safeSubject}</div></div>` : ""}
+                <div class="focus-meta-item"><div class="focus-meta-label"><i class="ph-bold ph-warning" aria-hidden="true"></i> Prioridad</div><div class="focus-meta-value priority-${priorityVal}">${priorityLabel}</div></div>
+                ${task.date ? `<div class="focus-meta-item"><div class="focus-meta-label"><i class="ph-bold ph-calendar" aria-hidden="true"></i> Fecha</div><div class="focus-meta-value">${escapeTaskHtml(formatDisplayDate(task.date))}</div></div>` : ""}
+                <div class="focus-meta-item"><div class="focus-meta-label"><i class="ph-bold ph-info" aria-hidden="true"></i> Estado</div><div class="focus-meta-value">${task.completed ? "Completada" : "Pendiente"}</div></div>
             </div>
         </div>
         <div class="focus-task-actions">
-            <button class="focus-action-btn" id="focus-toggle-complete"><i class="ph-bold ph-check-circle"></i> ${task.completed ? "Pendiente" : "Completada"}</button>
-            <button class="focus-action-btn" id="focus-change-date"><i class="ph-bold ph-calendar-plus"></i> Fecha</button>
-            <button class="focus-action-btn" id="focus-change-priority"><i class="ph-bold ph-lightning"></i> Prioridad</button>
-            <button class="focus-action-btn danger" id="focus-delete-task"><i class="ph-bold ph-trash"></i> Eliminar</button>
+            <button class="focus-action-btn" id="focus-toggle-complete" type="button"><i class="ph-bold ph-check-circle" aria-hidden="true"></i> ${task.completed ? "Pendiente" : "Completada"}</button>
+            <button class="focus-action-btn" id="focus-change-title" type="button"><i class="ph-bold ph-pencil-simple" aria-hidden="true"></i> Título</button>
+            <button class="focus-action-btn" id="focus-change-subject" type="button"><i class="ph-bold ph-book-open" aria-hidden="true"></i> Materia</button>
+            <button class="focus-action-btn" id="focus-change-desc" type="button"><i class="ph-bold ph-text-align-left" aria-hidden="true"></i> Descripción</button>
+            <button class="focus-action-btn" id="focus-change-date" type="button"><i class="ph-bold ph-calendar-plus" aria-hidden="true"></i> Fecha</button>
+            <button class="focus-action-btn" id="focus-change-priority" type="button"><i class="ph-bold ph-lightning" aria-hidden="true"></i> Prioridad</button>
+            <button class="focus-action-btn danger" id="focus-delete-task" type="button"><i class="ph-bold ph-trash" aria-hidden="true"></i> Eliminar</button>
         </div>
     `;
 
     content.innerHTML = html;
     modal.classList.add("active");
 
-    document.getElementById("focus-toggle-complete")?.addEventListener("click", () => {
-        task.completed = !task.completed;
+    const refreshTaskViews = () => {
         saveTasks();
         openFocusMode(taskId);
+        renderAllTasksSorted();
+        updateSubjectFilter();
         applyFilters();
         renderCalendar();
-        renderAllTasksSorted();
+    };
+
+    document.getElementById("focus-toggle-complete")?.addEventListener("click", () => {
+        task.completed = !task.completed;
+        refreshTaskViews();
+    });
+
+    document.getElementById("focus-change-title")?.addEventListener("click", () => {
+        customPrompt("Escribe el nuevo título:", task.name || "", { title: "Editar título" }, (newTitle) => {
+            const trimmed = (newTitle || "").trim();
+            if (trimmed) {
+                task.name = trimmed;
+                refreshTaskViews();
+            }
+        });
+    });
+
+    document.getElementById("focus-change-subject")?.addEventListener("click", () => {
+        customPrompt("Escribe la materia:", task.subject || "", { title: "Editar materia" }, (newSubject) => {
+            if (typeof newSubject === "string") {
+                task.subject = newSubject.trim();
+                refreshTaskViews();
+            }
+        });
+    });
+
+    document.getElementById("focus-change-desc")?.addEventListener("click", () => {
+        customPrompt("Escribe la descripción:", task.description || "", { title: "Editar descripción" }, (newDesc) => {
+            if (typeof newDesc === "string") {
+                task.description = newDesc.trim();
+                refreshTaskViews();
+            }
+        });
     });
 
     document.getElementById("focus-change-date")?.addEventListener("click", () => {
         customPrompt("Selecciona la nueva fecha:", task.date || "", { title: "Cambiar fecha", type: "date" }, (newDate) => {
             if (newDate && /^\d{4}-\d{2}-\d{2}$/.test(newDate)) {
                 task.date = newDate;
-                saveTasks();
-                openFocusMode(taskId);
-                applyFilters();
-                renderCalendar();
-                renderAllTasksSorted();
+                refreshTaskViews();
             }
         });
     });
@@ -761,11 +808,7 @@ function openFocusMode(taskId) {
             (newPriority) => {
                 if (newPriority && ["normal", "media", "alta"].includes(newPriority)) {
                     task.priority = newPriority;
-                    saveTasks();
-                    openFocusMode(taskId);
-                    applyFilters();
-                    renderCalendar();
-                    renderAllTasksSorted();
+                    refreshTaskViews();
                 }
             }
         );
@@ -789,7 +832,10 @@ function enableTaskDragDrop() {
         const taskId = item.getAttribute("data-task-id");
         item.draggable = true;
 
-        item.querySelector(".task-container")?.addEventListener("click", () => {
+        item.addEventListener("click", (e) => {
+            if (e.target.closest(".custom-checkbox-wrapper") || e.target.closest(".task-actions") || e.target.closest("button") || e.target.closest("input")) {
+                return;
+            }
             openFocusMode(parseInt(taskId, 10));
         });
 
