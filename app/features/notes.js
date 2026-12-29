@@ -1,6 +1,143 @@
 import { customAlert } from "../core/alerts.js";
 import { notify } from "../core/notifications.js";
 
+function escapeHtml(text) {
+    return String(text ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
+function formatInlineMarkdown(rawText) {
+    let text = escapeHtml(rawText);
+
+    // Preservar bloques de código en línea antes de aplicar otros formatos.
+    const codeTokens = [];
+    text = text.replace(/`([^`]+)`/g, (_, code) => {
+        const token = `\u0000CODE${codeTokens.length}\u0000`;
+        codeTokens.push(`<code>${code}</code>`);
+        return token;
+    });
+
+    text = text.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+    text = text.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    text = text.replace(/__([^_]+)__/g, "<strong>$1</strong>");
+    text = text.replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
+    text = text.replace(/(^|[^_])_([^_\n]+)_/g, "$1<em>$2</em>");
+
+    codeTokens.forEach((html, idx) => {
+        text = text.replace(`\u0000CODE${idx}\u0000`, html);
+    });
+
+    return text;
+}
+
+function renderMarkdown(markdown) {
+    const source = String(markdown ?? "").replace(/\r\n/g, "\n");
+    if (!source.trim()) {
+        return '<p class="waiting-text">Sin apuntes guardados</p>';
+    }
+
+    const lines = source.split("\n");
+    const out = [];
+    let inCode = false;
+    let codeLang = "";
+    let codeLines = [];
+    let listType = null;
+
+    const closeList = () => {
+        if (listType) {
+            out.push(`</${listType}>`);
+            listType = null;
+        }
+    };
+
+    for (const line of lines) {
+        const fenceMatch = line.match(/^```(\w*)\s*$/);
+        if (fenceMatch) {
+            closeList();
+            if (inCode) {
+                const langClass = codeLang ? ` class="language-${escapeHtml(codeLang)}"` : "";
+                out.push(`<pre><code${langClass}>${escapeHtml(codeLines.join("\n"))}</code></pre>`);
+                inCode = false;
+                codeLang = "";
+                codeLines = [];
+            } else {
+                inCode = true;
+                codeLang = fenceMatch[1] || "";
+            }
+            continue;
+        }
+
+        if (inCode) {
+            codeLines.push(line);
+            continue;
+        }
+
+        const trimmed = line.trim();
+        if (!trimmed) {
+            closeList();
+            continue;
+        }
+
+        if (/^(-{3,}|\*{3,}|_{3,})$/.test(trimmed)) {
+            closeList();
+            out.push("<hr>");
+            continue;
+        }
+
+        const headingMatch = trimmed.match(/^(#{1,4})\s+(.+)$/);
+        if (headingMatch) {
+            closeList();
+            const level = headingMatch[1].length;
+            out.push(`<h${level}>${formatInlineMarkdown(headingMatch[2])}</h${level}>`);
+            continue;
+        }
+
+        const quoteMatch = trimmed.match(/^>\s?(.*)$/);
+        if (quoteMatch) {
+            closeList();
+            out.push(`<blockquote>${formatInlineMarkdown(quoteMatch[1])}</blockquote>`);
+            continue;
+        }
+
+        const ulMatch = trimmed.match(/^[-*+]\s+(.+)$/);
+        if (ulMatch) {
+            if (listType !== "ul") {
+                closeList();
+                out.push("<ul>");
+                listType = "ul";
+            }
+            out.push(`<li>${formatInlineMarkdown(ulMatch[1])}</li>`);
+            continue;
+        }
+
+        const olMatch = trimmed.match(/^\d+\.\s+(.+)$/);
+        if (olMatch) {
+            if (listType !== "ol") {
+                closeList();
+                out.push("<ol>");
+                listType = "ol";
+            }
+            out.push(`<li>${formatInlineMarkdown(olMatch[1])}</li>`);
+            continue;
+        }
+
+        closeList();
+        out.push(`<p>${formatInlineMarkdown(trimmed)}</p>`);
+    }
+
+    if (inCode) {
+        const langClass = codeLang ? ` class="language-${escapeHtml(codeLang)}"` : "";
+        out.push(`<pre><code${langClass}>${escapeHtml(codeLines.join("\n"))}</code></pre>`);
+    }
+    closeList();
+
+    return out.join("\n");
+}
+
 function getLocalApiBase() {
     return window.location.protocol.startsWith("http") ? "" : "http://localhost:5500";
 }
@@ -401,10 +538,37 @@ function initNotebookLMConfig(refreshMainStatus) {
 
 export function initNotes() {
     const notesArea = document.getElementById("class-notes");
+    const notesPreview = document.getElementById("class-notes-preview");
+    const btnNotesEdit = document.getElementById("btn-notes-edit");
+    const btnNotesPreview = document.getElementById("btn-notes-preview");
     const transcriptBox = document.getElementById("live-transcript");
     const btnClearTranscript = document.getElementById("btn-clear-transcript");
     const btnClearNotes = document.getElementById("btn-clear-notes");
     const autoStatusPill = document.getElementById("notes-auto-status");
+
+    const renderNotesPreview = () => {
+        if (!notesPreview || !notesArea) return;
+        notesPreview.innerHTML = renderMarkdown(notesArea.value);
+    };
+
+    const setNotesMode = (mode) => {
+        if (!notesArea || !notesPreview) return;
+        const isPreview = mode === "preview";
+        notesArea.hidden = isPreview;
+        notesPreview.hidden = !isPreview;
+        btnNotesEdit?.classList.toggle("active", !isPreview);
+        btnNotesEdit?.setAttribute("aria-selected", String(!isPreview));
+        btnNotesPreview?.classList.toggle("active", isPreview);
+        btnNotesPreview?.setAttribute("aria-selected", String(isPreview));
+        if (isPreview) {
+            renderNotesPreview();
+        } else {
+            notesArea.focus();
+        }
+    };
+
+    btnNotesEdit?.addEventListener("click", () => setNotesMode("edit"));
+    btnNotesPreview?.addEventListener("click", () => setNotesMode("preview"));
 
     let lastConnectedStatus = false;
     const refreshMainStatus = (status) => {
@@ -428,7 +592,13 @@ export function initNotes() {
             } catch (e) {
                 console.warn("[Notes] QuotaExceededError al guardar devschedule_notes en localStorage.");
             }
+            if (notesPreview && !notesPreview.hidden) {
+                renderNotesPreview();
+            }
         });
+        if (notesArea.value.trim()) {
+            setNotesMode("preview");
+        }
     }
 
     if (transcriptBox) {
@@ -455,6 +625,8 @@ export function initNotes() {
         btnClearNotes.addEventListener("click", () => {
             notesArea.value = "";
             localStorage.removeItem("devschedule_notes");
+            renderNotesPreview();
+            setNotesMode("edit");
         });
     }
 
@@ -658,6 +830,7 @@ export function initNotes() {
                         try {
                             localStorage.setItem("devschedule_notes", summaryMd);
                         } catch (e) {}
+                        setNotesMode("preview");
                     }
                     const headingMatch = summaryMd.match(/^#\s+[^\n—]+—\s*(.+)$/m) || summaryMd.match(/^#\s+(.+)$/m);
                     if (headingMatch?.[1]) {

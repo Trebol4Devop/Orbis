@@ -7,7 +7,7 @@
     <title>Orbis</title>
     <link rel="icon" type="image/svg+xml" href="assets/icons/orbis-logo.svg?v=2">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon.png?v=2">
-    <link rel="stylesheet" href="styles/style.css?v=25">
+    <link rel="stylesheet" href="styles/style.css?v=26">
     <link rel="stylesheet" type="text/css" href="assets/icons/phosphor/src/regular/style.css">
     <link rel="stylesheet" type="text/css" href="assets/icons/phosphor/src/fill/style.css">
     <link rel="stylesheet" type="text/css" href="assets/icons/phosphor/src/bold/style.css">
@@ -335,9 +335,16 @@
                 <div class="manual-notes-panel">
                     <div class="panel-header">
                         <h3><i class="ph-fill ph-pencil-simple" aria-hidden="true"></i> Apuntes</h3>
-                        <button id="btn-clear-notes" class="btn-icon-ghost" type="button" title="Borrar apuntes" aria-label="Borrar apuntes"><i class="ph-bold ph-trash" aria-hidden="true"></i></button>
+                        <div class="notes-header-actions">
+                            <div class="notes-mode-toggle" role="tablist" aria-label="Modo de apuntes">
+                                <button id="btn-notes-edit" class="notes-mode-btn active" type="button" role="tab" aria-selected="true">Editar</button>
+                                <button id="btn-notes-preview" class="notes-mode-btn" type="button" role="tab" aria-selected="false">Vista previa</button>
+                            </div>
+                            <button id="btn-clear-notes" class="btn-icon-ghost" type="button" title="Borrar apuntes" aria-label="Borrar apuntes"><i class="ph-bold ph-trash" aria-hidden="true"></i></button>
+                        </div>
                     </div>
-                    <textarea id="class-notes" placeholder="Escribe tus apuntes…" aria-label="Apuntes de clase"></textarea>
+                    <textarea id="class-notes" placeholder="Escribe tus apuntes en Markdown…" aria-label="Apuntes de clase"></textarea>
+                    <div id="class-notes-preview" class="notes-preview" hidden></div>
                 </div>
             </div>
         </section>
@@ -687,6 +694,6 @@
             }
         }
     </script>
-    <script type="module" src="app/main.js?v=2"></script>
+    <script type="module" src="app/main.js?v=3"></script>
 </body>
 </html>
