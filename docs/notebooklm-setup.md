@@ -6,8 +6,8 @@ El uso de APIs externas es opcional. Todas las funciones principales de Orbis op
 
 Configura una clave desde el botón **API** de la barra lateral:
 
-- **Google Gemini:** claves con prefijo `AIza`.
-- **Vertex AI Express Mode:** claves con prefijo `AQ.`, enviadas mediante el proxy local `/api/ai/vertex`.
+- **Google AI Studio (Gemini):** claves con prefijo `AIza` y `AQ.`. Se intenta primero `generativelanguage.googleapis.com` con `gemini-3.5-flash-lite` y modelos vigentes sin requerir facturación.
+- **Respaldo Vertex AI Express Mode:** para claves `AQ.` vinculadas a un proyecto con facturación, si AI Studio falla se intenta el proxy local `/api/ai/vertex`.
 - **Groq:** claves con prefijo `gsk_`.
 - **OpenRouter:** claves con prefijo `sk-or-`.
 

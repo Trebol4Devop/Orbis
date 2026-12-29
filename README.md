@@ -18,11 +18,12 @@
 
 ## Características
 
+- **Resumen:** vista inicial accesible desde el logotipo de Orbis con estado de clase activa o próxima, Pomodoro, tareas pendientes y tiempo registrado.
 - **Clases:** tarjetas con cuenta regresiva, estado en vivo, tiempo extra y barra de progreso.
-- **Tareas y analíticas:** lista priorizable con filtros, arrastrar y soltar en el calendario y extracción asistida desde capturas.
+- **Tareas y analíticas:** lista priorizable a ancho completo con filtros de estado, prioridad, materia, hoy y vencidas, arrastrar y soltar en el calendario y extracción asistida desde capturas.
 - **Calendario:** vista mensual de entregas con reorganización directa.
-- **Temporizadores y Pomodoro:** cronómetros por categoría y ciclos de concentración con estadísticas locales.
-- **Notas y transcripción:** captura deduplicada de subtítulos de Google Meet, apuntes manuales, resúmenes con IA e integración opcional con NotebookLM.
+- **Temporizadores y Pomodoro:** cronómetros por categoría con resaltado activo, nombre editable, meta diaria y ciclos de concentración con estadísticas locales.
+- **Notas y transcripción:** captura deduplicada de subtítulos de Google Meet, editor y visor Markdown con copia, descarga `.md` e historial local, resúmenes con IA e integración opcional con NotebookLM.
 - **Extensión de navegador:** desactiva micrófono y cámara al unirse a Google Meet, sincroniza subtítulos y habilita atajos rápidos.
 
 Orbis opera de forma local, sin base de datos externa ni dependencias de npm.
@@ -64,9 +65,9 @@ Orbis/
 ├── serve-local.js              Servidor HTTP local en Node.js
 ├── app/                        Módulos ES del cliente
 │   ├── main.js                 Punto de entrada y tema
-│   ├── core/                   Estado, alertas y notificaciones
+│   ├── core/                   Estado, alertas, selectores y notificaciones
 │   ├── data/                   Horario de demostración
-│   └── features/               Clases, tareas, Pomodoro, temporizadores y notas
+│   └── features/               Resumen, clases, tareas, Pomodoro, temporizadores y notas
 ├── styles/style.css            Tokens y estilos de interfaz
 ├── assets/icons/               Logotipo SVG, favicons y fuentes de iconos woff2
 ├── chrome-extension/           Extensión Manifest v3
