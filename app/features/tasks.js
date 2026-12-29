@@ -1046,7 +1046,7 @@ function setupScraperListener() {
             }
 
             if (addedCount > 0) {
-                notify("Orbis - UEDI", `Se agregaron ${addedCount} nuevas tareas desde UEDI sin duplicados.`);
+                notify("Orbis", `Se agregaron ${addedCount} nuevas tareas desde el portal.`);
             }
         }
     });

@@ -1,6 +1,6 @@
 import { getBrowserAPI } from "../shared/browser-api.js";
 import { initMeetControls } from "./meet-controls.js";
-import { initUediControls } from "./uedi-controls.js";
+import { initUediControls } from "./portal-controls.js";
 
 const browserAPI = getBrowserAPI();
 

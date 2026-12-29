@@ -611,10 +611,10 @@ export function initClasses() {
     setupBackupControls();
     setupExtraTimeModalControls();
 
-    const toggleSwitch = document.getElementById("toggle-auto-sync-usac");
-    const switchWrap = document.getElementById("wrap-auto-sync-usac");
-    const autoSyncKey = "orbis_auto_sync_usac";
-    const lastSyncKey = "orbis_last_usac_sync";
+    const toggleSwitch = document.getElementById("toggle-auto-sync-portal") || document.getElementById("toggle-auto-sync-usac");
+    const switchWrap = document.getElementById("wrap-auto-sync-portal") || document.getElementById("wrap-auto-sync-usac");
+    const autoSyncKey = "orbis_auto_sync_portal";
+    const lastSyncKey = "orbis_last_portal_sync";
     const sixHoursMs = 6 * 60 * 60 * 1000;
     let bridgeAckTimer = null;
 
@@ -665,11 +665,11 @@ export function initClasses() {
             switchWrap?.classList.toggle("is-syncing", syncing);
             if (!syncing) {
                 localStorage.setItem(lastSyncKey, String(Date.now()));
-                console.log("[Orbis USAC Sync Debug]", payload);
+                console.log("[Orbis Sync Debug]", payload);
                 if ((payload.count || 0) === 0 && Array.isArray(payload.debug) && payload.debug.length > 0) {
-                    const needsLogin = payload.debug.some(d => (d.url || "").includes("auth.ingenieria.usac.edu.gt"));
+                    const needsLogin = payload.debug.some(d => (d.url || "").includes("/auth/") || (d.url || "").includes("login"));
                     if (needsLogin) {
-                        customAlert("No se detectó sesión activa en el portal USAC (se quedó en la pantalla de login). Inicia sesión en dashboardacademico o activa el autologin en la extensión.");
+                        customAlert("No se detectó sesión activa en tu portal académico. Inicia sesión o activa el autologin en la extensión.");
                     } else {
                         const summary = payload.debug.map(d =>
                             `[${d.source}] ${d.url} | selects:${d.selects ? d.selects.length : 0} | tablas:${d.tables || 0} | rows:${d.rows || 0} | meet:${d.meetLinks || 0} | texto: ${(d.bodySnippet || "").slice(0, 120)}`
