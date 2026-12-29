@@ -516,7 +516,7 @@ const server = http.createServer(async (req, res) => {
                 return;
             }
 
-            const model = (body.model || "gemini-2.5-flash").replace(/[^a-zA-Z0-9._-]/g, "");
+            const model = (body.model || "gemini-3.5-flash-lite").replace(/[^a-zA-Z0-9._-]/g, "");
             const payloadStr = JSON.stringify({ contents });
             const url = `https://aiplatform.googleapis.com/v1/publishers/google/models/${model}:generateContent`;
 
@@ -567,7 +567,7 @@ const server = http.createServer(async (req, res) => {
 
         res.writeHead(200, {
             "Content-Type": contentType,
-            "Cache-Control": "no-cache"
+            "Cache-Control": "no-store"
         });
 
         fs.createReadStream(filePath).pipe(res);
