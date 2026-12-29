@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
   - name: Reportar una vulnerabilidad de seguridad
-    url: https://github.com/0520Jose/Orbis/security/advisories/new
+    url: https://github.com/trebol4devop/Orbis/security/advisories/new
     about: Usa el reporte privado para problemas de seguridad.
