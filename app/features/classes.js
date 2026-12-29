@@ -90,14 +90,14 @@ export function renderClasses() {
                 data-days="[${cls.days}]"
                 data-url="${finalUrl}">
                 <div class="card-header">
-                    <div>
+                    <div class="card-header-info">
                         <div class="subject">${cls.name}</div>
                         <div class="time-badge">${timeDisplay}</div>
                         <div class="days-row">
                             ${renderDayDots(cls.days)}
                         </div>
                     </div>
-                    <div class="platform-icon">
+                    <div class="platform-icon" aria-hidden="true">
                         ${
                             cls.id === 0
                                 ? '<i class="ph ph-globe platform-icon-web"></i>'
@@ -106,23 +106,25 @@ export function renderClasses() {
                     </div>
                 </div>
 
-                <div>
+                <div class="card-footer">
                     <small class="status-text"></small>
                     <div class="card-actions">
-                        <a href="${finalUrl}" target="_blank" class="btn-launch">Abrir</a>
-                        ${cls.id !== 0 ? `
-                        <button class="btn-action" onclick="window.DevScheduleApp.openExtraTimeModal(${cls.id})" title="Añadir tiempo extra a la clase">
-                            <i class="ph ph-plus-circle" style="color: var(--accent-green); font-size: 1.15rem;"></i>
-                        </button>` : ''}
-                        <button class="btn-action" onclick="window.DevScheduleApp.copyLink('${finalUrl}')" title="Copiar enlace">
-                            <i class="ph ph-copy"></i>
-                        </button>
-                        <button class="btn-action" onclick="window.DevScheduleApp.openEditModal(${cls.id})" title="Editar clase">
-                            <i class="ph ph-pencil-simple"></i>
-                        </button>
-                        <button class="btn-action btn-delete" onclick="window.DevScheduleApp.deleteClass(${cls.id})" title="Eliminar clase">
-                            <i class="ph ph-trash"></i>
-                        </button>
+                        <a href="${finalUrl}" target="_blank" rel="noopener noreferrer" class="btn-launch">Abrir</a>
+                        <div class="card-action-group">
+                            ${cls.id !== 0 ? `
+                            <button class="btn-action btn-extra-time" type="button" onclick="window.DevScheduleApp.openExtraTimeModal(${cls.id})" title="Añadir tiempo extra" aria-label="Añadir tiempo extra">
+                                <i class="ph ph-plus-circle" aria-hidden="true"></i>
+                            </button>` : ''}
+                            <button class="btn-action" type="button" onclick="window.DevScheduleApp.copyLink('${finalUrl}')" title="Copiar enlace" aria-label="Copiar enlace">
+                                <i class="ph ph-copy" aria-hidden="true"></i>
+                            </button>
+                            <button class="btn-action" type="button" onclick="window.DevScheduleApp.openEditModal(${cls.id})" title="Editar clase" aria-label="Editar clase">
+                                <i class="ph ph-pencil-simple" aria-hidden="true"></i>
+                            </button>
+                            <button class="btn-action btn-delete" type="button" onclick="window.DevScheduleApp.deleteClass(${cls.id})" title="Eliminar clase" aria-label="Eliminar clase">
+                                <i class="ph ph-trash" aria-hidden="true"></i>
+                            </button>
+                        </div>
                     </div>
                 </div>
 

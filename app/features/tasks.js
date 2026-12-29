@@ -206,6 +206,7 @@ function addTodoFromData(taskData) {
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
     checkbox.checked = taskData.completed;
+    checkbox.setAttribute("aria-label", `Marcar ${taskData.name} como completada`);
     
     const checkmark = document.createElement("span");
     checkmark.className = "checkmark";
@@ -226,16 +227,9 @@ function addTodoFromData(taskData) {
 
     const mainContainer = document.createElement("div");
     mainContainer.className = "task-container";
-    mainContainer.style.display = "flex";
-    mainContainer.style.flexDirection = "column";
-    mainContainer.style.gap = "0.4rem";
-    mainContainer.style.cursor = "pointer";
 
     const headerDiv = document.createElement("div");
     headerDiv.className = "task-header";
-    headerDiv.style.display = "flex";
-    headerDiv.style.alignItems = "center";
-    headerDiv.style.gap = "0.5rem";
 
     const span = document.createElement("span");
     span.className = "task-title";
@@ -245,7 +239,7 @@ function addTodoFromData(taskData) {
     if (taskData.priority && taskData.priority !== "normal") {
         const priorityBadge = document.createElement("span");
         priorityBadge.className = `priority-badge priority-${taskData.priority}`;
-        priorityBadge.textContent = taskData.priority.toUpperCase();
+        priorityBadge.textContent = taskData.priority.charAt(0).toUpperCase() + taskData.priority.slice(1);
         headerDiv.appendChild(priorityBadge);
     }
 
@@ -253,58 +247,41 @@ function addTodoFromData(taskData) {
 
     const contentDiv = document.createElement("div");
     contentDiv.className = "task-content";
-    contentDiv.style.display = "flex";
-    contentDiv.style.flexDirection = "column";
-    contentDiv.style.gap = "0.4rem";
-
-    if (taskData.subject) {
-        const subjectBadge = document.createElement("span");
-        subjectBadge.className = "subject-badge";
-        subjectBadge.style.fontSize = "0.75rem";
-        subjectBadge.style.color = "var(--accent-blue)";
-        subjectBadge.style.fontWeight = "600";
-        subjectBadge.innerHTML = `<i class="ph-bold ph-book-open"></i> ${taskData.subject}`;
-        contentDiv.appendChild(subjectBadge);
-    }
 
     if (taskData.description) {
         const descText = document.createElement("p");
         descText.className = "task-text";
-        descText.style.fontSize = "0.85rem";
-        descText.style.color = "var(--text-secondary)";
         descText.textContent = taskData.description;
         contentDiv.appendChild(descText);
     }
 
-    if (taskData.date) {
-        const dateRow = document.createElement("div");
-        dateRow.style.display = "flex";
-        dateRow.style.alignItems = "center";
-        dateRow.style.gap = "1rem";
-        dateRow.style.fontSize = "0.8rem";
-        dateRow.style.color = "var(--text-secondary)";
-        dateRow.style.flexWrap = "wrap";
+    if (taskData.subject || taskData.date) {
+        const metaRow = document.createElement("div");
+        metaRow.className = "task-meta-row";
 
-        const dateSpan = document.createElement("span");
-        dateSpan.className = "task-date";
-        dateSpan.style.display = "flex";
-        dateSpan.style.alignItems = "center";
-        dateSpan.style.gap = "0.3rem";
-        dateSpan.innerHTML = `<i class="ph-bold ph-calendar-blank"></i> ${formatDisplayDate(taskData.date)}`;
-        dateRow.appendChild(dateSpan);
+        if (taskData.subject) {
+            const subjectBadge = document.createElement("span");
+            subjectBadge.className = "subject-badge";
+            subjectBadge.innerHTML = `<i class="ph-bold ph-book-open" aria-hidden="true"></i> `;
+            subjectBadge.appendChild(document.createTextNode(taskData.subject));
+            metaRow.appendChild(subjectBadge);
+        }
 
-        const countdown = document.createElement("span");
-        countdown.className = "countdown-timer";
-        countdown.setAttribute("data-date", taskData.date);
-        countdown.style.fontWeight = "600";
-        countdown.style.fontSize = "0.75rem";
-        countdown.style.display = "flex";
-        countdown.style.alignItems = "center";
-        countdown.style.gap = "0.3rem";
-        updateCountdown(countdown, taskData.date);
-        dateRow.appendChild(countdown);
+        if (taskData.date) {
+            const dateSpan = document.createElement("span");
+            dateSpan.className = "task-date";
+            dateSpan.innerHTML = `<i class="ph-bold ph-calendar-blank" aria-hidden="true"></i> `;
+            dateSpan.appendChild(document.createTextNode(formatDisplayDate(taskData.date)));
+            metaRow.appendChild(dateSpan);
 
-        contentDiv.appendChild(dateRow);
+            const countdown = document.createElement("span");
+            countdown.className = "countdown-timer";
+            countdown.setAttribute("data-date", taskData.date);
+            updateCountdown(countdown, taskData.date);
+            metaRow.appendChild(countdown);
+        }
+
+        contentDiv.appendChild(metaRow);
     }
 
     if (contentDiv.hasChildNodes()) {
@@ -315,13 +292,13 @@ function addTodoFromData(taskData) {
 
     const actionsDiv = document.createElement("div");
     actionsDiv.className = "task-actions";
-    actionsDiv.style.display = "flex";
-    actionsDiv.style.gap = "0.5rem";
 
     const delBtn = document.createElement("button");
-    delBtn.innerHTML = '<i class="ph-bold ph-trash"></i>';
+    delBtn.type = "button";
+    delBtn.innerHTML = '<i class="ph-bold ph-trash" aria-hidden="true"></i>';
     delBtn.className = "delete-todo";
     delBtn.title = "Eliminar tarea";
+    delBtn.setAttribute("aria-label", `Eliminar ${taskData.name}`);
     delBtn.addEventListener("click", (e) => {
         e.stopPropagation();
         li.style.transform = "scale(0.95)";

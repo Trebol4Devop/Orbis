@@ -559,10 +559,10 @@ button:active {
 #grid {
     flex: 1;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
-    grid-auto-rows: minmax(204px, auto);
+    grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr));
+    grid-auto-rows: minmax(228px, auto);
     align-content: start;
-    gap: 1.25rem;
+    gap: 1.15rem;
     overflow-y: auto;
     margin: 0 -0.25rem;
     padding: 0.25rem 0.25rem 1.25rem;
@@ -571,7 +571,7 @@ button:active {
 .card {
     background: var(--card-bg);
     border-radius: var(--radius-lg);
-    padding: 1.4rem 1.5rem;
+    padding: 1.35rem 1.45rem;
     display: flex;
     flex-direction: column;
     height: 100%;
@@ -674,23 +674,30 @@ button:active {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 0.75rem;
+    gap: 0.85rem;
     margin-bottom: auto;
-    padding-bottom: 0.75rem;
+    padding-bottom: 0.9rem;
+    min-width: 0;
+}
+
+.card-header-info {
+    min-width: 0;
+    flex: 1;
 }
 
 .subject {
-    font-size: 1.08rem;
+    font-size: var(--fs-lg);
     font-weight: 600;
-    line-height: 1.3;
+    line-height: 1.25;
     color: var(--text-primary);
+    overflow-wrap: break-word;
 }
 
 .time-badge {
     background: var(--soft-surface);
-    padding: 4px 9px;
-    border-radius: 7px;
-    font-size: 0.8rem;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: var(--fs-xs);
     font-weight: 500;
     font-variant-numeric: tabular-nums;
     color: var(--text-secondary);
@@ -704,16 +711,19 @@ button:active {
 }
 
 .days-row {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 32px));
     align-items: center;
-    gap: 6px;
-    margin-top: 10px;
-    min-height: 28px;
+    gap: 5px;
+    margin-top: 12px;
+    min-height: 32px;
+    max-width: 100%;
 }
 
 .day-dot {
-    width: 32px;
-    height: 32px;
+    width: 100%;
+    max-width: 32px;
+    aspect-ratio: 1;
     border-radius: 8px;
     display: flex;
     align-items: center;
@@ -730,7 +740,8 @@ button:active {
 }
 
 .daily-label {
-    font-size: 0.75rem;
+    grid-column: 1 / -1;
+    font-size: var(--fs-xs);
     font-weight: 500;
     color: var(--text-secondary);
 }
@@ -745,11 +756,18 @@ button:active {
     color: var(--accent-blue);
 }
 
+.card-footer {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    min-width: 0;
+}
+
 .status-text {
     display: block;
-    margin-bottom: 0.75rem;
     font-weight: 500;
-    font-size: 0.84rem;
+    font-size: var(--fs-sm);
     color: var(--text-secondary);
 }
 
@@ -759,25 +777,32 @@ button:active {
 
 .card-actions {
     display: flex;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 5px;
-    margin-top: auto;
+    gap: 0.5rem;
     min-width: 0;
 }
 
+.card-action-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
 .btn-launch {
-    flex: 1 1 auto;
-    min-width: 0;
-    min-height: var(--control-sm);
+    flex: 1 1 112px;
+    min-width: 96px;
+    min-height: 40px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     background: var(--soft-surface);
     border: none;
-    padding: 0.55rem 0.9rem;
+    padding: 0.5rem 0.95rem;
     border-radius: var(--radius-md);
-    font-size: var(--fs-base);
+    font-size: var(--fs-sm);
     font-weight: 600;
     text-decoration: none;
     text-align: center;
@@ -805,9 +830,13 @@ button:active {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: var(--control-sm);
-    height: var(--control-sm);
+    width: 38px;
+    height: 38px;
     font-size: 1.1rem;
+}
+
+.btn-action.btn-extra-time {
+    color: var(--accent-green);
 }
 
 .btn-action:hover {
@@ -1002,8 +1031,8 @@ button:active {
     align-items: center;
     gap: 0.65rem;
     background: var(--card-bg);
-    padding: 0.65rem 0.75rem 0.65rem 1rem;
-    border-radius: 14px;
+    padding: 0.7rem;
+    border-radius: var(--radius-lg);
     margin-bottom: 0.85rem;
     flex-shrink: 0;
     box-shadow: var(--shadow-sm);
@@ -1015,11 +1044,19 @@ button:active {
     align-items: center;
     gap: 0.65rem;
     min-width: 0;
+    min-height: var(--control-md);
+    padding: 0 0.95rem;
+    border-radius: var(--radius-md);
+    background: var(--input-bg);
+}
+
+.todo-creation-dock .input-wrapper:focus-within {
+    box-shadow: 0 0 0 2px var(--outline-active);
 }
 
 .todo-creation-dock .input-wrapper i {
     font-size: 1.15rem;
-    color: var(--accent-blue);
+    color: var(--text-secondary);
     flex-shrink: 0;
 }
 
@@ -1029,8 +1066,9 @@ button:active {
     color: var(--text-primary);
     outline: none;
     font-family: inherit;
-    font-size: var(--fs-md);
+    font-size: var(--fs-base);
     width: 100%;
+    min-height: var(--control-md);
 }
 
 .todo-creation-dock input::placeholder {
@@ -1070,9 +1108,10 @@ button:active {
     display: flex;
     align-items: center;
     background: var(--card-bg);
-    border-radius: 10px;
-    padding: 0.48rem 0.85rem;
-    gap: 0.55rem;
+    border-radius: var(--radius-md);
+    min-height: var(--control-md);
+    padding: 0 0.9rem;
+    gap: 0.6rem;
     flex: 1;
     min-width: 180px;
     box-shadow: var(--shadow-sm);
@@ -1127,40 +1166,88 @@ button:active {
 #todo-list li {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
-    grid-template-rows: auto;
-    column-gap: 0.9rem;
-    row-gap: 0;
+    column-gap: 0.95rem;
     background: var(--card-bg);
-    border-radius: 12px;
-    padding: 0.9rem 1.1rem;
+    border-radius: var(--radius-lg);
+    padding: 1.1rem 1.25rem;
     align-items: start;
     box-shadow: var(--shadow-sm);
     flex-shrink: 0;
-    transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease, background 0.15s ease;
 }
 
 #todo-list li > .custom-checkbox-wrapper {
     grid-column: 1;
-    grid-row: 1;
     align-self: start;
-    margin-top: 1px;
+    margin-top: 2px;
 }
 
 .task-container {
     grid-column: 2;
-    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
     min-width: 0;
+    cursor: pointer;
     overflow-wrap: anywhere;
 }
 
 .task-header {
-    min-height: 22px;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 26px;
     flex-wrap: wrap;
+}
+
+.task-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.task-text {
+    font-size: var(--fs-sm);
+    line-height: 1.5;
+    color: var(--text-secondary);
+}
+
+.task-meta-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.subject-badge,
+.task-date,
+.countdown-timer {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.22rem 0.65rem;
+    border-radius: var(--radius-pill);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    background: var(--soft-surface);
+    color: var(--text-secondary);
+}
+
+.subject-badge {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.countdown-timer {
+    font-weight: 600;
 }
 
 .task-actions {
     grid-column: 3;
-    grid-row: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
     align-self: start;
     justify-self: end;
     margin-top: -4px;
@@ -1173,7 +1260,7 @@ button:active {
 }
 
 #todo-list li.completed {
-    opacity: 0.55;
+    opacity: 0.58;
     box-shadow: none;
 }
 
@@ -1185,10 +1272,10 @@ button:active {
 .custom-checkbox-wrapper {
     position: relative;
     display: inline-block;
-    width: 20px;
-    height: 20px;
-    margin-top: 2px;
+    width: 22px;
+    height: 22px;
     cursor: pointer;
+    flex-shrink: 0;
 }
 
 .custom-checkbox-wrapper input {
@@ -1201,10 +1288,10 @@ button:active {
 .checkmark {
     position: absolute;
     inset: 0;
-    height: 20px;
-    width: 20px;
-    background-color: var(--soft-surface);
-    border: 1.5px solid transparent;
+    height: 22px;
+    width: 22px;
+    background-color: var(--input-bg);
+    border: 1.5px solid var(--outline-active);
     border-radius: 50%;
     transition: background-color 0.15s ease, border-color 0.15s ease;
     display: flex;
@@ -1213,7 +1300,7 @@ button:active {
 }
 
 .custom-checkbox-wrapper:hover input ~ .checkmark {
-    border-color: var(--accent-blue);
+    border-color: var(--text-primary);
 }
 
 .custom-checkbox-wrapper input:checked ~ .checkmark {
@@ -1225,12 +1312,12 @@ button:active {
     content: "";
     position: absolute;
     display: none;
-    width: 4.5px;
-    height: 9px;
-    border: solid white;
+    width: 5px;
+    height: 10px;
+    border: solid var(--card-bg);
     border-width: 0 2px 2px 0;
     transform: rotate(45deg);
-    margin-top: -1.5px;
+    margin-top: -2px;
 }
 
 .custom-checkbox-wrapper input:checked ~ .checkmark::after {
@@ -1240,15 +1327,15 @@ button:active {
 .task-title {
     font-weight: 600;
     font-size: var(--fs-md);
+    line-height: 1.3;
     color: var(--text-primary);
 }
 
 .priority-badge {
-    padding: 0.2rem 0.6rem;
+    padding: 0.18rem 0.62rem;
     border-radius: var(--radius-pill);
     font-size: var(--fs-xs);
-    font-weight: 700;
-    letter-spacing: 0.03em;
+    font-weight: 600;
 }
 
 .priority-alta {
