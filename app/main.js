@@ -1,5 +1,5 @@
 import { initAlertModals } from "./core/alerts.js";
-import { initAppearance } from "./core/appearance.js";
+import { initAppearance } from "./core/appearance.js?v=2";
 import { initClasses, updateClock, openEditModal, deleteClass, copyLink, autoJoinCall, openExtraTimeModal } from "./features/classes.js?v=2";
 import { initTimers } from "./features/timers.js?v=2";
 import { initTasks } from "./features/tasks.js?v=2";

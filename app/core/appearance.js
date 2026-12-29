@@ -4,13 +4,64 @@ const WALLPAPER_KEY = "devScheduleWallpaper";
 const WALLPAPER_DIM_KEY = "devScheduleWallpaperDim";
 
 const FONT_OPTIONS = {
-    sans: '"Google Sans Flex", "Google Sans", "Adwaita Sans", "Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-    humanist: '"Noto Sans", "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-    geometric: '"Cantarell", "Adwaita Sans", "Noto Sans", system-ui, sans-serif',
-    system: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-    serif: '"Bitstream Charter", "DejaVu Serif", "Georgia", "Times New Roman", serif',
-    mono: '"JetBrains Mono", "Liberation Mono", ui-monospace, SFMono-Regular, Menlo, monospace'
+    sans: {
+        family: '"Google Sans Flex", "Google Sans", "Adwaita Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+        google: null
+    },
+    jakarta: {
+        family: '"Plus Jakarta Sans", "Adwaita Sans", system-ui, sans-serif',
+        google: "Plus+Jakarta+Sans:wght@400;500;600;700"
+    },
+    dmsans: {
+        family: '"DM Sans", "Adwaita Sans", system-ui, sans-serif',
+        google: "DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700"
+    },
+    manrope: {
+        family: '"Manrope", "Adwaita Sans", system-ui, sans-serif',
+        google: "Manrope:wght@400;500;600;700"
+    },
+    outfit: {
+        family: '"Outfit", "Adwaita Sans", system-ui, sans-serif',
+        google: "Outfit:wght@400;500;600;700"
+    },
+    space: {
+        family: '"Space Grotesk", "Adwaita Sans", system-ui, sans-serif',
+        google: "Space+Grotesk:wght@400;500;600;700"
+    },
+    poppins: {
+        family: '"Poppins", "Adwaita Sans", system-ui, sans-serif',
+        google: "Poppins:wght@400;500;600;700"
+    },
+    rubik: {
+        family: '"Rubik", "Adwaita Sans", system-ui, sans-serif',
+        google: "Rubik:wght@400;500;600;700"
+    },
+    bricolage: {
+        family: '"Bricolage Grotesque", "Adwaita Sans", system-ui, sans-serif',
+        google: "Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700"
+    }
 };
+
+function ensureGoogleFont(spec) {
+    const id = "orbis-dynamic-font";
+    const existing = document.getElementById(id);
+    if (!spec) {
+        existing?.remove();
+        return;
+    }
+    const href = `https://fonts.googleapis.com/css2?family=${spec}&display=swap`;
+    if (existing) {
+        if (existing.getAttribute("href") !== href) {
+            existing.setAttribute("href", href);
+        }
+        return;
+    }
+    const link = document.createElement("link");
+    link.id = id;
+    link.rel = "stylesheet";
+    link.href = href;
+    document.head.appendChild(link);
+}
 
 function resolveTheme(mode) {
     if (mode === "light" || mode === "dark") return mode;
@@ -44,7 +95,9 @@ function applyThemeMode(mode) {
 
 function applyFont(fontId) {
     const key = Object.prototype.hasOwnProperty.call(FONT_OPTIONS, fontId) ? fontId : "sans";
-    document.documentElement.style.setProperty("--font-sans", FONT_OPTIONS[key]);
+    const entry = FONT_OPTIONS[key];
+    ensureGoogleFont(entry.google);
+    document.documentElement.style.setProperty("--font-sans", entry.family);
     document.documentElement.setAttribute("data-font", key);
 
     const select = document.getElementById("appearance-font-select");
