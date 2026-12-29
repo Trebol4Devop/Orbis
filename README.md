@@ -24,9 +24,38 @@
 - **Calendario:** vista mensual de entregas con reorganización directa.
 - **Temporizadores y Pomodoro:** cronómetros por categoría con resaltado activo, nombre editable, meta diaria y ciclos de concentración con estadísticas locales.
 - **Notas y transcripción:** captura deduplicada de subtítulos de Google Meet, editor y visor Markdown con copia, descarga `.md` e historial local, resúmenes con IA e integración opcional con NotebookLM.
+- **Apariencia:** selector de tema claro, oscuro o del sistema, cambio de tipografía y fondo de pantalla local con control de atenuación.
 - **Extensión de navegador:** desactiva micrófono y cámara al unirse a Google Meet, sincroniza subtítulos y habilita atajos rápidos.
 
 Orbis opera de forma local, sin base de datos externa ni dependencias de npm.
+
+---
+
+## Capturas
+
+### Resumen
+![Resumen](assets/screenshots/resumen.png)
+
+### Clases
+![Clases](assets/screenshots/clases.png)
+
+### Tareas
+![Tareas](assets/screenshots/tareas.png)
+
+### Calendario
+![Calendario](assets/screenshots/calendario.png)
+
+### Notas y visor Markdown
+![Notas](assets/screenshots/notas.png)
+
+### Pomodoro
+![Pomodoro](assets/screenshots/pomodoro.png)
+
+### Temporizadores
+![Temporizadores](assets/screenshots/temporizadores.png)
+
+### Apariencia
+![Apariencia](assets/screenshots/apariencia.png)
 
 ---
 
@@ -65,11 +94,12 @@ Orbis/
 ├── serve-local.js              Servidor HTTP local en Node.js
 ├── app/                        Módulos ES del cliente
 │   ├── main.js                 Punto de entrada y tema
-│   ├── core/                   Estado, alertas, selectores y notificaciones
+│   ├── core/                   Estado, apariencia, alertas, selectores y notificaciones
 │   ├── data/                   Horario de demostración
 │   └── features/               Resumen, clases, tareas, Pomodoro, temporizadores y notas
 ├── styles/style.css            Tokens y estilos de interfaz
 ├── assets/icons/               Logotipo SVG, favicons y fuentes de iconos woff2
+├── assets/screenshots/         Capturas actuales de la interfaz
 ├── chrome-extension/           Extensión Manifest v3
 ├── examples/                   Archivos de ejemplo para importación
 ├── scripts/                    Lanzadores, utilidades y verificación
