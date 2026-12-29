@@ -30,6 +30,7 @@ Este documento establece los parámetros visuales, escalas, componentes y reglas
 | `--card-bg` | `#191919` | Tarjetas y paneles |
 | `--soft-surface` | `#1f1f1f` | Campos y controles suaves |
 | `--hover-surface` | `#262626` | Estado hover |
+| `--input-bg` | `#121212` | Campos de entrada y bloques internos en modales |
 | `--text-primary` | `#e6e6e6` | Texto principal |
 | `--text-secondary` | `#ababab` | Texto secundario |
 | `--accent-blue` | `#e2e2e2` | Acento principal neutro |
@@ -49,6 +50,7 @@ Este documento establece los parámetros visuales, escalas, componentes y reglas
 | `--card-bg` | `#ffffff` | Tarjetas y paneles |
 | `--soft-surface` | `#e8e8e8` | Campos y controles suaves |
 | `--hover-surface` | `#dedede` | Estado hover |
+| `--input-bg` | `#ebebeb` | Campos de entrada y bloques internos en modales |
 | `--text-primary` | `#1a1a1a` | Texto principal |
 | `--text-secondary` | `#5c5c5c` | Texto secundario |
 | `--accent-green` | `#2a623f` | Éxito y estado conectado |
@@ -66,12 +68,12 @@ Este documento establece los parámetros visuales, escalas, componentes y reglas
 
 | Token | Valor | Uso |
 |---|---|---|
-| `--fs-xs` | `0.75rem` | Etiquetas breves, badges y tooltips |
-| `--fs-sm` | `0.8125rem` | Metadatos y texto secundario |
-| `--fs-base` | `0.875rem` | Texto general, botones y campos |
-| `--fs-md` | `0.95rem` | Títulos de elementos y controles destacados |
-| `--fs-lg` | `1.125rem` | Títulos de tarjetas y paneles |
-| `--fs-xl` | `1.55rem` | Encabezado principal de vista |
+| `--fs-xs` | `0.8125rem` | Etiquetas breves, badges y tooltips |
+| `--fs-sm` | `0.875rem` | Metadatos y texto secundario |
+| `--fs-base` | `0.95rem` | Texto general, botones y campos |
+| `--fs-md` | `1.05rem` | Títulos de elementos y controles destacados |
+| `--fs-lg` | `1.25rem` | Títulos de tarjetas y paneles |
+| `--fs-xl` | `2rem` | Encabezado principal de vista |
 
 Los contadores numéricos dinámicos utilizan `font-variant-numeric: tabular-nums`.
 
