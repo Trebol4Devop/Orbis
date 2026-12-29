@@ -7,7 +7,7 @@
     <title>Orbis</title>
     <link rel="icon" type="image/svg+xml" href="assets/icons/orbis-logo.svg?v=2">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon.png?v=2">
-    <link rel="stylesheet" href="styles/style.css?v=29">
+    <link rel="stylesheet" href="styles/style.css?v=31">
     <link rel="stylesheet" type="text/css" href="assets/icons/phosphor/src/regular/style.css">
     <link rel="stylesheet" type="text/css" href="assets/icons/phosphor/src/fill/style.css">
     <link rel="stylesheet" type="text/css" href="assets/icons/phosphor/src/bold/style.css">
@@ -55,8 +55,8 @@
                 </div>
 
                 <div class="bar-pill bar-status">
-                    <button id="btn-theme-toggle" class="bar-icon-btn theme-toggle" type="button" data-label="Tema" aria-label="Cambiar tema" title="Cambiar tema">
-                        <i class="ph-bold ph-moon"></i>
+                    <button id="btn-theme-toggle" class="bar-icon-btn theme-toggle" type="button" data-label="Apariencia" aria-label="Apariencia" title="Apariencia">
+                        <i class="ph-bold ph-palette" aria-hidden="true"></i>
                     </button>
                 </div>
             </div>
@@ -705,6 +705,55 @@
         </div>
     </div>
 
+    <div id="appearance-modal" class="modal" data-drawer="left">
+        <div class="modal-content modal-sm appearance-content">
+            <div class="appearance-section">
+                <span class="appearance-label">Tema</span>
+                <div class="appearance-segment" role="group" aria-label="Tema">
+                    <button class="appearance-segment-btn" type="button" data-theme-option="light" aria-pressed="false">Claro</button>
+                    <button class="appearance-segment-btn" type="button" data-theme-option="dark" aria-pressed="false">Oscuro</button>
+                    <button class="appearance-segment-btn" type="button" data-theme-option="system" aria-pressed="false">Sistema</button>
+                </div>
+            </div>
+
+            <div class="appearance-section">
+                <label class="appearance-label" for="appearance-font-select">Tipografía</label>
+                <select id="appearance-font-select" aria-label="Tipografía">
+                    <option value="sans">Google Sans</option>
+                    <option value="humanist">Noto Sans</option>
+                    <option value="geometric">Cantarell</option>
+                    <option value="system">Sistema</option>
+                    <option value="serif">Serif</option>
+                    <option value="mono">JetBrains Mono</option>
+                </select>
+            </div>
+
+            <div class="appearance-section">
+                <span class="appearance-label">Fondo de pantalla</span>
+                <div id="appearance-wallpaper-preview" class="appearance-wallpaper-preview">
+                    <i class="ph-bold ph-image" aria-hidden="true"></i>
+                </div>
+                <div class="appearance-wallpaper-actions">
+                    <button id="btn-wallpaper-pick" class="btn-secondary" type="button"><i class="ph-bold ph-upload-simple" aria-hidden="true"></i> Elegir</button>
+                    <button id="btn-wallpaper-clear" class="btn-ghost-danger" type="button" hidden>Quitar</button>
+                    <input type="file" id="appearance-wallpaper-input" accept="image/*" hidden>
+                </div>
+                <div id="appearance-dim-row" class="appearance-dim-row" hidden>
+                    <div class="appearance-dim-head">
+                        <label for="appearance-wallpaper-dim">Atenuación</label>
+                        <span id="appearance-dim-value">45%</span>
+                    </div>
+                    <input type="range" id="appearance-wallpaper-dim" min="0" max="90" value="45">
+                </div>
+                <p id="appearance-feedback" class="appearance-feedback" hidden></p>
+            </div>
+
+            <div class="modal-footer">
+                <button id="btn-appearance-close" class="btn-cancel" type="button">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
     <script>
         const apiModal = document.getElementById('api-config-modal');
         const apiBtn = document.getElementById('menu-api-btn');
@@ -748,6 +797,6 @@
             }
         }
     </script>
-    <script type="module" src="app/main.js?v=4"></script>
+    <script type="module" src="app/main.js?v=5"></script>
 </body>
 </html>
