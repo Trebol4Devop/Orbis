@@ -36,7 +36,7 @@ export const defaultClasses = [
         endTime: "18:00"
     },
     {
-        id: 5,
+        id: 0,
         name: "Portal de Cursos",
         platform: "Moodle",
         url: "https://moodle.example.com",
