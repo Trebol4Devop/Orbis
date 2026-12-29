@@ -1398,19 +1398,6 @@ button:active {
     transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease, background 0.15s ease;
 }
 
-@media (min-width: 1024px) {
-    .todo-list-draggable {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0.9rem;
-        align-content: start;
-    }
-
-    #todo-list li {
-        height: 100%;
-    }
-}
-
 #todo-list li > .custom-checkbox-wrapper {
     grid-column: 1;
     align-self: start;
@@ -1736,72 +1723,82 @@ button:active {
 
 /* Pomodoro */
 .pomodoro-layout {
-    flex-direction: row;
-    gap: 2rem;
-    align-items: center;
-    justify-content: center;
-    padding-bottom: 1rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(310px, 1fr);
+    gap: 1.25rem;
+    align-items: stretch;
+    padding-bottom: 0.75rem;
+    overflow-y: auto;
 }
 
 .pomodoro-container {
-    flex: 0 1 560px;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    gap: 1.5rem;
+    gap: 1.15rem;
+    min-width: 0;
+    min-height: 0;
 }
 
 .pomodoro-display {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     background: var(--card-bg);
-    border-radius: 22px;
-    padding: 3.5rem 2.5rem;
+    border-radius: 24px;
+    padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.75rem, 4vw, 3.5rem);
     text-align: center;
     box-shadow: var(--shadow-sm);
 }
 
 .pomodoro-timer h1,
 .pomodoro-timer .pomodoro-time-value {
-    font-size: clamp(3.2rem, 14vw, 6.2rem);
+    font-size: clamp(4.4rem, 11vw, 8.2rem);
     font-weight: 700;
     letter-spacing: -0.04em;
-    line-height: 1.05;
+    line-height: 1;
     font-variant-numeric: tabular-nums;
-    margin-bottom: 0.25rem;
+    margin-bottom: 0.5rem;
 }
 
 .pomodoro-timer p {
     color: var(--text-secondary);
-    font-size: 1.08rem;
+    font-size: var(--fs-lg);
     font-weight: 500;
-    margin-top: 0.35rem;
+    margin-top: 0.25rem;
 }
 
 .pomodoro-progress {
-    height: 6px;
-    background: var(--soft-surface);
+    width: min(520px, 100%);
+    height: 8px;
+    background: var(--input-bg);
     border-radius: 999px;
     overflow: hidden;
-    margin-top: 1.75rem;
+    margin: 2.25rem auto 0;
 }
 
 .pomodoro-controls {
     display: flex;
-    gap: 0.8rem;
+    gap: 0.9rem;
     justify-content: center;
+    flex-wrap: wrap;
 }
 
 .btn-pomodoro {
-    padding: 0.82rem 1.55rem;
+    min-height: 56px;
+    min-width: 168px;
+    padding: 0 2rem;
     background: var(--card-bg);
     border: none;
-    border-radius: 12px;
-    font-size: 0.96rem;
+    border-radius: 14px;
+    font-size: var(--fs-md);
     font-weight: 600;
     color: var(--text-primary);
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    justify-content: center;
+    gap: 0.6rem;
     box-shadow: var(--shadow-sm);
 }
 
@@ -1838,66 +1835,80 @@ button:active {
 .pomodoro-settings {
     display: flex;
     flex-wrap: wrap;
-    gap: 2rem;
+    gap: 1.5rem 2.75rem;
     justify-content: center;
-    padding: 1rem 1.6rem;
+    align-items: center;
+    padding: 1.2rem 1.8rem;
     background: var(--card-bg);
-    border-radius: 14px;
+    border-radius: 18px;
     box-shadow: var(--shadow-sm);
 }
 
 .pill-group {
     display: inline-flex;
     align-items: center;
-    gap: 0.7rem;
-    font-size: 0.94rem;
+    gap: 0.85rem;
+    font-size: var(--fs-base);
     color: var(--text-secondary);
     font-weight: 500;
 }
 
 .pill-group input {
-    background: var(--soft-surface);
+    background: var(--input-bg);
     border: none;
     color: var(--text-primary);
-    width: 66px;
-    padding: 0.45rem 0.5rem;
-    border-radius: 9px;
+    width: 84px;
+    min-height: 48px;
+    padding: 0.45rem 0.6rem;
+    border-radius: 12px;
     text-align: center;
     font-family: inherit;
-    font-size: 0.98rem;
-    font-weight: 600;
+    font-size: var(--fs-md);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
     outline: none;
+    transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pill-group input:hover {
+    background: var(--input-bg-hover);
 }
 
 .pill-group input:focus {
-    box-shadow: 0 0 0 2px var(--accent-blue-soft);
+    box-shadow: 0 0 0 2px var(--outline-active);
 }
 
 .pomodoro-stats-sidebar {
     display: flex;
     flex-direction: column;
-    gap: 1.35rem;
-    width: 344px;
+    gap: 1rem;
+    width: 100%;
+    min-width: 0;
     background: var(--card-bg);
-    border-radius: 20px;
-    padding: 1.85rem 1.7rem;
+    border-radius: 24px;
+    padding: 1.5rem;
     box-shadow: var(--shadow-sm);
 }
 
 .stat-box {
+    flex: 1;
     display: flex;
     align-items: center;
-    gap: 1.15rem;
-    padding: 0.4rem 0.2rem;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 0.75rem 0.5rem;
+    background: transparent;
+    border-radius: 0;
 }
 
 .stat-box i {
-    font-size: 1.7rem;
+    font-size: 4.8rem;
+    line-height: 1;
     color: var(--accent-blue);
-    width: 52px;
-    height: 52px;
-    border-radius: 14px;
-    background: var(--accent-blue-soft);
+    width: auto;
+    height: auto;
+    border-radius: 0;
+    background: transparent;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1907,26 +1918,36 @@ button:active {
 .stat-info {
     display: flex;
     flex-direction: column;
+    gap: 0.2rem;
+    min-width: 110px;
 }
 
 .stat-box .stat-value {
-    font-size: 1.85rem;
+    font-size: 2.75rem;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
-    line-height: 1.15;
+    line-height: 1.05;
     color: var(--text-primary);
 }
 
 .stat-box .stat-label {
-    font-size: 0.96rem;
+    font-size: var(--fs-lg);
     font-weight: 500;
     color: var(--text-secondary);
 }
 
 .pomodoro-stats-sidebar .btn-secondary {
-    padding: 0.7rem 1rem;
-    font-size: 0.94rem;
-    border-radius: 11px;
+    margin-top: 0.25rem;
+    min-height: 52px;
+    padding: 0.75rem 1.1rem;
+    font-size: var(--fs-base);
+    border-radius: 14px;
+    background: var(--soft-surface);
+    box-shadow: none;
+}
+
+.pomodoro-stats-sidebar .btn-secondary:hover {
+    background: var(--hover-surface);
 }
 
 /* Notas y Transcripción */
@@ -3253,63 +3274,82 @@ button:active {
 
 @media (orientation: portrait), (max-width: 1024px) {
     .pomodoro-layout {
+        display: flex;
         flex-direction: column;
         justify-content: flex-start;
         align-items: stretch;
         overflow-y: auto;
-        gap: 1.25rem;
+        gap: 1.15rem;
         padding: 0.25rem 0 1rem;
     }
 
     .pomodoro-container {
         flex: 0 0 auto;
         width: 100%;
-        max-width: 620px;
+        max-width: 680px;
         margin: 0 auto;
-        gap: 1.1rem;
+        gap: 1rem;
     }
 
     .pomodoro-display {
-        padding: clamp(1.75rem, 5vw, 3rem) clamp(1.25rem, 4vw, 2.25rem);
+        flex: 0 0 auto;
+        padding: clamp(2rem, 6vw, 3.25rem) clamp(1.25rem, 4vw, 2.25rem);
+    }
+
+    .pomodoro-timer .pomodoro-time-value {
+        font-size: clamp(3.6rem, 15vw, 5.8rem);
     }
 
     .pomodoro-controls {
         flex-wrap: wrap;
     }
 
+    .btn-pomodoro {
+        flex: 1 1 140px;
+        min-width: 0;
+        min-height: 50px;
+        padding: 0 1.25rem;
+    }
+
     .pomodoro-stats-sidebar {
         width: 100%;
-        max-width: 620px;
+        max-width: 680px;
         margin: 0 auto;
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 0.85rem;
-        padding: 1.25rem;
+        padding: 1.35rem;
     }
 
     .pomodoro-stats-sidebar .stat-box {
         flex-direction: column;
         text-align: center;
+        justify-content: center;
         gap: 0.5rem;
-        padding: 0.25rem;
+        padding: 0.75rem 0.4rem;
     }
 
     .pomodoro-stats-sidebar .stat-box i {
-        width: 42px;
-        height: 42px;
-        font-size: 1.35rem;
+        width: auto;
+        height: auto;
+        font-size: 2.8rem;
+    }
+
+    .pomodoro-stats-sidebar .stat-info {
+        min-width: 0;
     }
 
     .pomodoro-stats-sidebar .stat-box .stat-value {
-        font-size: 1.45rem;
+        font-size: 1.75rem;
     }
 
     .pomodoro-stats-sidebar .stat-box .stat-label {
-        font-size: 0.82rem;
+        font-size: var(--fs-sm);
     }
 
     .pomodoro-stats-sidebar .btn-secondary {
         grid-column: 1 / -1;
+        margin-top: 0.25rem;
     }
 
     .notes-layout {
