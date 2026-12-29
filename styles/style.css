@@ -1398,19 +1398,6 @@ button:active {
     transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease, background 0.15s ease;
 }
 
-@media (min-width: 1024px) {
-    .todo-list-draggable {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0.9rem;
-        align-content: start;
-    }
-
-    #todo-list li {
-        height: 100%;
-    }
-}
-
 #todo-list li > .custom-checkbox-wrapper {
     grid-column: 1;
     align-self: start;
