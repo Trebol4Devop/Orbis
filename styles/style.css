@@ -177,14 +177,32 @@ summary:focus-visible {
 }
 
 .bar-logo {
-    width: 34px;
-    height: 34px;
+    position: relative;
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
-    display: flex;
+    border: none;
+    background: transparent;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     color: var(--text-primary);
-    opacity: 0.92;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.18s ease, color 0.18s ease;
+}
+
+.bar-logo:hover {
+    background: var(--card-bg);
+    color: var(--text-primary);
+}
+
+.bar-logo.dock-item.active {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--accent-blue);
+    color: var(--accent-on);
 }
 
 .bar-pill {
@@ -2987,18 +3005,24 @@ button:active {
         gap: 6px;
     }
 
-    .bar-logo,
     .bar-spacer,
     .bar-clock {
         display: none;
+    }
+
+    .bar-logo,
+    .bar-logo.dock-item.active {
+        width: 34px;
+        height: 34px;
     }
 
     .bar-top {
         flex-direction: row;
         flex: 1;
         min-width: 0;
+        align-items: center;
         justify-content: flex-start;
-        gap: 0;
+        gap: 6px;
     }
 
     .bar-bottom {
@@ -3013,7 +3037,7 @@ button:active {
 
     .bar-workspaces {
         flex: 1 1 auto;
-        max-width: 280px;
+        max-width: 224px;
         justify-content: space-between;
         padding: 4px;
         gap: 2px;
@@ -3021,12 +3045,12 @@ button:active {
 
     .dock-item {
         width: 30px;
-        height: 32px;
+        height: 30px;
     }
 
     .dock-item.active {
-        width: 38px;
-        height: 32px;
+        width: 36px;
+        height: 30px;
     }
 
     .bar-tools {
