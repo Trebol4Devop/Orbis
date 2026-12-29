@@ -420,7 +420,6 @@ function initNotebookLMConfig(refreshMainStatus) {
     const apiModal = document.getElementById("api-config-modal");
     const badge = document.getElementById("notebooklm-status-badge");
     const envHint = document.getElementById("notebooklm-env-hint");
-    const redirectEl = document.getElementById("notebooklm-redirect-uri");
     const btnConnect = document.getElementById("btn-notebooklm-connect");
     const btnDisconnect = document.getElementById("btn-notebooklm-disconnect");
     const apiBtn = document.getElementById("menu-api-btn");
@@ -433,9 +432,6 @@ function initNotebookLMConfig(refreshMainStatus) {
             if (!res.ok) return null;
             const status = await res.json();
 
-            if (redirectEl && status.redirectUri) {
-                redirectEl.textContent = status.redirectUri;
-            }
             if (envHint) {
                 envHint.hidden = Boolean(status.configured);
             }

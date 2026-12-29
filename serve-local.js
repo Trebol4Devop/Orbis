@@ -355,7 +355,7 @@ const server = http.createServer(async (req, res) => {
 
     const reqUrl = new URL(req.url === "/" ? "/index.html" : req.url, `http://localhost:${port}`);
     const urlPath = reqUrl.pathname;
-    const redirectUri = `http://localhost:${port}/api/notebooklm/callback`;
+    const redirectUri = (process.env.NOTEBOOKLM_REDIRECT_URI || "").trim() || `http://localhost:${port}/api/notebooklm/callback`;
 
     // Estado de conexión NotebookLM
     if (urlPath === "/api/notebooklm/status" && req.method === "GET") {
@@ -364,8 +364,7 @@ const server = http.createServer(async (req, res) => {
         sendJson(res, 200, {
             configured: Boolean(auth.clientId && auth.clientSecret && auth.projectId),
             connected,
-            credentialsSource: auth.credentialsSource,
-            redirectUri
+            credentialsSource: auth.credentialsSource
         });
         return;
     }

@@ -27,6 +27,7 @@ Cada usuario debe crear sus propias credenciales OAuth 2.0 en Google Cloud; no s
    NOTEBOOKLM_PROJECT_ID=tu-proyecto-gcp
    NOTEBOOKLM_CLIENT_ID=tu-client-id.apps.googleusercontent.com
    NOTEBOOKLM_CLIENT_SECRET=tu-client-secret
+   NOTEBOOKLM_REDIRECT_URI=http://localhost:5500/api/notebooklm/callback
    ```
 4. Reinicia el servidor local (`npm start`).
 5. Abre **API → NotebookLM** en Orbis y selecciona **Conectar**.
