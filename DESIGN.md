@@ -10,10 +10,10 @@ Este documento establece los parámetros visuales, escalas, componentes y reglas
 
 ## Principios
 
-1. **Superficies opacas:** la jerarquía se construye con escalones de luminancia y bordes sutiles, sin depender de transparencias ni desenfoques.
-2. **Legibilidad mínima:** ningún texto de la interfaz utiliza un tamaño inferior a `12px`; el tamaño base es `14px`.
-3. **Objetivos de interacción:** los botones y controles interactivos estándar mantienen una altura o dimensión mínima de `36px`.
-4. **Sobriedad visual:** se muestran únicamente iconos y textos con función directa.
+1. **Superficies opacas sin bordes:** la jerarquía se construye con escalones de luminancia y sombras suaves, sin transparencias de panel ni bordes visibles.
+2. **Legibilidad mínima:** ningún texto de la interfaz utiliza un tamaño inferior a `12px`; el tamaño base es `112.5%` en escritorio y `106.25%` en móvil (`<= 640px`).
+3. **Objetivos de interacción:** los botones y controles interactivos estándar mantienen una altura o dimensión mínima de `42px`.
+4. **Sobriedad visual:** se muestran únicamente iconos y textos con función directa, priorizando botones de solo icono en herramientas secundarias.
 5. **Consistencia:** el dashboard web y el popup de la extensión comparten paleta, tipografía y radios.
 
 ---
@@ -97,17 +97,21 @@ Los contadores numéricos dinámicos utilizan `font-variant-numeric: tabular-num
 - `--radius-xl`: `20px`
 - `--radius-pill`: `999px`
 
-### Controles y estructura
-- `--control-sm`: `36px`
-- `--control-md`: `40px`
-- `--control-lg`: `46px`
-- Ancho de barra lateral en escritorio: `66px`
+### Controles, estructura y movimiento
+- `--control-sm`: `42px`
+- `--control-md`: `46px`
+- `--control-lg`: `52px`
+- Ancho de barra lateral en escritorio: `76px`
+- Escala raíz: `html { font-size: 112.5% }` en escritorio y `106.25%` en `<= 640px`
+- Curva de entrada en paneles deslizantes: `--ease-enter: cubic-bezier(0.05, 0.7, 0.1, 1)` (`--dur-enter: 340ms`)
+- Curva de salida en paneles deslizantes: `--ease-exit: cubic-bezier(0.3, 0, 0.8, 0.15)` (`--dur-exit: 220ms`)
+- Curva estándar de opacidad: `--ease-standard: cubic-bezier(0.2, 0, 0, 1)`
 
 ---
 
 ## Identidad gráfica
 
-El logotipo oficial se encuentra en `assets/icons/orbis-logo.svg`. Los favicons e iconos de extensión residen en `assets/icons/` y `chrome-extension/icons/`.
+El logotipo oficial se encuentra en `assets/icons/orbis-logo.svg` sin trazo exterior. En la barra lateral se integra como SVG adaptable mediante `currentColor` y `--bar-logo-bg` para invertir limpiamente entre estado activo, inactivo, modo claro y modo oscuro. Los favicons e iconos de extensión residen en `assets/icons/` y `chrome-extension/icons/`.
 
 ## Redacción de interfaz
 
