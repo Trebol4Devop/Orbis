@@ -12,11 +12,11 @@ export function initUediControls({ browserAPI }) {
         if (data.uediUsername) {
             uediUsernameInput.value = data.uediUsername;
             uediStatus.textContent = "Credenciales cargadas";
-            uediStatus.style.color = "#3fb950";
+            uediStatus.style.color = "var(--accent-green)";
         }
 
         if (data.uediPassword) {
-            uediPasswordInput.value = "••••••••";
+            uediPasswordInput.value = data.uediPassword;
             uediPasswordInput.dataset.hasPassword = "true";
         }
     });
@@ -24,18 +24,18 @@ export function initUediControls({ browserAPI }) {
     autoLoginUEDICheckbox.addEventListener("change", () => {
         browserAPI.storage.sync.set({ autoLoginUEDI: autoLoginUEDICheckbox.checked });
         uediStatus.textContent = autoLoginUEDICheckbox.checked ? "Autologin activado" : "Autologin desactivado";
-        uediStatus.style.color = autoLoginUEDICheckbox.checked ? "#3fb950" : "#f85149";
+        uediStatus.style.color = autoLoginUEDICheckbox.checked ? "var(--accent-green)" : "var(--accent-red)";
     });
 
     saveUEDICredentialsBtn.addEventListener("click", (event) => {
         event.preventDefault();
 
         const username = uediUsernameInput.value.trim();
-        const password = uediPasswordInput.value.trim();
+        const password = uediPasswordInput.value;
 
         if (!username || !password) {
             uediStatus.textContent = "Completa usuario y contraseña";
-            uediStatus.style.color = "#f85149";
+            uediStatus.style.color = "var(--accent-red)";
             return;
         }
 
@@ -48,13 +48,12 @@ export function initUediControls({ browserAPI }) {
             () => {
                 if (browserAPI.runtime.lastError) {
                     uediStatus.textContent = "Error al guardar";
-                    uediStatus.style.color = "#f85149";
+                    uediStatus.style.color = "var(--accent-red)";
                     return;
                 }
 
                 uediStatus.textContent = "Credenciales guardadas";
-                uediStatus.style.color = "#3fb950";
-                uediPasswordInput.value = "••••••••";
+                uediStatus.style.color = "var(--accent-green)";
                 uediPasswordInput.dataset.hasPassword = "true";
                 autoLoginUEDICheckbox.checked = true;
 
@@ -65,12 +64,25 @@ export function initUediControls({ browserAPI }) {
         );
     });
 
+    let confirmClearTimer = null;
+
     clearUEDICredentialsBtn.addEventListener("click", (event) => {
         event.preventDefault();
 
-        if (!confirm("¿Eliminar las credenciales guardadas?")) {
+        if (clearUEDICredentialsBtn.dataset.confirming !== "true") {
+            clearUEDICredentialsBtn.dataset.confirming = "true";
+            clearUEDICredentialsBtn.textContent = "Confirmar eliminación";
+            clearTimeout(confirmClearTimer);
+            confirmClearTimer = setTimeout(() => {
+                clearUEDICredentialsBtn.dataset.confirming = "false";
+                clearUEDICredentialsBtn.textContent = "Limpiar";
+            }, 4000);
             return;
         }
+
+        clearTimeout(confirmClearTimer);
+        clearUEDICredentialsBtn.dataset.confirming = "false";
+        clearUEDICredentialsBtn.textContent = "Limpiar";
 
         browserAPI.storage.sync.remove(["uediUsername", "uediPassword", "autoLoginUEDI"], () => {
             if (browserAPI.runtime.lastError) {
@@ -81,7 +93,7 @@ export function initUediControls({ browserAPI }) {
             uediPasswordInput.value = "";
             uediPasswordInput.dataset.hasPassword = "false";
             uediStatus.textContent = "Credenciales eliminadas";
-            uediStatus.style.color = "#f85149";
+            uediStatus.style.color = "var(--accent-red)";
             autoLoginUEDICheckbox.checked = false;
 
             setTimeout(() => {

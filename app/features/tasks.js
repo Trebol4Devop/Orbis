@@ -1,5 +1,5 @@
 import { state, saveTasks } from "../core/state.js";
-import { customAlert } from "../core/alerts.js";
+import { customAlert, customConfirm, customPrompt } from "../core/alerts.js";
 import { notify, playNotificationSound } from "../core/notifications.js";
 
 const todoInput = document.getElementById("new-todo");
@@ -21,35 +21,66 @@ function normalizeTaskString(str) {
         .trim();
 }
 
+function normalizeDateOnly(dateStr) {
+    if (!dateStr) return "";
+    const match = String(dateStr).match(/(\d{4}-\d{2}-\d{2})/);
+    return match ? match[1] : String(dateStr).trim();
+}
+
+function isDateExpired(dateStr) {
+    const normDate = normalizeDateOnly(dateStr);
+    if (!normDate) return false;
+    const d = new Date();
+    const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    return normDate < today;
+}
+
+function getCanonicalTaskKey(name, description = "") {
+    const rawTitle = (name || "").replace(/\s*\[.*?\]\s*/g, "").trim();
+    const parsed = parseTaskText(rawTitle);
+    const candidate = parsed.name || rawTitle;
+    return normalizeTaskString(candidate);
+}
+
 export function removeDuplicateTasks() {
     if (!state.tasks || !Array.isArray(state.tasks)) return 0;
 
     const seen = new Map();
+    const seenIds = new Map();
     const uniqueTasks = [];
     let removedCount = 0;
 
     state.tasks.forEach(task => {
         const rawTitle = task.name || task.originalText || "";
-        const cleanTitle = rawTitle.replace(/\s*\[.*?\]\s*/g, "").trim();
-        const normName = normalizeTaskString(cleanTitle);
+        const normName = getCanonicalTaskKey(rawTitle, task.description);
+        const normDate = normalizeDateOnly(task.date);
+        if (normDate && task.date !== normDate) {
+            task.date = normDate;
+        }
 
-        if (!normName) {
+        if (!normName && !task.assignId) {
             uniqueTasks.push(task);
             return;
         }
 
-        const key = `${normName}_${task.date || ""}`;
+        const key = `${normName}_${normDate}`;
+        const existing = (task.assignId && seenIds.get(task.assignId)) || seen.get(key);
 
-        if (seen.has(key)) {
-            const existing = seen.get(key);
+        if (existing) {
             if ((!existing.subject || existing.subject === "UEDi" || existing.subject === "General") && task.subject && task.subject !== "UEDi" && task.subject !== "General") {
                 existing.subject = task.subject;
             }
             if (!existing.description && task.description) {
                 existing.description = task.description;
             }
-            if (!existing.date && task.date) {
-                existing.date = task.date;
+            if (!existing.date && normDate) {
+                existing.date = normDate;
+            }
+            if (!existing.assignId && task.assignId) {
+                existing.assignId = task.assignId;
+            }
+            if (!existing.url && task.url) {
+                existing.url = task.url;
             }
             if (task.completed && !existing.completed) {
                 existing.completed = true;
@@ -57,6 +88,7 @@ export function removeDuplicateTasks() {
             removedCount++;
         } else {
             seen.set(key, task);
+            if (task.assignId) seenIds.set(task.assignId, task);
             uniqueTasks.push(task);
         }
     });
@@ -499,7 +531,7 @@ Si la prioridad no es clara, asigna "normal". Si no hay fecha límite clara, asi
                     "Authorization": `Bearer ${apiKey}`,
                     "Content-Type": "application/json",
                     "HTTP-Referer": window.location.href || "http://localhost:5500",
-                    "X-Title": "DevSchedule App"
+                    "X-Title": "Orbis"
                 },
                 body: JSON.stringify({
                     model: "openrouter/free",
@@ -562,7 +594,7 @@ function checkTaskNotifications() {
         [24, 6, 1].forEach((threshold) => {
             if (!task.notificationsSent) task.notificationsSent = [];
             if (diffHours <= threshold && diffHours > threshold - 0.1 && !task.notificationsSent.includes(threshold)) {
-                notify("DevSchedule - Tarea próxima", `Tarea próxima a vencer en ${threshold}h: ${task.name}`);
+                notify("Orbis - Tarea próxima", `Tarea próxima a vencer en ${threshold}h: ${task.name}`);
                 task.notificationsSent.push(threshold);
                 saveTasks();
             }
@@ -704,15 +736,15 @@ function openFocusMode(taskId) {
             </div>
         </div>
         <div class="focus-task-actions">
-            <button class="focus-action-btn" id="focus-toggle-complete"><i class="ph-bold ph-check-circle"></i> ${task.completed ? "Marcar Pendiente" : "Marcar Completada"}</button>
-            <button class="focus-action-btn" id="focus-change-date"><i class="ph-bold ph-calendar-plus"></i> Cambiar Fecha</button>
-            <button class="focus-action-btn" id="focus-change-priority"><i class="ph-bold ph-lightning"></i> Cambiar Prioridad</button>
-            <button class="focus-action-btn danger" id="focus-delete-task"><i class="ph-bold ph-trash"></i> Eliminar Tarea</button>
+            <button class="focus-action-btn" id="focus-toggle-complete"><i class="ph-bold ph-check-circle"></i> ${task.completed ? "Pendiente" : "Completada"}</button>
+            <button class="focus-action-btn" id="focus-change-date"><i class="ph-bold ph-calendar-plus"></i> Fecha</button>
+            <button class="focus-action-btn" id="focus-change-priority"><i class="ph-bold ph-lightning"></i> Prioridad</button>
+            <button class="focus-action-btn danger" id="focus-delete-task"><i class="ph-bold ph-trash"></i> Eliminar</button>
         </div>
     `;
 
     content.innerHTML = html;
-    modal.style.display = "flex";
+    modal.classList.add("active");
 
     document.getElementById("focus-toggle-complete")?.addEventListener("click", () => {
         task.completed = !task.completed;
@@ -724,39 +756,54 @@ function openFocusMode(taskId) {
     });
 
     document.getElementById("focus-change-date")?.addEventListener("click", () => {
-        const newDate = prompt("Nueva fecha (YYYY-MM-DD):", task.date || "");
-        if (newDate && /^\d{4}-\d{2}-\d{2}$/.test(newDate)) {
-            task.date = newDate;
-            saveTasks();
-            openFocusMode(taskId);
-            applyFilters();
-            renderCalendar();
-            renderAllTasksSorted();
-        }
+        customPrompt("Selecciona la nueva fecha:", task.date || "", { title: "Cambiar fecha", type: "date" }, (newDate) => {
+            if (newDate && /^\d{4}-\d{2}-\d{2}$/.test(newDate)) {
+                task.date = newDate;
+                saveTasks();
+                openFocusMode(taskId);
+                applyFilters();
+                renderCalendar();
+                renderAllTasksSorted();
+            }
+        });
     });
 
     document.getElementById("focus-change-priority")?.addEventListener("click", () => {
-        const newPriority = prompt("Nueva prioridad (normal/media/alta):", task.priority || "normal");
-        if (newPriority && ["normal", "media", "alta"].includes(newPriority)) {
-            task.priority = newPriority;
-            saveTasks();
-            openFocusMode(taskId);
-            applyFilters();
-            renderCalendar();
-            renderAllTasksSorted();
-        }
+        customPrompt(
+            "Selecciona la nueva prioridad:",
+            task.priority || "normal",
+            {
+                title: "Cambiar prioridad",
+                type: "select",
+                choices: [
+                    { value: "normal", label: "Normal" },
+                    { value: "media", label: "Media" },
+                    { value: "alta", label: "Alta" }
+                ]
+            },
+            (newPriority) => {
+                if (newPriority && ["normal", "media", "alta"].includes(newPriority)) {
+                    task.priority = newPriority;
+                    saveTasks();
+                    openFocusMode(taskId);
+                    applyFilters();
+                    renderCalendar();
+                    renderAllTasksSorted();
+                }
+            }
+        );
     });
 
     document.getElementById("focus-delete-task")?.addEventListener("click", () => {
-        if (!confirm("¿Estás seguro de que quieres eliminar esta tarea?")) return;
-
-        state.tasks = state.tasks.filter((t) => t.id !== taskId);
-        saveTasks();
-        modal.style.display = "none";
-        renderAllTasksSorted();
-        updateSubjectFilter();
-        applyFilters();
-        renderCalendar();
+        customConfirm("¿Eliminar esta tarea?", () => {
+            state.tasks = state.tasks.filter((t) => t.id !== taskId);
+            saveTasks();
+            modal.classList.remove("active");
+            renderAllTasksSorted();
+            updateSubjectFilter();
+            applyFilters();
+            renderCalendar();
+        });
     });
 }
 
@@ -842,17 +889,16 @@ function setupStatsButton() {
             const li = document.createElement("li");
             li.style.justifyContent = "center";
             li.style.color = "var(--text-secondary)";
-            li.style.fontStyle = "italic";
-            li.textContent = "No hay días con sobrecarga (>3 tareas). ¡Buen balance!";
+            li.textContent = "Sin sobrecarga";
             listEl.appendChild(li);
         }
 
         modalAnalytics.classList.add("active");
     });
 
-    btnCloseAnalytics?.addEventListener("click", () => {
-        modalAnalytics.classList.remove("active");
-    });
+    const closeAnalytics = () => modalAnalytics.classList.remove("active");
+    btnCloseAnalytics?.addEventListener("click", closeAnalytics);
+    document.getElementById("btn-done-analytics")?.addEventListener("click", closeAnalytics);
 }
 
 function setupOCRControls() {
@@ -909,15 +955,17 @@ function setupCalendarNavigation() {
         renderCalendar();
     });
 
-    document.getElementById("btn-close-focus")?.addEventListener("click", () => {
-        const modal = document.getElementById("focus-mode-modal");
-        if (modal) modal.style.display = "none";
-    });
+    const closeFocusModal = () => {
+        document.getElementById("focus-mode-modal")?.classList.remove("active");
+    };
+    document.getElementById("btn-close-focus")?.addEventListener("click", closeFocusModal);
+    document.getElementById("btn-focus-exit")?.addEventListener("click", closeFocusModal);
 
-    document.getElementById("btn-focus-exit")?.addEventListener("click", () => {
-        const modal = document.getElementById("focus-mode-modal");
-        if (modal) modal.style.display = "none";
-    });
+    const closeOcrModal = () => {
+        document.getElementById("ocr-preview-modal")?.classList.remove("active");
+    };
+    document.getElementById("btn-close-ocr")?.addEventListener("click", closeOcrModal);
+    document.getElementById("btn-ocr-cancel")?.addEventListener("click", closeOcrModal);
 
     const calendarNavBtn = document.querySelector('[data-target="view-calendario"]');
     calendarNavBtn?.addEventListener("click", () => {
@@ -934,19 +982,29 @@ function setupCalendarNavigation() {
 function setupScraperListener() {
     window.addEventListener("message", (event) => {
         if (event.data?.from === "devschedule-ext" && event.data?.data?.type === "NEW_SCRAPED_TASKS") {
-            const tasks = event.data.data.tasks;
+            const tasks = Array.isArray(event.data.data.tasks) ? event.data.data.tasks : [];
             let addedCount = 0;
-            
+            let updatedCount = 0;
+
             tasks.forEach(t => {
                 const cleanName = (t.text || "").replace(/\s*\[.*?\]\s*/g, "").trim();
-                const normNewName = normalizeTaskString(cleanName);
-                if (!normNewName) return;
+                const parsedIncoming = parseTaskText(cleanName);
+                const normIncomingFull = normalizeTaskString(cleanName);
+                const normIncomingName = normalizeTaskString(parsedIncoming.name);
+                const incomingDate = normalizeDateOnly(t.deadline);
+                if (!normIncomingFull && !t.assignId) return;
+                if (incomingDate && isDateExpired(incomingDate)) return;
 
                 const existingTask = state.tasks.find(existing => {
-                    const cleanExisting = (existing.name || existing.originalText || "").replace(/\s*\[.*?\]\s*/g, "").trim();
-                    const normExisting = normalizeTaskString(cleanExisting);
-                    const sameTitle = normExisting === normNewName;
-                    const sameDate = (!existing.date || !t.deadline || existing.date === t.deadline);
+                    if (t.assignId && existing.assignId && existing.assignId === t.assignId) {
+                        return true;
+                    }
+                    const existingFull = normalizeTaskString((existing.name || existing.originalText || "").replace(/\s*\[.*?\]\s*/g, "").trim());
+                    const existingCanonical = getCanonicalTaskKey(existing.name || existing.originalText || "", existing.description);
+                    const sameTitle = (existingFull && (existingFull === normIncomingFull || existingFull === normIncomingName))
+                        || (existingCanonical && (existingCanonical === normIncomingName || existingCanonical === normIncomingFull));
+                    const existingDate = normalizeDateOnly(existing.date);
+                    const sameDate = (!existingDate || !incomingDate || existingDate === incomingDate);
                     return sameTitle && sameDate;
                 });
 
@@ -956,215 +1014,40 @@ function setupScraperListener() {
                         existingTask.subject = t.subject;
                         updated = true;
                     }
-                    if (!existingTask.date && t.deadline) {
-                        existingTask.date = t.deadline;
+                    if (!existingTask.date && incomingDate) {
+                        existingTask.date = incomingDate;
                         updated = true;
                     }
-                    if (updated) {
-                        saveTasks();
-                        renderAllTasksSorted();
-                        updateSubjectFilter();
-                        renderCalendar();
+                    if (!existingTask.assignId && t.assignId) {
+                        existingTask.assignId = t.assignId;
+                        updated = true;
                     }
+                    if (!existingTask.url && t.url) {
+                        existingTask.url = t.url;
+                        updated = true;
+                    }
+                    if (updated) updatedCount++;
                 } else {
-                    const taskString = t.deadline ? `${t.text} [${t.deadline}]` : t.text;
-                    addTodo(taskString, t.subject, t.priority, true);
-                    addedCount++;
+                    const taskString = incomingDate ? `${cleanName} [${incomingDate}]` : cleanName;
+                    const newTask = addTodo(taskString, t.subject, t.priority, true);
+                    if (newTask) {
+                        if (t.assignId) newTask.assignId = t.assignId;
+                        if (t.url) newTask.url = t.url;
+                        addedCount++;
+                    }
                 }
             });
+
+            if (addedCount > 0 || updatedCount > 0) {
+                saveTasks();
+                renderAllTasksSorted();
+                updateSubjectFilter();
+                renderCalendar();
+            }
 
             if (addedCount > 0) {
-                notify("DevSchedule - UEDI", `Se agregaron ${addedCount} nuevas tareas desde UEDI sin duplicados.`);
+                notify("Orbis - UEDI", `Se agregaron ${addedCount} nuevas tareas desde UEDI sin duplicados.`);
             }
-        }
-    });
-}
-
-function cleanJiraDomain(rawDomain) {
-    if (!rawDomain) return "";
-    let d = rawDomain.trim();
-    d = d.replace(/^https?:\/\//i, "");
-    d = d.split("/")[0].trim();
-    return d;
-}
-
-function handleJiraTasksResult(result) {
-    console.log("Respuesta de Jira:", result);
-    if (result && result.success) {
-        if (result.data?.errorMessages && result.data.errorMessages.length > 0) {
-            customAlert("Jira rechazó la consulta: " + result.data.errorMessages.join(", "));
-            return;
-        }
-
-        if (result.data?.issues) {
-            let count = 0;
-            result.data.issues.forEach(issue => {
-                const taskText = `[JIRA] ${issue.key}: ${issue.fields.summary}`;
-                const dueDate = issue.fields.duedate || "";
-                const taskString = dueDate ? `${taskText} [${dueDate}]` : taskText;
-                
-                const taskExists = state.tasks.some(t => (t.name || "").includes(issue.key));
-                if (!taskExists) {
-                    addTodo(taskString, "Desarrollo", "alta");
-                    count++;
-                }
-            });
-            if (count > 0) {
-                customAlert(`Se sincronizaron ${count} tickets de Jira nuevos.`);
-            } else {
-                customAlert("No hay tickets de Jira nuevos pendientes asignados a ti.");
-            }
-        } else {
-            customAlert("No se encontraron issues en la respuesta de Jira.");
-        }
-    } else {
-        customAlert("Error al conectar con Jira: " + (result?.error || "Desconocido"));
-    }
-}
-
-function openJiraModal() {
-    injectJiraModal();
-    const modal = document.getElementById("jira-config-modal");
-    if (modal) {
-        const storedDomain = cleanJiraDomain(localStorage.getItem("jira_domain") || "");
-        document.getElementById("jira-domain").value = storedDomain;
-        document.getElementById("jira-email").value = localStorage.getItem("jira_email") || "";
-        document.getElementById("jira-token").value = localStorage.getItem("jira_token") || "";
-        modal.classList.add("active");
-    }
-}
-
-function injectJiraModal() {
-    if (document.getElementById("jira-config-modal")) return;
-
-    const modal = document.createElement("div");
-    modal.id = "jira-config-modal";
-    modal.className = "modal";
-    modal.innerHTML = `
-        <div class="modal-content" style="width: 450px;">
-            <h3 style="color: var(--accent-blue); margin-bottom: 1rem; font-weight: 600;"><i class="ph-fill ph-kanban"></i> Configuración de Jira</h3>
-            <p style="margin-bottom: 1.5rem; font-size: 0.9rem; color: var(--text-secondary);">Introduce tus credenciales para sincronizar tus tareas pendientes.</p>
-            <div class="form-grid">
-                <div class="input-group full-width">
-                    <label style="display: block; margin-bottom: 0.4rem; font-size: 0.85rem; color: var(--text-primary);">Dominio de Jira (sin https://):</label>
-                    <input type="text" id="jira-domain" placeholder="ej. miempresa.atlassian.net" style="width: 100%; padding: 0.6rem; border: 1px solid var(--border-color); border-radius: 6px; background: var(--bg-dark); color: var(--text-primary); box-sizing: border-box;">
-                </div>
-                <div class="input-group full-width" style="margin-top: 1rem;">
-                    <label style="display: block; margin-bottom: 0.4rem; font-size: 0.85rem; color: var(--text-primary);">Email corporativo o usuario:</label>
-                    <input type="email" id="jira-email" placeholder="ej. tuusuario@empresa.com" style="width: 100%; padding: 0.6rem; border: 1px solid var(--border-color); border-radius: 6px; background: var(--bg-dark); color: var(--text-primary); box-sizing: border-box;">
-                </div>
-                <div class="input-group full-width" style="margin-top: 1rem;">
-                    <label style="display: block; margin-bottom: 0.4rem; font-size: 0.85rem; color: var(--text-primary);">API Token de Atlassian:</label>
-                    <input type="password" id="jira-token" placeholder="Pega tu API Token aquí..." style="width: 100%; padding: 0.6rem; border: 1px solid var(--border-color); border-radius: 6px; background: var(--bg-dark); color: var(--text-primary); box-sizing: border-box;">
-                </div>
-            </div>
-            <div style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: flex-end;">
-                <button id="btn-cancel-jira" class="btn-cancel" style="padding: 0.6rem 1.2rem; border-radius: 6px; cursor: pointer;">Cancelar</button>
-                <button id="btn-save-jira" class="btn-save" style="padding: 0.6rem 1.2rem; border-radius: 6px; cursor: pointer; background: var(--accent-blue); color: white; border: none;">Sincronizar</button>
-            </div>
-        </div>
-    `;
-    document.body.appendChild(modal);
-
-    document.getElementById("btn-cancel-jira").addEventListener("click", () => {
-        modal.classList.remove("active");
-    });
-
-    document.getElementById("btn-save-jira").addEventListener("click", async () => {
-        const rawDomain = document.getElementById("jira-domain").value;
-        const email = document.getElementById("jira-email").value.trim();
-        const token = document.getElementById("jira-token").value.trim();
-
-        const domain = cleanJiraDomain(rawDomain);
-
-        if (!domain || !email || !token) {
-            alert("Por favor llena todos los campos correctamente.");
-            return;
-        }
-
-        localStorage.setItem("jira_domain", domain);
-        localStorage.setItem("jira_email", email);
-        localStorage.setItem("jira_token", token);
-
-        const btnSave = document.getElementById("btn-save-jira");
-        const originalBtnText = btnSave ? btnSave.innerHTML : "Sincronizar";
-        if (btnSave) {
-            btnSave.disabled = true;
-            btnSave.innerHTML = '<i class="ph-bold ph-spinner ph-spin"></i> Sincronizando...';
-        }
-
-        try {
-            console.log("[Dashboard] Intentando sincronizar vía servidor local /api/jira/fetch...");
-            const res = await fetch("/api/jira/fetch", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ domain, email, token })
-            });
-
-            if (res.ok) {
-                const result = await res.json();
-                if (btnSave) {
-                    btnSave.disabled = false;
-                    btnSave.innerHTML = originalBtnText;
-                }
-                modal.classList.remove("active");
-                handleJiraTasksResult(result);
-                return;
-            }
-        } catch (err) {
-            console.log("[Dashboard] Servidor local no disponible o no procesó /api/jira/fetch. Fallback a extensión:", err.message);
-        }
-
-        console.log("[Dashboard] Enviando petición a la extensión de Chrome...");
-        window.postMessage({
-            from: "devschedule-dashboard",
-            data: {
-                type: "FETCH_JIRA_TASKS",
-                credentials: { domain, email, token }
-            }
-        }, "*");
-
-        if (btnSave) {
-            btnSave.disabled = false;
-            btnSave.innerHTML = originalBtnText;
-        }
-        modal.classList.remove("active");
-    });
-}
-
-function setupJiraUI() {
-    const dock = document.querySelector(".todo-creation-dock");
-    if (dock && !document.getElementById("btn-jira-sync")) {
-        const btn = document.createElement("button");
-        btn.id = "btn-jira-sync";
-        btn.innerHTML = '<i class="ph-bold ph-kanban"></i> Importar Jira';
-        btn.className = "btn-action-primary";
-        btn.style.backgroundColor = "var(--accent-blue)";
-        btn.style.borderColor = "var(--accent-blue)";
-        btn.style.transition = "background-color 0.2s ease, transform 0.1s ease, filter 0.2s ease";
-        
-        btn.addEventListener("mouseover", () => {
-            btn.style.filter = "brightness(1.15)";
-        });
-        btn.addEventListener("mouseout", () => {
-            btn.style.filter = "none";
-        });
-
-        btn.onclick = (e) => {
-            e.preventDefault();
-            openJiraModal();
-        };
-
-        const btnAdd = document.getElementById("add-todo-btn");
-        dock.insertBefore(btn, btnAdd);
-    }
-}
-
-function setupJiraListener() {
-    window.addEventListener("message", (event) => {
-        if (event.data?.from === "devschedule-ext" && event.data?.data?.type === "JIRA_TASKS_RESULT") {
-            const result = event.data.data.response;
-            handleJiraTasksResult(result);
         }
     });
 }
@@ -1183,16 +1066,12 @@ export function initTasks() {
     try {
         if (typeof setupScraperListener === "function") {
             setupScraperListener();
+            setTimeout(() => {
+                window.postMessage({ from: "devschedule-dashboard", data: { type: "GET_SCRAPED_TASKS" } }, "*");
+            }, 700);
         }
     } catch (e) {
         console.warn("Aviso: No se pudo cargar el listener del scraper.", e);
-    }
-
-    try {
-        setupJiraListener();
-        setupJiraUI();
-    } catch (e) {
-        console.warn("Aviso: No se pudieron cargar los componentes de Jira.", e);
     }
 
     setInterval(updateAllCountdowns, 60 * 1000);

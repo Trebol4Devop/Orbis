@@ -20,6 +20,14 @@ if not exist "%SERVER_SCRIPT%" (
     exit /b 1
 )
 
+where node >nul 2>&1
+if errorlevel 1 (
+    echo Error: Node.js no esta instalado o no se encuentra en PATH.
+    echo Descargalo desde https://nodejs.org/ e intentalo de nuevo.
+    pause
+    exit /b 1
+)
+
 powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -Command "Start-Process -FilePath 'node' -ArgumentList '\"%SERVER_SCRIPT%\"' -WorkingDirectory '%PROJECT_DIR%' -WindowStyle Hidden"
 timeout /t 2 /nobreak >nul
 start "" "http://localhost:5500"
