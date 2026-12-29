@@ -567,7 +567,7 @@ const server = http.createServer(async (req, res) => {
 
         res.writeHead(200, {
             "Content-Type": contentType,
-            "Cache-Control": "no-cache"
+            "Cache-Control": "no-store"
         });
 
         fs.createReadStream(filePath).pipe(res);
