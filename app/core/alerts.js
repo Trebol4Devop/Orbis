@@ -124,7 +124,8 @@ export function customPrompt(message, defaultValue = "", options = {}, callback 
 
     setTimeout(() => {
         if (promptMode === "select") {
-            selectEl.focus();
+            const customTrigger = selectEl.closest(".orbis-select")?.querySelector(".orbis-select-trigger");
+            (customTrigger || selectEl).focus();
         } else {
             inputEl.focus();
             if (options.readOnly) {

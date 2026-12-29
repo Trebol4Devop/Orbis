@@ -1,6 +1,143 @@
 import { customAlert } from "../core/alerts.js";
 import { notify } from "../core/notifications.js";
 
+function escapeHtml(text) {
+    return String(text ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
+function formatInlineMarkdown(rawText) {
+    let text = escapeHtml(rawText);
+
+    // Preservar bloques de código en línea antes de aplicar otros formatos.
+    const codeTokens = [];
+    text = text.replace(/`([^`]+)`/g, (_, code) => {
+        const token = `\u0000CODE${codeTokens.length}\u0000`;
+        codeTokens.push(`<code>${code}</code>`);
+        return token;
+    });
+
+    text = text.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+    text = text.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    text = text.replace(/__([^_]+)__/g, "<strong>$1</strong>");
+    text = text.replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
+    text = text.replace(/(^|[^_])_([^_\n]+)_/g, "$1<em>$2</em>");
+
+    codeTokens.forEach((html, idx) => {
+        text = text.replace(`\u0000CODE${idx}\u0000`, html);
+    });
+
+    return text;
+}
+
+function renderMarkdown(markdown) {
+    const source = String(markdown ?? "").replace(/\r\n/g, "\n");
+    if (!source.trim()) {
+        return '<p class="waiting-text">Sin apuntes guardados</p>';
+    }
+
+    const lines = source.split("\n");
+    const out = [];
+    let inCode = false;
+    let codeLang = "";
+    let codeLines = [];
+    let listType = null;
+
+    const closeList = () => {
+        if (listType) {
+            out.push(`</${listType}>`);
+            listType = null;
+        }
+    };
+
+    for (const line of lines) {
+        const fenceMatch = line.match(/^```(\w*)\s*$/);
+        if (fenceMatch) {
+            closeList();
+            if (inCode) {
+                const langClass = codeLang ? ` class="language-${escapeHtml(codeLang)}"` : "";
+                out.push(`<pre><code${langClass}>${escapeHtml(codeLines.join("\n"))}</code></pre>`);
+                inCode = false;
+                codeLang = "";
+                codeLines = [];
+            } else {
+                inCode = true;
+                codeLang = fenceMatch[1] || "";
+            }
+            continue;
+        }
+
+        if (inCode) {
+            codeLines.push(line);
+            continue;
+        }
+
+        const trimmed = line.trim();
+        if (!trimmed) {
+            closeList();
+            continue;
+        }
+
+        if (/^(-{3,}|\*{3,}|_{3,})$/.test(trimmed)) {
+            closeList();
+            out.push("<hr>");
+            continue;
+        }
+
+        const headingMatch = trimmed.match(/^(#{1,4})\s+(.+)$/);
+        if (headingMatch) {
+            closeList();
+            const level = headingMatch[1].length;
+            out.push(`<h${level}>${formatInlineMarkdown(headingMatch[2])}</h${level}>`);
+            continue;
+        }
+
+        const quoteMatch = trimmed.match(/^>\s?(.*)$/);
+        if (quoteMatch) {
+            closeList();
+            out.push(`<blockquote>${formatInlineMarkdown(quoteMatch[1])}</blockquote>`);
+            continue;
+        }
+
+        const ulMatch = trimmed.match(/^[-*+]\s+(.+)$/);
+        if (ulMatch) {
+            if (listType !== "ul") {
+                closeList();
+                out.push("<ul>");
+                listType = "ul";
+            }
+            out.push(`<li>${formatInlineMarkdown(ulMatch[1])}</li>`);
+            continue;
+        }
+
+        const olMatch = trimmed.match(/^\d+\.\s+(.+)$/);
+        if (olMatch) {
+            if (listType !== "ol") {
+                closeList();
+                out.push("<ol>");
+                listType = "ol";
+            }
+            out.push(`<li>${formatInlineMarkdown(olMatch[1])}</li>`);
+            continue;
+        }
+
+        closeList();
+        out.push(`<p>${formatInlineMarkdown(trimmed)}</p>`);
+    }
+
+    if (inCode) {
+        const langClass = codeLang ? ` class="language-${escapeHtml(codeLang)}"` : "";
+        out.push(`<pre><code${langClass}>${escapeHtml(codeLines.join("\n"))}</code></pre>`);
+    }
+    closeList();
+
+    return out.join("\n");
+}
+
 function getLocalApiBase() {
     return window.location.protocol.startsWith("http") ? "" : "http://localhost:5500";
 }
@@ -31,6 +168,9 @@ async function fetchWithRetry(url, options, maxRetries = 5) {
         const errorMessage = data.error?.message || "Error en la API";
 
         if (response.status === 401 || response.status === 403 || errorMessage.toLowerCase().includes("authentication")) {
+            if (errorMessage.toLowerCase().includes("billing")) {
+                throw new Error("El proyecto de Google Cloud requiere facturación habilitada: " + errorMessage);
+            }
             throw new Error("Problema de autenticación. Verifica tu API Key: " + errorMessage);
         }
 
@@ -52,35 +192,19 @@ async function fetchWithRetry(url, options, maxRetries = 5) {
 }
 
 async function callAIForSummary(apiKey, promptText) {
-    if (apiKey.startsWith("AQ.")) {
-        const models = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"];
-        let lastErr = null;
-        for (const model of models) {
-            try {
-                const data = await fetchWithRetry(`${getLocalApiBase()}/api/ai/vertex`, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                        apiKey,
-                        model,
-                        contents: [{ role: "user", parts: [{ text: promptText }] }]
-                    })
-                });
-                const text = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
-                if (!text.trim()) throw new Error(`${model} devolvió una respuesta vacía.`);
-                return text.trim();
-            } catch (err) {
-                lastErr = err;
-                if (err.message.includes("autenticación")) throw err;
-            }
-        }
-        throw lastErr || new Error("No se pudo generar el resumen con Vertex AI.");
-    }
+    const geminiModels = [
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash",
+        "gemini-flash-lite-latest",
+        "gemini-flash-latest",
+        "gemini-2.5-flash"
+    ];
 
-    if (apiKey.startsWith("AIza")) {
-        const models = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"];
+    if (apiKey.startsWith("AIza") || apiKey.startsWith("AQ.")) {
         let lastErr = null;
-        for (const model of models) {
+
+        // Intentar primero con Google AI Studio (funciona también con claves AQ. sin facturación).
+        for (const model of geminiModels) {
             try {
                 const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
                 const data = await fetchWithRetry(url, {
@@ -95,9 +219,34 @@ async function callAIForSummary(apiKey, promptText) {
                 return text.trim();
             } catch (err) {
                 lastErr = err;
-                if (err.message.includes("autenticación")) throw err;
+                if (err.message.includes("autenticación")) break;
             }
         }
+
+        // Respaldo a Vertex AI únicamente para claves AQ. vinculadas a proyectos con facturación.
+        if (apiKey.startsWith("AQ.")) {
+            for (const model of geminiModels) {
+                try {
+                    const data = await fetchWithRetry(`${getLocalApiBase()}/api/ai/vertex`, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            apiKey,
+                            model,
+                            contents: [{ role: "user", parts: [{ text: promptText }] }]
+                        })
+                    });
+                    const text = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
+                    if (!text.trim()) throw new Error(`${model} devolvió una respuesta vacía.`);
+                    return text.trim();
+                } catch (err) {
+                    lastErr = err;
+                    if (err.message.includes("autenticación") || err.message.includes("facturación")) throw err;
+                }
+            }
+            throw lastErr || new Error("No se pudo generar el resumen con Gemini.");
+        }
+
         throw lastErr || new Error("No se pudo generar el resumen con Gemini.");
     }
 
@@ -270,13 +419,9 @@ function resolveCourseAndType(incomingClassName, notesText, transcriptText, inco
 function initNotebookLMConfig(refreshMainStatus) {
     const apiModal = document.getElementById("api-config-modal");
     const badge = document.getElementById("notebooklm-status-badge");
-    const inpProjectId = document.getElementById("notebooklm-project-id");
-    const inpClientId = document.getElementById("notebooklm-client-id");
-    const inpClientSecret = document.getElementById("notebooklm-client-secret");
-    const redirectEl = document.getElementById("notebooklm-redirect-uri");
+    const envHint = document.getElementById("notebooklm-env-hint");
     const btnConnect = document.getElementById("btn-notebooklm-connect");
     const btnDisconnect = document.getElementById("btn-notebooklm-disconnect");
-    const btnSaveApi = document.getElementById("btn-save-api");
     const apiBtn = document.getElementById("menu-api-btn");
 
     if (!apiModal || !badge) return;
@@ -287,17 +432,8 @@ function initNotebookLMConfig(refreshMainStatus) {
             if (!res.ok) return null;
             const status = await res.json();
 
-            if (inpProjectId && !inpProjectId.value && status.projectId) {
-                inpProjectId.value = status.projectId;
-            }
-            if (inpClientId && !inpClientId.value && status.clientId) {
-                inpClientId.value = status.clientId;
-            }
-            if (inpClientSecret && status.hasClientSecret && !inpClientSecret.value) {
-                inpClientSecret.placeholder = "•••••••• (guardado)";
-            }
-            if (redirectEl && status.redirectUri) {
-                redirectEl.textContent = status.redirectUri;
+            if (envHint) {
+                envHint.hidden = Boolean(status.configured);
             }
 
             if (status.connected) {
@@ -306,7 +442,7 @@ function initNotebookLMConfig(refreshMainStatus) {
                 if (btnConnect) btnConnect.innerHTML = '<i class="ph-bold ph-google-logo"></i> Reconectar';
                 if (btnDisconnect) btnDisconnect.style.display = "inline-flex";
             } else {
-                badge.textContent = status.configured ? "Listo para conectar" : "Sin conectar";
+                badge.textContent = status.configured ? "Listo para conectar" : "Sin configurar";
                 badge.classList.remove("connected");
                 if (btnConnect) btnConnect.innerHTML = '<i class="ph-bold ph-google-logo"></i> Conectar';
                 if (btnDisconnect) btnDisconnect.style.display = "none";
@@ -319,43 +455,13 @@ function initNotebookLMConfig(refreshMainStatus) {
         }
     };
 
-    const saveConfig = async () => {
-        const projectId = (inpProjectId?.value || "").trim();
-        const clientId = (inpClientId?.value || "").trim();
-        const clientSecret = (inpClientSecret?.value || "").trim();
-
-        const res = await fetch(`${getLocalApiBase()}/api/notebooklm/config`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ projectId, clientId, clientSecret })
-        });
-        if (!res.ok) {
-            throw new Error("No se pudo guardar la configuración de NotebookLM.");
-        }
-        if (inpClientSecret && clientSecret) {
-            inpClientSecret.value = "";
-            inpClientSecret.placeholder = "•••••••• (guardado)";
-        }
-    };
-
     apiBtn?.addEventListener("click", loadStatus);
-
-    btnSaveApi?.addEventListener("click", async () => {
-        try {
-            await saveConfig();
-            await loadStatus();
-        } catch (e) {
-            customAlert(e.message);
-        }
-    });
 
     btnConnect?.addEventListener("click", async () => {
         try {
-            await saveConfig();
             const status = await loadStatus();
             if (!status?.configured) {
-                document.getElementById("notebooklm-config-details")?.setAttribute("open", "");
-                customAlert("Completa Project ID, Client ID y Client Secret.");
+                customAlert("Configura NOTEBOOKLM_PROJECT_ID, NOTEBOOKLM_CLIENT_ID y NOTEBOOKLM_CLIENT_SECRET en .env y reinicia el servidor.");
                 return;
             }
             window.open(
@@ -389,24 +495,209 @@ function initNotebookLMConfig(refreshMainStatus) {
 
 export function initNotes() {
     const notesArea = document.getElementById("class-notes");
+    const notesPreview = document.getElementById("class-notes-preview");
+    const btnNotesEdit = document.getElementById("btn-notes-edit");
+    const btnNotesPreview = document.getElementById("btn-notes-preview");
+    const btnCopyNotes = document.getElementById("btn-copy-notes");
+    const btnDownloadNotes = document.getElementById("btn-download-notes");
+    const btnSaveNoteHistory = document.getElementById("btn-save-note-history");
+    const btnNotesHistory = document.getElementById("btn-notes-history");
+    const notesHistoryModal = document.getElementById("notes-history-modal");
+    const notesHistoryList = document.getElementById("notes-history-list");
+    const btnDoneNotesHistory = document.getElementById("btn-done-notes-history");
     const transcriptBox = document.getElementById("live-transcript");
     const btnClearTranscript = document.getElementById("btn-clear-transcript");
     const btnClearNotes = document.getElementById("btn-clear-notes");
     const autoStatusPill = document.getElementById("notes-auto-status");
+    const NOTES_HISTORY_KEY = "devschedule_notes_history";
+
+    const loadNotesHistory = () => {
+        try {
+            const parsed = JSON.parse(localStorage.getItem(NOTES_HISTORY_KEY) || "[]");
+            return Array.isArray(parsed) ? parsed : [];
+        } catch {
+            return [];
+        }
+    };
+
+    const saveNotesHistory = (items) => {
+        try {
+            localStorage.setItem(NOTES_HISTORY_KEY, JSON.stringify(items.slice(0, 50)));
+        } catch (e) {
+            console.warn("[Notes] No se pudo guardar devschedule_notes_history en localStorage.");
+        }
+    };
+
+    const extractNoteMeta = (content, fallbackCourse = "", fallbackDate = "") => {
+        const raw = String(content || "");
+        const headingMatch = raw.match(/^#\s+(.+)$/m);
+        let title = headingMatch ? headingMatch[1].trim() : "Apunte sin título";
+        let course = fallbackCourse || "";
+        if (title.includes("—")) {
+            const parts = title.split("—").map((p) => p.trim()).filter(Boolean);
+            if (!course && parts.length > 1) course = parts[0];
+            if (parts.length > 1) title = parts.slice(1).join(" — ");
+        }
+        const dateMatch = raw.match(/\*\*Fecha:\*\*\s*(\d{4}-\d{2}-\d{2})/);
+        const now = new Date();
+        const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+        const date = fallbackDate || (dateMatch ? dateMatch[1] : today);
+        return { title: title.slice(0, 90), course: (course || "General").slice(0, 50), date };
+    };
+
+    const archiveNoteEntry = (content, course = "", date = "") => {
+        const trimmed = String(content || "").trim();
+        if (!trimmed) return false;
+        const meta = extractNoteMeta(trimmed, course, date);
+        const history = loadNotesHistory();
+        const duplicateIdx = history.findIndex((item) => item.content === trimmed);
+        if (duplicateIdx !== -1) {
+            history.splice(duplicateIdx, 1);
+        }
+        history.unshift({
+            id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+            title: meta.title,
+            course: meta.course,
+            date: meta.date,
+            content: trimmed
+        });
+        saveNotesHistory(history);
+        return true;
+    };
+
+    const renderNotesHistory = () => {
+        if (!notesHistoryList) return;
+        const history = loadNotesHistory();
+        notesHistoryList.innerHTML = "";
+        if (history.length === 0) {
+            const empty = document.createElement("li");
+            empty.className = "notes-history-empty";
+            empty.textContent = "Sin apuntes guardados";
+            notesHistoryList.appendChild(empty);
+            return;
+        }
+        history.forEach((entry) => {
+            const li = document.createElement("li");
+            li.className = "notes-history-item";
+            li.innerHTML = `
+                <button class="notes-history-open" type="button">
+                    <span class="notes-history-title">${escapeHtml(entry.title || "Apunte")}</span>
+                    <span class="notes-history-meta">${escapeHtml(entry.course || "General")} · ${escapeHtml(entry.date || "")}</span>
+                </button>
+                <button class="btn-icon-ghost notes-history-del" type="button" aria-label="Eliminar apunte" title="Eliminar"><i class="ph-bold ph-trash" aria-hidden="true"></i></button>
+            `;
+            li.querySelector(".notes-history-open")?.addEventListener("click", () => {
+                if (notesArea) {
+                    notesArea.value = entry.content || "";
+                    try {
+                        localStorage.setItem("devschedule_notes", notesArea.value);
+                    } catch (e) {}
+                    setNotesMode("preview");
+                }
+                notesHistoryModal?.classList.remove("active");
+            });
+            li.querySelector(".notes-history-del")?.addEventListener("click", (e) => {
+                e.stopPropagation();
+                const next = loadNotesHistory().filter((item) => item.id !== entry.id);
+                saveNotesHistory(next);
+                renderNotesHistory();
+            });
+            notesHistoryList.appendChild(li);
+        });
+    };
+
+    const flashIcon = (btn, iconClass = "ph-check") => {
+        const icon = btn?.querySelector("i");
+        if (!icon) return;
+        const prev = icon.className;
+        icon.className = `ph-bold ${iconClass}`;
+        setTimeout(() => {
+            icon.className = prev;
+        }, 1400);
+    };
+
+    const renderNotesPreview = () => {
+        if (!notesPreview || !notesArea) return;
+        notesPreview.innerHTML = renderMarkdown(notesArea.value);
+    };
+
+    const setNotesMode = (mode) => {
+        if (!notesArea || !notesPreview) return;
+        const isPreview = mode === "preview";
+        notesArea.hidden = isPreview;
+        notesPreview.hidden = !isPreview;
+        btnNotesEdit?.classList.toggle("active", !isPreview);
+        btnNotesEdit?.setAttribute("aria-selected", String(!isPreview));
+        btnNotesPreview?.classList.toggle("active", isPreview);
+        btnNotesPreview?.setAttribute("aria-selected", String(isPreview));
+        if (isPreview) {
+            renderNotesPreview();
+        } else {
+            notesArea.focus();
+        }
+    };
+
+    btnNotesEdit?.addEventListener("click", () => setNotesMode("edit"));
+    btnNotesPreview?.addEventListener("click", () => setNotesMode("preview"));
+
+    btnCopyNotes?.addEventListener("click", async () => {
+        const content = (notesArea?.value || "").trim();
+        if (!content) return;
+        try {
+            await navigator.clipboard.writeText(content);
+            flashIcon(btnCopyNotes);
+        } catch {
+            customAlert("No se pudo copiar el texto.");
+        }
+    });
+
+    btnDownloadNotes?.addEventListener("click", () => {
+        const content = (notesArea?.value || "").trim();
+        if (!content) return;
+        const meta = extractNoteMeta(content);
+        const slug = meta.title
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-|-$/g, "")
+            .slice(0, 48) || "apuntes";
+        const blob = new Blob([content], { type: "text/markdown;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `${meta.date}-${slug}.md`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+        flashIcon(btnDownloadNotes);
+    });
+
+    btnSaveNoteHistory?.addEventListener("click", () => {
+        if (archiveNoteEntry(notesArea?.value || "")) {
+            flashIcon(btnSaveNoteHistory);
+        }
+    });
+
+    btnNotesHistory?.addEventListener("click", () => {
+        renderNotesHistory();
+        notesHistoryModal?.classList.add("active");
+    });
+
+    btnDoneNotesHistory?.addEventListener("click", () => {
+        notesHistoryModal?.classList.remove("active");
+    });
 
     let lastConnectedStatus = false;
     const refreshMainStatus = (status) => {
         lastConnectedStatus = Boolean(status?.connected);
         if (lastConnectedStatus) {
-            setAutoStatusPill("NotebookLM conectado · Auto-resumen activo", "is-connected");
+            setAutoStatusPill("Conectado", "is-connected");
         } else {
-            setAutoStatusPill("Auto-resumen activo · Conectar NotebookLM", "");
+            setAutoStatusPill("Sin conectar", "");
         }
     };
-
-    autoStatusPill?.addEventListener("click", () => {
-        document.getElementById("menu-api-btn")?.click();
-    });
 
     initNotebookLMConfig(refreshMainStatus);
 
@@ -420,7 +711,13 @@ export function initNotes() {
             } catch (e) {
                 console.warn("[Notes] QuotaExceededError al guardar devschedule_notes en localStorage.");
             }
+            if (notesPreview && !notesPreview.hidden) {
+                renderNotesPreview();
+            }
         });
+        if (notesArea.value.trim()) {
+            setNotesMode("preview");
+        }
     }
 
     if (transcriptBox) {
@@ -447,6 +744,8 @@ export function initNotes() {
         btnClearNotes.addEventListener("click", () => {
             notesArea.value = "";
             localStorage.removeItem("devschedule_notes");
+            renderNotesPreview();
+            setNotesMode("edit");
         });
     }
 
@@ -650,6 +949,8 @@ export function initNotes() {
                         try {
                             localStorage.setItem("devschedule_notes", summaryMd);
                         } catch (e) {}
+                        archiveNoteEntry(summaryMd, notebookTitle || courseName, dateStr);
+                        setNotesMode("preview");
                     }
                     const headingMatch = summaryMd.match(/^#\s+[^\n—]+—\s*(.+)$/m) || summaryMd.match(/^#\s+(.+)$/m);
                     if (headingMatch?.[1]) {
@@ -688,7 +989,7 @@ export function initNotes() {
                 setAutoStatusPill(`Subido sin IA: ${aiError.message.slice(0, 55)}`, "is-error");
                 customAlert(`Se subió la transcripción a NotebookLM, pero falló el resumen con IA:\n\n${aiError.message}`);
             } else {
-                setAutoStatusPill("NotebookLM conectado · Auto-resumen activo", "is-connected");
+                setAutoStatusPill("Conectado", "is-connected");
             }
             notify(
                 "Enviado a NotebookLM",

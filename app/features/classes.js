@@ -90,14 +90,14 @@ export function renderClasses() {
                 data-days="[${cls.days}]"
                 data-url="${finalUrl}">
                 <div class="card-header">
-                    <div>
+                    <div class="card-header-info">
                         <div class="subject">${cls.name}</div>
                         <div class="time-badge">${timeDisplay}</div>
                         <div class="days-row">
                             ${renderDayDots(cls.days)}
                         </div>
                     </div>
-                    <div class="platform-icon">
+                    <div class="platform-icon" aria-hidden="true">
                         ${
                             cls.id === 0
                                 ? '<i class="ph ph-globe platform-icon-web"></i>'
@@ -106,23 +106,25 @@ export function renderClasses() {
                     </div>
                 </div>
 
-                <div>
+                <div class="card-footer">
                     <small class="status-text"></small>
                     <div class="card-actions">
-                        <a href="${finalUrl}" target="_blank" class="btn-launch">Abrir</a>
-                        ${cls.id !== 0 ? `
-                        <button class="btn-action" onclick="window.DevScheduleApp.openExtraTimeModal(${cls.id})" title="Añadir tiempo extra a la clase">
-                            <i class="ph ph-plus-circle" style="color: var(--accent-green); font-size: 1.15rem;"></i>
-                        </button>` : ''}
-                        <button class="btn-action" onclick="window.DevScheduleApp.copyLink('${finalUrl}')" title="Copiar enlace">
-                            <i class="ph ph-copy"></i>
-                        </button>
-                        <button class="btn-action" onclick="window.DevScheduleApp.openEditModal(${cls.id})" title="Editar clase">
-                            <i class="ph ph-pencil-simple"></i>
-                        </button>
-                        <button class="btn-action btn-delete" onclick="window.DevScheduleApp.deleteClass(${cls.id})" title="Eliminar clase">
-                            <i class="ph ph-trash"></i>
-                        </button>
+                        <a href="${finalUrl}" target="_blank" rel="noopener noreferrer" class="btn-launch">Abrir</a>
+                        <div class="card-action-group">
+                            ${cls.id !== 0 ? `
+                            <button class="btn-action btn-extra-time" type="button" onclick="window.DevScheduleApp.openExtraTimeModal(${cls.id})" title="Añadir tiempo extra" aria-label="Añadir tiempo extra">
+                                <i class="ph ph-plus-circle" aria-hidden="true"></i>
+                            </button>` : ''}
+                            <button class="btn-action" type="button" onclick="window.DevScheduleApp.copyLink('${finalUrl}')" title="Copiar enlace" aria-label="Copiar enlace">
+                                <i class="ph ph-copy" aria-hidden="true"></i>
+                            </button>
+                            <button class="btn-action" type="button" onclick="window.DevScheduleApp.openEditModal(${cls.id})" title="Editar clase" aria-label="Editar clase">
+                                <i class="ph ph-pencil-simple" aria-hidden="true"></i>
+                            </button>
+                            <button class="btn-action btn-delete" type="button" onclick="window.DevScheduleApp.deleteClass(${cls.id})" title="Eliminar clase" aria-label="Eliminar clase">
+                                <i class="ph ph-trash" aria-hidden="true"></i>
+                            </button>
+                        </div>
                     </div>
                 </div>
 
@@ -417,50 +419,6 @@ function setupClassModalControls() {
     });
 }
 
-function setupBackupControls() {
-    const fileImport = document.getElementById("file-import");
-
-    document.getElementById("btn-export-json")?.addEventListener("click", () => {
-        const dataStr = JSON.stringify(state.classes, null, 2);
-        const blob = new Blob([dataStr], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "backup_orbis.json";
-        a.click();
-        URL.revokeObjectURL(url);
-    });
-
-    document.getElementById("btn-import-json")?.addEventListener("click", () => {
-        fileImport?.click();
-    });
-
-    fileImport?.addEventListener("change", (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-
-        const reader = new FileReader();
-        reader.onload = function onLoad(event) {
-            try {
-                const importedData = JSON.parse(event.target.result);
-                if (Array.isArray(importedData)) {
-                    state.classes = importedData;
-                    saveClasses();
-                    renderClasses();
-                    updateClock();
-                    customAlert("Copia de seguridad restaurada.");
-                } else {
-                    customAlert("Error: formato de datos inválido.");
-                }
-            } catch {
-                customAlert("Error: no se pudo leer el archivo JSON.");
-            }
-            fileImport.value = "";
-        };
-        reader.readAsText(file);
-    });
-}
-
 function normalizeClassName(name) {
     return (name || "")
         .toLowerCase()
@@ -608,7 +566,6 @@ function mergeScrapedClasses(scrapedClasses) {
 export function initClasses() {
     requestNotificationPermission();
     setupClassModalControls();
-    setupBackupControls();
     setupExtraTimeModalControls();
 
     const toggleSwitch = document.getElementById("toggle-auto-sync-portal") || document.getElementById("toggle-auto-sync-usac");

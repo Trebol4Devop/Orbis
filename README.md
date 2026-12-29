@@ -18,14 +18,44 @@
 
 ## Características
 
+- **Resumen:** vista inicial accesible desde el logotipo de Orbis con estado de clase activa o próxima, Pomodoro, tareas pendientes y tiempo registrado.
 - **Clases:** tarjetas con cuenta regresiva, estado en vivo, tiempo extra y barra de progreso.
-- **Tareas y analíticas:** lista priorizable con filtros, arrastrar y soltar en el calendario y extracción asistida desde capturas.
+- **Tareas y analíticas:** lista priorizable a ancho completo con filtros de estado, prioridad, materia, hoy y vencidas, arrastrar y soltar en el calendario y extracción asistida desde capturas.
 - **Calendario:** vista mensual de entregas con reorganización directa.
-- **Temporizadores y Pomodoro:** cronómetros por categoría y ciclos de concentración con estadísticas locales.
-- **Notas y transcripción:** captura deduplicada de subtítulos de Google Meet, apuntes manuales, resúmenes con IA e integración opcional con NotebookLM.
+- **Temporizadores y Pomodoro:** cronómetros por categoría con resaltado activo, nombre editable, meta diaria y ciclos de concentración con estadísticas locales.
+- **Notas y transcripción:** captura deduplicada de subtítulos de Google Meet, editor y visor Markdown con copia, descarga `.md` e historial local, resúmenes con IA e integración opcional con NotebookLM.
+- **Apariencia:** selector de tema claro, oscuro o del sistema, cambio de tipografía y fondo de pantalla local con control de atenuación.
 - **Extensión de navegador:** desactiva micrófono y cámara al unirse a Google Meet, sincroniza subtítulos y habilita atajos rápidos.
 
 Orbis opera de forma local, sin base de datos externa ni dependencias de npm.
+
+---
+
+## Capturas
+
+### Resumen
+![Resumen](assets/screenshots/resumen.png)
+
+### Clases
+![Clases](assets/screenshots/clases.png)
+
+### Tareas
+![Tareas](assets/screenshots/tareas.png)
+
+### Calendario
+![Calendario](assets/screenshots/calendario.png)
+
+### Notas y visor Markdown
+![Notas](assets/screenshots/notas.png)
+
+### Pomodoro
+![Pomodoro](assets/screenshots/pomodoro.png)
+
+### Temporizadores
+![Temporizadores](assets/screenshots/temporizadores.png)
+
+### Apariencia
+![Apariencia](assets/screenshots/apariencia.png)
 
 ---
 
@@ -64,11 +94,12 @@ Orbis/
 ├── serve-local.js              Servidor HTTP local en Node.js
 ├── app/                        Módulos ES del cliente
 │   ├── main.js                 Punto de entrada y tema
-│   ├── core/                   Estado, alertas y notificaciones
+│   ├── core/                   Estado, apariencia, alertas, selectores y notificaciones
 │   ├── data/                   Horario de demostración
-│   └── features/               Clases, tareas, Pomodoro, temporizadores y notas
+│   └── features/               Resumen, clases, tareas, Pomodoro, temporizadores y notas
 ├── styles/style.css            Tokens y estilos de interfaz
 ├── assets/icons/               Logotipo SVG, favicons y fuentes de iconos woff2
+├── assets/screenshots/         Capturas actuales de la interfaz
 ├── chrome-extension/           Extensión Manifest v3
 ├── examples/                   Archivos de ejemplo para importación
 ├── scripts/                    Lanzadores, utilidades y verificación
@@ -81,7 +112,8 @@ Orbis/
 
 ## Configuración opcional
 
-- **Datos de ejemplo:** importa [examples/schedule.example.json](examples/schedule.example.json) desde **Editar → Importar**.
+- **Guía integrada:** el botón de ayuda en la barra lateral resume cómo funciona cada sección.
+- **Datos de ejemplo:** consulta la estructura JSON en [examples/schedule.example.json](examples/schedule.example.json).
 - **Puerto y host:** consulta [.env.example](.env.example). El servidor escucha por defecto en `127.0.0.1`.
 - **IA y NotebookLM:** revisa [docs/notebooklm-setup.md](docs/notebooklm-setup.md).
 

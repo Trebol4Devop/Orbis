@@ -3,10 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ececec">
     <title>Orbis</title>
-    <link rel="icon" type="image/svg+xml" href="assets/icons/orbis-logo.svg?v=1">
+    <link rel="icon" type="image/svg+xml" href="assets/icons/orbis-logo.svg?v=2">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon.png?v=2">
-    <link rel="stylesheet" href="styles/style.css?v=8">
+    <link rel="stylesheet" href="styles/style.css?v=32">
     <link rel="stylesheet" type="text/css" href="assets/icons/phosphor/src/regular/style.css">
     <link rel="stylesheet" type="text/css" href="assets/icons/phosphor/src/fill/style.css">
     <link rel="stylesheet" type="text/css" href="assets/icons/phosphor/src/bold/style.css">
@@ -15,21 +16,22 @@
     <div class="app-shell">
         <aside class="app-bar" aria-label="Navegación principal">
             <div class="bar-top">
-                <span class="bar-logo" title="Orbis" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="8"></circle>
-                        <path d="M12 4a8 8 0 0 0 0 16 5 5 0 0 1 0-16Z" fill="currentColor" stroke="none"></path>
-                        <circle cx="17.5" cy="6.5" r="1.4" fill="currentColor" stroke="none"></circle>
+                <button class="bar-logo dock-item active" type="button" data-dock-target="view-resumen" data-label="Resumen" aria-label="Resumen" title="Resumen">
+                    <svg class="bar-logo-svg" viewBox="0 0 128 128" width="44" height="44" aria-hidden="true">
+                        <circle cx="64" cy="64" r="36" fill="none" stroke="currentColor" stroke-width="7"></circle>
+                        <path d="M64 28a36 36 0 0 0 0 72 23 36 0 0 1 0-72Z" fill="currentColor"></path>
+                        <circle class="bar-logo-cut" cx="90" cy="38" r="7"></circle>
+                        <circle cx="90" cy="38" r="4.5" fill="currentColor"></circle>
                     </svg>
-                </span>
+                </button>
 
                 <nav class="bar-pill bar-workspaces" aria-label="Secciones">
-                    <button class="dock-item active" type="button" data-dock-target="view-clases" data-label="Clases" aria-label="Clases" title="Clases"><i class="ph-fill ph-video-camera"></i></button>
-                    <button class="dock-item" type="button" data-dock-target="view-tiempos" data-label="Temporizadores" aria-label="Temporizadores" title="Temporizadores"><i class="ph-fill ph-timer"></i></button>
+                    <button class="dock-item" type="button" data-dock-target="view-clases" data-label="Clases" aria-label="Clases" title="Clases"><i class="ph-fill ph-video-camera"></i></button>
                     <button class="dock-item" type="button" data-dock-target="view-tareas" data-label="Tareas" aria-label="Tareas" title="Tareas"><i class="ph-fill ph-kanban"></i></button>
                     <button class="dock-item" type="button" data-dock-target="view-calendario" data-label="Calendario" aria-label="Calendario" title="Calendario"><i class="ph-fill ph-calendar-blank"></i></button>
-                    <button class="dock-item" type="button" data-dock-target="view-pomodoro" data-label="Pomodoro" aria-label="Pomodoro" title="Pomodoro"><i class="ph-fill ph-hourglass-high"></i></button>
                     <button class="dock-item" type="button" data-dock-target="view-notas" data-label="Notas" aria-label="Notas" title="Notas"><i class="ph-fill ph-notepad"></i></button>
+                    <button class="dock-item" type="button" data-dock-target="view-pomodoro" data-label="Pomodoro" aria-label="Pomodoro" title="Pomodoro"><i class="ph-fill ph-hourglass-high"></i></button>
+                    <button class="dock-item" type="button" data-dock-target="view-tiempos" data-label="Temporizadores" aria-label="Temporizadores" title="Temporizadores"><i class="ph-fill ph-timer"></i></button>
                 </nav>
             </div>
 
@@ -38,14 +40,7 @@
             <div class="bar-bottom">
                 <div class="bar-pill bar-tools">
                     <button class="bar-icon-btn" id="menu-api-btn" type="button" data-label="API" aria-label="API" title="API"><i class="ph-bold ph-key"></i></button>
-                    <div class="menu-dropdown" id="menu-edit-dropdown">
-                        <button class="bar-icon-btn" id="menu-edit-btn" type="button" data-label="Editar" aria-label="Editar" title="Editar" aria-haspopup="true" aria-expanded="false"><i class="ph-bold ph-sliders-horizontal"></i></button>
-                        <div class="menu-dropdown-panel" id="menu-edit-panel" role="menu">
-                            <button id="btn-export-json" class="menu-dropdown-item" type="button"><i class="ph-bold ph-download-simple"></i> Exportar</button>
-                            <button id="btn-import-json" class="menu-dropdown-item" type="button"><i class="ph-bold ph-upload-simple"></i> Importar</button>
-                        </div>
-                    </div>
-                    <input type="file" id="file-import" accept=".json" style="display: none;">
+                    <button class="bar-icon-btn" id="menu-info-btn" type="button" data-label="Ayuda" aria-label="Instrucciones de uso" title="Ayuda"><i class="ph-bold ph-info" aria-hidden="true"></i></button>
                 </div>
 
                 <div class="bar-pill bar-clock">
@@ -53,8 +48,8 @@
                 </div>
 
                 <div class="bar-pill bar-status">
-                    <button id="btn-theme-toggle" class="bar-icon-btn theme-toggle" type="button" data-label="Tema" aria-label="Cambiar tema" title="Cambiar tema">
-                        <i class="ph-bold ph-moon"></i>
+                    <button id="btn-theme-toggle" class="bar-icon-btn theme-toggle" type="button" data-label="Apariencia" aria-label="Apariencia" title="Apariencia">
+                        <i class="ph-bold ph-palette" aria-hidden="true"></i>
                     </button>
                 </div>
             </div>
@@ -63,7 +58,70 @@
         <div class="app-workspace">
             <div class="app-window">
                 <main class="main-content">
-        <section id="view-clases" class="view active">
+        <section id="view-resumen" class="view active">
+            <div class="view-hero">
+                <h2>Resumen</h2>
+                <span id="summary-date" class="summary-date"></span>
+            </div>
+            <div class="summary-layout">
+                <article class="summary-card summary-card-featured">
+                    <div class="summary-featured-main">
+                        <div class="summary-card-label">Clase</div>
+                        <h3 id="summary-class-title" class="summary-class-title">Sin clases pendientes hoy</h3>
+                        <p id="summary-class-meta" class="summary-meta">Cargando horario…</p>
+                    </div>
+                    <div class="summary-featured-side">
+                        <div id="summary-class-timer" class="summary-big-time">00:00</div>
+                        <div id="summary-class-timer-label" class="summary-meta">Hora actual</div>
+                    </div>
+                    <div class="summary-featured-footer">
+                        <div class="summary-progress">
+                            <div id="summary-class-bar" class="summary-progress-bar"></div>
+                        </div>
+                        <button id="summary-class-action" class="btn-action-primary" type="button">Ver clases</button>
+                    </div>
+                </article>
+
+                <div class="summary-grid">
+                    <article class="summary-card">
+                        <div class="summary-card-head">
+                            <h3>Pomodoro</h3>
+                        </div>
+                        <div id="summary-pomo-time" class="summary-metric">25:00</div>
+                        <p id="summary-pomo-mode" class="summary-meta">Listo para trabajar</p>
+                        <div class="summary-progress">
+                            <div id="summary-pomo-bar" class="summary-progress-bar"></div>
+                        </div>
+                        <p id="summary-pomo-worked" class="summary-footnote">Acumulado: 0m</p>
+                        <button class="btn-secondary btn-full summary-card-cta" type="button" data-summary-nav="view-pomodoro">Ir a Pomodoro</button>
+                    </article>
+
+                    <article class="summary-card">
+                        <div class="summary-card-head">
+                            <h3>Tareas pendientes</h3>
+                            <span id="summary-tasks-count" class="summary-count">0</span>
+                        </div>
+                        <ul id="summary-tasks-list" class="summary-task-list"></ul>
+                        <button class="btn-secondary btn-full summary-card-cta" type="button" data-summary-nav="view-tareas">Ir a tareas</button>
+                    </article>
+
+                    <article class="summary-card">
+                        <div class="summary-card-head">
+                            <h3>Apuntes y tiempos</h3>
+                            <button class="btn-ghost" type="button" data-summary-nav="view-tiempos">Tiempos</button>
+                        </div>
+                        <div id="summary-timers-total" class="summary-metric">0m</div>
+                        <p class="summary-meta">Tiempo registrado</p>
+                        <div class="summary-divider"></div>
+                        <p id="summary-notes-status" class="summary-footnote">Sin apuntes guardados</p>
+                        <p id="summary-transcript-status" class="summary-footnote">Sin transcripción activa</p>
+                        <button class="btn-secondary btn-full summary-card-cta" type="button" data-summary-nav="view-notas">Abrir notas</button>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-clases" class="view">
             <div class="view-hero">
                 <h2>Clases</h2>
                 <div class="hero-actions">
@@ -84,9 +142,13 @@
             <div class="tracker-section">
                 <div class="timers">
                     <div class="timer-card" data-type="estudio">
-                        <button class="btn-close-timer" type="button" aria-label="Cerrar"><i class="ph-bold ph-x"></i></button>
+                        <button class="btn-timer-config" type="button" aria-label="Configurar temporizador" title="Editar"><i class="ph-bold ph-pencil-simple" aria-hidden="true"></i></button>
                         <h3>Estudio</h3>
                         <div class="time-display">00:00:00</div>
+                        <div class="timer-goal" hidden>
+                            <div class="timer-goal-bar"><div class="timer-goal-fill"></div></div>
+                            <span class="timer-goal-text"></span>
+                        </div>
                         <div class="controls">
                             <button class="btn-start" type="button" aria-label="Iniciar"><i class="ph-fill ph-play"></i></button>
                             <button class="btn-pause" type="button" aria-label="Pausar"><i class="ph-fill ph-pause"></i></button>
@@ -94,9 +156,13 @@
                         </div>
                     </div>
                     <div class="timer-card" data-type="trabajo">
-                        <button class="btn-close-timer" type="button" aria-label="Cerrar"><i class="ph-bold ph-x"></i></button>
+                        <button class="btn-timer-config" type="button" aria-label="Configurar temporizador" title="Editar"><i class="ph-bold ph-pencil-simple" aria-hidden="true"></i></button>
                         <h3>Trabajo</h3>
                         <div class="time-display">00:00:00</div>
+                        <div class="timer-goal" hidden>
+                            <div class="timer-goal-bar"><div class="timer-goal-fill"></div></div>
+                            <span class="timer-goal-text"></span>
+                        </div>
                         <div class="controls">
                             <button class="btn-start" type="button" aria-label="Iniciar"><i class="ph-fill ph-play"></i></button>
                             <button class="btn-pause" type="button" aria-label="Pausar"><i class="ph-fill ph-pause"></i></button>
@@ -104,9 +170,13 @@
                         </div>
                     </div>
                     <div class="timer-card" data-type="ejercicio">
-                        <button class="btn-close-timer" type="button" aria-label="Cerrar"><i class="ph-bold ph-x"></i></button>
+                        <button class="btn-timer-config" type="button" aria-label="Configurar temporizador" title="Editar"><i class="ph-bold ph-pencil-simple" aria-hidden="true"></i></button>
                         <h3>Ejercicio</h3>
                         <div class="time-display">00:00:00</div>
+                        <div class="timer-goal" hidden>
+                            <div class="timer-goal-bar"><div class="timer-goal-fill"></div></div>
+                            <span class="timer-goal-text"></span>
+                        </div>
                         <div class="controls">
                             <button class="btn-start" type="button" aria-label="Iniciar"><i class="ph-fill ph-play"></i></button>
                             <button class="btn-pause" type="button" aria-label="Pausar"><i class="ph-fill ph-pause"></i></button>
@@ -114,9 +184,13 @@
                         </div>
                     </div>
                     <div class="timer-card" data-type="ocio">
-                        <button class="btn-close-timer" type="button" aria-label="Cerrar"><i class="ph-bold ph-x"></i></button>
+                        <button class="btn-timer-config" type="button" aria-label="Configurar temporizador" title="Editar"><i class="ph-bold ph-pencil-simple" aria-hidden="true"></i></button>
                         <h3>Ocio</h3>
                         <div class="time-display">00:00:00</div>
+                        <div class="timer-goal" hidden>
+                            <div class="timer-goal-bar"><div class="timer-goal-fill"></div></div>
+                            <span class="timer-goal-text"></span>
+                        </div>
                         <div class="controls">
                             <button class="btn-start" type="button" aria-label="Iniciar"><i class="ph-fill ph-play"></i></button>
                             <button class="btn-pause" type="button" aria-label="Pausar"><i class="ph-fill ph-pause"></i></button>
@@ -135,31 +209,33 @@
             <div class="todo-section">
                 <div class="todo-creation-dock">
                     <div class="input-wrapper">
-                        <i class="ph-bold ph-plus-circle"></i>
-                        <input type="text" id="new-todo" placeholder="Nueva tarea...">
+                        <i class="ph-bold ph-plus-circle" aria-hidden="true"></i>
+                        <input type="text" id="new-todo" placeholder="Nueva tarea…" aria-label="Nueva tarea" autocomplete="off">
                     </div>
-                    <button id="btn-upload-screenshot" class="icon-action-btn" type="button"><i class="ph-bold ph-scan"></i> Desde captura</button>
-                    <button id="add-todo-btn" class="btn-action-primary" type="button"><i class="ph-bold ph-plus"></i> Añadir</button>
+                    <button id="btn-upload-screenshot" class="icon-action-btn" type="button"><i class="ph-bold ph-scan" aria-hidden="true"></i> Desde captura</button>
+                    <button id="add-todo-btn" class="btn-action-primary" type="button"><i class="ph-bold ph-plus" aria-hidden="true"></i> Añadir</button>
                 </div>
                 <input type="file" id="screenshot-input" accept="image/*" style="display: none;">
                 <div class="filters-container sleek-filters">
                     <div class="search-bar">
-                        <i class="ph-bold ph-magnifying-glass"></i>
-                        <input type="text" id="search-input" placeholder="Buscar...">
+                        <i class="ph-bold ph-magnifying-glass" aria-hidden="true"></i>
+                        <input type="text" id="search-input" placeholder="Buscar…" aria-label="Buscar tareas" autocomplete="off">
                     </div>
                     <div class="dropdown-group">
-                        <select id="filter-status" class="sleek-select">
+                        <select id="filter-status" class="sleek-select" aria-label="Filtrar por estado">
                             <option value="">Todos</option>
                             <option value="pending">Pendientes</option>
+                            <option value="today">Hoy</option>
+                            <option value="overdue">Vencidas</option>
                             <option value="completed">Completadas</option>
                         </select>
-                        <select id="filter-priority" class="sleek-select">
+                        <select id="filter-priority" class="sleek-select" aria-label="Filtrar por prioridad">
                             <option value="">Prioridad</option>
                             <option value="alta">Alta</option>
                             <option value="media">Media</option>
                             <option value="normal">Normal</option>
                         </select>
-                        <select id="filter-subject" class="sleek-select">
+                        <select id="filter-subject" class="sleek-select" aria-label="Filtrar por materia">
                             <option value="">Materia</option>
                         </select>
                     </div>
@@ -172,9 +248,9 @@
             <div class="view-hero calendar-hero">
                 <h2>Calendario</h2>
                 <div class="calendar-header">
-                    <button id="btn-prev-month" class="btn-calendar-nav" type="button" aria-label="Mes anterior"><i class="ph-bold ph-caret-left"></i></button>
-                    <h3 id="calendar-month-year">...</h3>
-                    <button id="btn-next-month" class="btn-calendar-nav" type="button" aria-label="Mes siguiente"><i class="ph-bold ph-caret-right"></i></button>
+                    <button id="btn-prev-month" class="btn-calendar-nav" type="button" aria-label="Mes anterior"><i class="ph-bold ph-caret-left" aria-hidden="true"></i></button>
+                    <h3 id="calendar-month-year">…</h3>
+                    <button id="btn-next-month" class="btn-calendar-nav" type="button" aria-label="Mes siguiente"><i class="ph-bold ph-caret-right" aria-hidden="true"></i></button>
                 </div>
             </div>
             <div class="calendar-container">
@@ -185,7 +261,7 @@
                     <div class="weekday">Mié</div>
                     <div class="weekday">Jue</div>
                     <div class="weekday">Vie</div>
-                    <div class="weekday">Sab</div>
+                    <div class="weekday">Sáb</div>
                 </div>
                 <div id="calendar-grid" class="calendar-grid"></div>
             </div>
@@ -199,7 +275,7 @@
                 <div class="pomodoro-container">
                     <div class="pomodoro-display">
                         <div class="pomodoro-timer">
-                            <h1 id="pomodoro-time">25:00</h1>
+                            <div id="pomodoro-time" class="pomodoro-time-value">25:00</div>
                             <p id="pomodoro-status">Tiempo de trabajo</p>
                         </div>
                         <div class="pomodoro-progress">
@@ -214,12 +290,12 @@
                     </div>
                     <div class="pomodoro-settings">
                         <label class="pill-group">
-                            <span>Trabajo (min)</span>
-                            <input type="number" id="pomodoro-work-time" value="25" min="1">
+                            <span>Trabajo · min</span>
+                            <input type="number" id="pomodoro-work-time" value="25" min="1" aria-label="Minutos de trabajo">
                         </label>
                         <label class="pill-group">
-                            <span>Descanso (min)</span>
-                            <input type="number" id="pomodoro-break-time" value="5" min="1">
+                            <span>Descanso · min</span>
+                            <input type="number" id="pomodoro-break-time" value="5" min="1" aria-label="Minutos de descanso">
                         </label>
                     </div>
                 </div>
@@ -254,10 +330,10 @@
             <div class="view-hero">
                 <h2>Notas</h2>
                 <div class="hero-actions">
-                    <button id="notes-auto-status" class="auto-status-pill" type="button" title="Configurar NotebookLM y API">
-                        <i class="ph-bold ph-notebook"></i>
-                        <span id="notes-auto-status-text">Auto-resumen</span>
-                    </button>
+                    <div id="notes-auto-status" class="auto-status-pill" aria-live="polite">
+                        <i class="ph-bold ph-notebook" aria-hidden="true"></i>
+                        <span id="notes-auto-status-text">Sin conectar</span>
+                    </div>
                 </div>
             </div>
 
@@ -267,16 +343,27 @@
                         <h3><i class="ph-fill ph-waveform"></i> Transcripción</h3>
                         <button id="btn-clear-transcript" class="btn-icon-ghost" type="button" title="Borrar transcripción" aria-label="Borrar transcripción"><i class="ph-bold ph-trash"></i></button>
                     </div>
-                    <div id="live-transcript" class="transcript-box">
-                        <p class="waiting-text">Esperando llamada en Google Meet...</p>
+                    <div id="live-transcript" class="transcript-box" aria-live="polite">
+                        <p class="waiting-text">Esperando llamada en Google Meet…</p>
                     </div>
                 </div>
                 <div class="manual-notes-panel">
                     <div class="panel-header">
-                        <h3><i class="ph-fill ph-pencil-simple"></i> Apuntes</h3>
-                        <button id="btn-clear-notes" class="btn-icon-ghost" type="button" title="Borrar apuntes" aria-label="Borrar apuntes"><i class="ph-bold ph-trash"></i></button>
+                        <h3><i class="ph-fill ph-pencil-simple" aria-hidden="true"></i> Apuntes</h3>
+                        <div class="notes-header-actions">
+                            <div class="notes-mode-toggle" role="tablist" aria-label="Modo de apuntes">
+                                <button id="btn-notes-edit" class="notes-mode-btn active" type="button" role="tab" aria-selected="true" aria-label="Editar" title="Editar"><i class="ph-bold ph-pencil-simple" aria-hidden="true"></i></button>
+                                <button id="btn-notes-preview" class="notes-mode-btn" type="button" role="tab" aria-selected="false" aria-label="Vista previa" title="Vista previa"><i class="ph-bold ph-eye" aria-hidden="true"></i></button>
+                            </div>
+                            <button id="btn-copy-notes" class="btn-icon-ghost" type="button" title="Copiar" aria-label="Copiar apuntes"><i class="ph-bold ph-copy" aria-hidden="true"></i></button>
+                            <button id="btn-download-notes" class="btn-icon-ghost" type="button" title="Descargar Markdown" aria-label="Descargar apuntes en Markdown"><i class="ph-bold ph-download-simple" aria-hidden="true"></i></button>
+                            <button id="btn-save-note-history" class="btn-icon-ghost" type="button" title="Guardar en historial" aria-label="Guardar en historial"><i class="ph-bold ph-floppy-disk" aria-hidden="true"></i></button>
+                            <button id="btn-notes-history" class="btn-icon-ghost" type="button" title="Historial" aria-label="Abrir historial de apuntes"><i class="ph-bold ph-clock-counter-clockwise" aria-hidden="true"></i></button>
+                            <button id="btn-clear-notes" class="btn-icon-ghost" type="button" title="Borrar apuntes" aria-label="Borrar apuntes"><i class="ph-bold ph-trash" aria-hidden="true"></i></button>
+                        </div>
                     </div>
-                    <textarea id="class-notes" placeholder="Escribe tus apuntes..."></textarea>
+                    <textarea id="class-notes" placeholder="Escribe tus apuntes en Markdown…" aria-label="Apuntes de clase"></textarea>
+                    <div id="class-notes-preview" class="notes-preview" hidden></div>
                 </div>
             </div>
         </section>
@@ -285,11 +372,10 @@
         </div>
     </div>
 
-    <div id="analytics-modal" class="modal">
+    <div id="analytics-modal" class="modal" data-drawer="right">
         <div class="modal-content analytics-content">
             <div class="modal-header-flex">
                 <h3>Analíticas</h3>
-                <button id="btn-close-analytics" class="btn-close-modal" type="button" aria-label="Cerrar"><i class="ph-bold ph-x"></i></button>
             </div>
 
             <div class="stat-grid">
@@ -344,32 +430,35 @@
         </div>
     </div>
 
-    <div id="class-modal" class="modal">
+    <div id="class-modal" class="modal" data-drawer="right">
         <div class="modal-content modal-lg">
             <div class="modal-header-flex">
                 <h3 id="modal-title">Clase</h3>
-                <button id="btn-close-class" class="btn-close-modal" type="button" aria-label="Cerrar"><i class="ph-bold ph-x"></i></button>
             </div>
             <div class="form-grid">
                 <div class="input-group full-width">
                     <label for="inp-name">Nombre</label>
-                    <input type="text" id="inp-name" placeholder="Nombre de la clase">
+                    <input type="text" id="inp-name" placeholder="Nombre de la clase" autocomplete="off">
                 </div>
                 <div class="input-group">
                     <label for="inp-platform">Plataforma</label>
-                    <input type="text" id="inp-platform" placeholder="Google Meet">
+                    <input type="text" id="inp-platform" placeholder="Google Meet" autocomplete="off">
                 </div>
                 <div class="input-group">
                     <label for="inp-url">URL</label>
-                    <input type="text" id="inp-url" placeholder="https://...">
+                    <input type="url" id="inp-url" placeholder="https://…" autocomplete="off" spellcheck="false">
                 </div>
-                <div class="input-group">
-                    <label for="inp-start">Inicio</label>
-                    <input type="time" id="inp-start" required>
-                </div>
-                <div class="input-group">
-                    <label for="inp-end">Fin</label>
-                    <input type="time" id="inp-end" required>
+                <div class="input-group full-width">
+                    <div class="time-range-row">
+                        <div class="input-group time-field">
+                            <label for="inp-start">Inicio</label>
+                            <input type="time" id="inp-start" required>
+                        </div>
+                        <div class="input-group time-field">
+                            <label for="inp-end">Fin</label>
+                            <input type="time" id="inp-end" required>
+                        </div>
+                    </div>
                 </div>
                 <div class="input-group full-width">
                     <label>Días</label>
@@ -391,11 +480,10 @@
         </div>
     </div>
 
-    <div id="custom-alert-modal" class="modal">
+    <div id="custom-alert-modal" class="modal" data-drawer="bottom">
         <div class="modal-content modal-sm">
             <div class="modal-header-flex">
                 <h3>Aviso</h3>
-                <button id="btn-close-alert" class="btn-close-modal" type="button" aria-label="Cerrar"><i class="ph-bold ph-x"></i></button>
             </div>
             <p id="custom-alert-text" class="modal-body-text"></p>
             <div class="modal-footer">
@@ -404,11 +492,10 @@
         </div>
     </div>
 
-    <div id="api-config-modal" class="modal">
+    <div id="api-config-modal" class="modal" data-drawer="left">
         <div class="modal-content modal-md">
             <div class="modal-header-flex">
                 <h3>API</h3>
-                <button id="btn-close-api" class="btn-close-modal" type="button" aria-label="Cerrar"><i class="ph-bold ph-x"></i></button>
             </div>
 
             <div class="input-group full-width">
@@ -433,27 +520,7 @@
                     <button id="btn-notebooklm-connect" class="btn-secondary" type="button"><i class="ph-bold ph-google-logo"></i> Conectar</button>
                     <button id="btn-notebooklm-disconnect" class="btn-ghost-danger" type="button" style="display: none;">Desconectar</button>
                 </div>
-                <details id="notebooklm-config-details" class="notebooklm-details">
-                    <summary>Credenciales</summary>
-                    <div class="form-grid">
-                        <div class="input-group full-width">
-                            <label for="notebooklm-project-id">Project ID</label>
-                            <input type="text" id="notebooklm-project-id" placeholder="mi-proyecto-gcp" class="input-mono" autocomplete="off">
-                        </div>
-                        <div class="input-group">
-                            <label for="notebooklm-client-id">Client ID</label>
-                            <input type="text" id="notebooklm-client-id" placeholder="...apps.googleusercontent.com" class="input-mono" autocomplete="off">
-                        </div>
-                        <div class="input-group">
-                            <label for="notebooklm-client-secret">Client Secret</label>
-                            <input type="password" id="notebooklm-client-secret" placeholder="GOCSPX-..." class="input-mono" autocomplete="off">
-                        </div>
-                    </div>
-                    <div class="notebooklm-redirect-row">
-                        <span>Redirect</span>
-                        <code id="notebooklm-redirect-uri">http://localhost:5500/api/notebooklm/callback</code>
-                    </div>
-                </details>
+                <p id="notebooklm-env-hint" class="modal-subtitle" style="margin: 0.65rem 0 0;">Configura las credenciales OAuth en <code>.env</code>.</p>
             </div>
 
             <div class="modal-footer modal-footer-between">
@@ -466,11 +533,10 @@
         </div>
     </div>
 
-    <div id="custom-confirm-modal" class="modal">
+    <div id="custom-confirm-modal" class="modal" data-drawer="bottom">
         <div class="modal-content modal-sm">
             <div class="modal-header-flex">
                 <h3>Confirmar</h3>
-                <button id="btn-close-confirm" class="btn-close-modal" type="button" aria-label="Cerrar"><i class="ph-bold ph-x"></i></button>
             </div>
             <p id="custom-confirm-text" class="modal-body-text"></p>
             <div class="modal-footer">
@@ -480,16 +546,15 @@
         </div>
     </div>
 
-    <div id="custom-prompt-modal" class="modal">
+    <div id="custom-prompt-modal" class="modal" data-drawer="right-center">
         <div class="modal-content modal-sm">
             <div class="modal-header-flex">
                 <h3 id="custom-prompt-title">Editar</h3>
-                <button id="btn-close-prompt" class="btn-close-modal" type="button" aria-label="Cerrar"><i class="ph-bold ph-x"></i></button>
             </div>
             <p id="custom-prompt-text" class="modal-body-text"></p>
             <div class="input-group full-width" style="margin-bottom: 14px;">
-                <input id="custom-prompt-input" type="text">
-                <select id="custom-prompt-select" style="display: none;"></select>
+                <input id="custom-prompt-input" type="text" aria-label="Valor" autocomplete="off">
+                <select id="custom-prompt-select" aria-label="Seleccionar opción" style="display: none;"></select>
             </div>
             <div class="modal-footer">
                 <button id="btn-prompt-cancel" class="btn-cancel" type="button">Cancelar</button>
@@ -498,11 +563,10 @@
         </div>
     </div>
 
-    <div id="focus-mode-modal" class="modal">
+    <div id="focus-mode-modal" class="modal" data-drawer="right">
         <div class="modal-content modal-lg">
             <div class="modal-header-flex">
                 <h3>Tarea</h3>
-                <button id="btn-close-focus" class="btn-close-modal" type="button" aria-label="Cerrar"><i class="ph-bold ph-x"></i></button>
             </div>
             <div id="focus-task-content" class="focus-task-card"></div>
             <div class="modal-footer">
@@ -511,11 +575,10 @@
         </div>
     </div>
 
-    <div id="ocr-preview-modal" class="modal">
+    <div id="ocr-preview-modal" class="modal" data-drawer="right">
         <div class="modal-content modal-md">
             <div class="modal-header-flex">
                 <h3>Nueva tarea</h3>
-                <button id="btn-close-ocr" class="btn-close-modal" type="button" aria-label="Cerrar"><i class="ph-bold ph-x"></i></button>
             </div>
             <div class="form-grid">
                 <div class="input-group full-width">
@@ -554,11 +617,10 @@
         </div>
     </div>
 
-    <div id="extra-time-modal" class="modal">
+    <div id="extra-time-modal" class="modal" data-drawer="right-center">
         <div class="modal-content modal-sm">
             <div class="modal-header-flex">
                 <h3>Tiempo extra</h3>
-                <button id="btn-close-extra-modal" class="btn-close-modal" type="button" aria-label="Cerrar"><i class="ph-bold ph-x"></i></button>
             </div>
             <p id="extra-time-desc" class="modal-subtitle"></p>
 
@@ -570,7 +632,7 @@
             </div>
 
             <div class="input-group full-width">
-                <label for="inp-custom-extra">Personalizado (min)</label>
+                <label for="inp-custom-extra">Personalizado · min</label>
                 <div class="inline-input-row">
                     <input type="number" id="inp-custom-extra" placeholder="25" min="1" max="300">
                     <button id="btn-add-custom-extra" class="btn-save" type="button">Añadir</button>
@@ -584,6 +646,159 @@
                 <div class="modal-footer-group" style="margin-left: auto;">
                     <button id="btn-done-extra" class="btn-cancel" type="button">Cerrar</button>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="notes-history-modal" class="modal" data-drawer="right">
+        <div class="modal-content modal-md">
+            <ul id="notes-history-list" class="notes-history-list"></ul>
+            <div class="modal-footer">
+                <button id="btn-done-notes-history" class="btn-cancel" type="button">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="timer-config-modal" class="modal" data-drawer="right-center">
+        <div class="modal-content modal-sm">
+            <div class="form-grid">
+                <div class="input-group full-width">
+                    <label for="timer-config-label">Nombre</label>
+                    <input type="text" id="timer-config-label" maxlength="32" autocomplete="off">
+                </div>
+                <div class="input-group full-width">
+                    <label for="timer-config-goal">Meta diaria · min</label>
+                    <input type="number" id="timer-config-goal" min="0" max="1440" placeholder="0">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="btn-timer-config-cancel" class="btn-cancel" type="button">Cancelar</button>
+                <button id="btn-timer-config-save" class="btn-save" type="button">Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="appearance-modal" class="modal" data-drawer="left">
+        <div class="modal-content modal-sm appearance-content">
+            <div class="appearance-section">
+                <span class="appearance-label">Tema</span>
+                <div class="appearance-segment" role="group" aria-label="Tema">
+                    <button class="appearance-segment-btn" type="button" data-theme-option="light" aria-pressed="false">Claro</button>
+                    <button class="appearance-segment-btn" type="button" data-theme-option="dark" aria-pressed="false">Oscuro</button>
+                    <button class="appearance-segment-btn" type="button" data-theme-option="system" aria-pressed="false">Sistema</button>
+                </div>
+            </div>
+
+            <div class="appearance-section">
+                <label class="appearance-label" for="appearance-font-select">Tipografía</label>
+                <select id="appearance-font-select" aria-label="Tipografía">
+                    <option value="sans">Google Sans</option>
+                    <option value="jakarta">Plus Jakarta Sans</option>
+                    <option value="dmsans">DM Sans</option>
+                    <option value="manrope">Manrope</option>
+                    <option value="outfit">Outfit</option>
+                    <option value="space">Space Grotesk</option>
+                    <option value="poppins">Poppins</option>
+                    <option value="rubik">Rubik</option>
+                    <option value="bricolage">Bricolage Grotesque</option>
+                </select>
+            </div>
+
+            <div class="appearance-section">
+                <span class="appearance-label">Fondo de pantalla</span>
+                <div id="appearance-wallpaper-preview" class="appearance-wallpaper-preview">
+                    <i class="ph-bold ph-image" aria-hidden="true"></i>
+                </div>
+                <div class="appearance-wallpaper-actions">
+                    <button id="btn-wallpaper-pick" class="btn-secondary" type="button"><i class="ph-bold ph-upload-simple" aria-hidden="true"></i> Elegir</button>
+                    <button id="btn-wallpaper-clear" class="btn-ghost-danger" type="button" hidden>Quitar</button>
+                    <input type="file" id="appearance-wallpaper-input" accept="image/*" hidden>
+                </div>
+                <div id="appearance-dim-row" class="appearance-dim-row" hidden>
+                    <div class="appearance-dim-head">
+                        <label for="appearance-wallpaper-dim">Atenuación</label>
+                        <span id="appearance-dim-value">45%</span>
+                    </div>
+                    <input type="range" id="appearance-wallpaper-dim" min="0" max="90" value="45">
+                </div>
+                <p id="appearance-feedback" class="appearance-feedback" hidden></p>
+            </div>
+
+            <div class="modal-footer">
+                <button id="btn-appearance-close" class="btn-cancel" type="button">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="info-modal" class="modal" data-drawer="left">
+        <div class="modal-content modal-md info-content">
+            <div class="info-list">
+                <div class="info-item">
+                    <i class="ph-bold ph-compass" aria-hidden="true"></i>
+                    <div>
+                        <strong>Resumen</strong>
+                        <p>Pulsa el logotipo de Orbis en la parte superior para ver la clase activa o próxima, Pomodoro, tareas pendientes y tiempo registrado.</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="ph-fill ph-video-camera" aria-hidden="true"></i>
+                    <div>
+                        <strong>Clases</strong>
+                        <p>Crea, edita o elimina clases con horario y días. Añade tiempo extra desde cada tarjeta y usa el interruptor superior para sincronizar tareas desde el portal.</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="ph-fill ph-kanban" aria-hidden="true"></i>
+                    <div>
+                        <strong>Tareas</strong>
+                        <p>Añade tareas manualmente o desde capturas. Filtra por estado (Hoy, Vencidas, Pendientes o Completadas), prioridad o materia. Pulsa cualquier tarjeta para editar todos sus campos o arrástrala al calendario.</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="ph-fill ph-calendar-blank" aria-hidden="true"></i>
+                    <div>
+                        <strong>Calendario</strong>
+                        <p>Consulta las entregas del mes y arrastra tareas entre días. En móvil se muestran barras de color según prioridad.</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="ph-fill ph-notepad" aria-hidden="true"></i>
+                    <div>
+                        <strong>Notas</strong>
+                        <p>Recibe transcripciones de Google Meet y escribe o lee apuntes en Markdown. Los botones de solo icono permiten alternar edición y vista previa, copiar, descargar .md, guardar o abrir el historial y borrar.</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="ph-fill ph-hourglass-high" aria-hidden="true"></i>
+                    <div>
+                        <strong>Pomodoro</strong>
+                        <p>Ajusta los minutos de trabajo y descanso. Al completar un bloque, pulsa Aceptar para registrar el tiempo y continuar.</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="ph-fill ph-timer" aria-hidden="true"></i>
+                    <div>
+                        <strong>Temporizadores</strong>
+                        <p>Pulsa una tarjeta para expandirla y Escape o clic fuera para volver. El icono de lápiz permite renombrar la categoría o fijar una meta diaria.</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="ph-bold ph-key" aria-hidden="true"></i>
+                    <div>
+                        <strong>API y NotebookLM</strong>
+                        <p>Guarda tu API Key de IA (AIza, AQ., gsk_ o sk-or-) en el botón de llave; permanece en el navegador. Las credenciales OAuth de NotebookLM se configuran en el archivo .env local.</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="ph-bold ph-palette" aria-hidden="true"></i>
+                    <div>
+                        <strong>Apariencia</strong>
+                        <p>Desde el icono de paleta puedes elegir tema claro, oscuro o del sistema, cambiar la tipografía y cargar un fondo de pantalla local con control de atenuación.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="btn-info-close" class="btn-cancel" type="button">Cerrar</button>
             </div>
         </div>
     </div>
@@ -631,6 +846,6 @@
             }
         }
     </script>
-    <script type="module" src="app/main.js"></script>
+    <script type="module" src="app/main.js?v=9"></script>
 </body>
 </html>

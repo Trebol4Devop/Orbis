@@ -10,10 +10,10 @@ Este documento establece los parámetros visuales, escalas, componentes y reglas
 
 ## Principios
 
-1. **Superficies opacas:** la jerarquía se construye con escalones de luminancia y bordes sutiles, sin depender de transparencias ni desenfoques.
-2. **Legibilidad mínima:** ningún texto de la interfaz utiliza un tamaño inferior a `12px`; el tamaño base es `14px`.
-3. **Objetivos de interacción:** los botones y controles interactivos estándar mantienen una altura o dimensión mínima de `36px`.
-4. **Sobriedad visual:** se muestran únicamente iconos y textos con función directa.
+1. **Superficies opacas sin bordes:** la jerarquía se construye con escalones de luminancia y sombras suaves, sin transparencias de panel ni bordes visibles.
+2. **Legibilidad mínima:** ningún texto de la interfaz utiliza un tamaño inferior a `12px`; el tamaño base es `112.5%` en escritorio y `106.25%` en móvil (`<= 640px`).
+3. **Objetivos de interacción:** los botones y controles interactivos estándar mantienen una altura o dimensión mínima de `42px`.
+4. **Sobriedad visual:** se muestran únicamente iconos y textos con función directa, priorizando botones de solo icono en herramientas secundarias.
 5. **Consistencia:** el dashboard web y el popup de la extensión comparten paleta, tipografía y radios.
 
 ---
@@ -30,6 +30,7 @@ Este documento establece los parámetros visuales, escalas, componentes y reglas
 | `--card-bg` | `#191919` | Tarjetas y paneles |
 | `--soft-surface` | `#1f1f1f` | Campos y controles suaves |
 | `--hover-surface` | `#262626` | Estado hover |
+| `--input-bg` | `#121212` | Campos de entrada y bloques internos en modales |
 | `--text-primary` | `#e6e6e6` | Texto principal |
 | `--text-secondary` | `#ababab` | Texto secundario |
 | `--accent-blue` | `#e2e2e2` | Acento principal neutro |
@@ -49,11 +50,12 @@ Este documento establece los parámetros visuales, escalas, componentes y reglas
 | `--card-bg` | `#ffffff` | Tarjetas y paneles |
 | `--soft-surface` | `#e8e8e8` | Campos y controles suaves |
 | `--hover-surface` | `#dedede` | Estado hover |
+| `--input-bg` | `#ebebeb` | Campos de entrada y bloques internos en modales |
 | `--text-primary` | `#1a1a1a` | Texto principal |
 | `--text-secondary` | `#5c5c5c` | Texto secundario |
-| `--accent-green` | `#3c7a52` | Éxito y estado conectado |
-| `--accent-orange` | `#c47d24` | Advertencia y prioridad media |
-| `--accent-red` | `#b54d48` | Error, eliminación y prioridad alta |
+| `--accent-green` | `#2a623f` | Éxito y estado conectado |
+| `--accent-orange` | `#945b0e` | Advertencia y prioridad media |
+| `--accent-red` | `#9f3935` | Error, eliminación y prioridad alta |
 
 ---
 
@@ -66,12 +68,12 @@ Este documento establece los parámetros visuales, escalas, componentes y reglas
 
 | Token | Valor | Uso |
 |---|---|---|
-| `--fs-xs` | `0.75rem` | Etiquetas breves, badges y tooltips |
-| `--fs-sm` | `0.8125rem` | Metadatos y texto secundario |
-| `--fs-base` | `0.875rem` | Texto general, botones y campos |
-| `--fs-md` | `0.95rem` | Títulos de elementos y controles destacados |
-| `--fs-lg` | `1.125rem` | Títulos de tarjetas y paneles |
-| `--fs-xl` | `1.55rem` | Encabezado principal de vista |
+| `--fs-xs` | `0.8125rem` | Etiquetas breves, badges y tooltips |
+| `--fs-sm` | `0.875rem` | Metadatos y texto secundario |
+| `--fs-base` | `0.95rem` | Texto general, botones y campos |
+| `--fs-md` | `1.05rem` | Títulos de elementos y controles destacados |
+| `--fs-lg` | `1.25rem` | Títulos de tarjetas y paneles |
+| `--fs-xl` | `2rem` | Encabezado principal de vista |
 
 Los contadores numéricos dinámicos utilizan `font-variant-numeric: tabular-nums`.
 
@@ -95,17 +97,21 @@ Los contadores numéricos dinámicos utilizan `font-variant-numeric: tabular-num
 - `--radius-xl`: `20px`
 - `--radius-pill`: `999px`
 
-### Controles y estructura
-- `--control-sm`: `36px`
-- `--control-md`: `40px`
-- `--control-lg`: `46px`
-- Ancho de barra lateral en escritorio: `66px`
+### Controles, estructura y movimiento
+- `--control-sm`: `42px`
+- `--control-md`: `46px`
+- `--control-lg`: `52px`
+- Ancho de barra lateral en escritorio: `76px`
+- Escala raíz: `html { font-size: 112.5% }` en escritorio y `106.25%` en `<= 640px`
+- Curva de entrada en paneles deslizantes: `--ease-enter: cubic-bezier(0.05, 0.7, 0.1, 1)` (`--dur-enter: 340ms`)
+- Curva de salida en paneles deslizantes: `--ease-exit: cubic-bezier(0.3, 0, 0.8, 0.15)` (`--dur-exit: 220ms`)
+- Curva estándar de opacidad: `--ease-standard: cubic-bezier(0.2, 0, 0, 1)`
 
 ---
 
 ## Identidad gráfica
 
-El logotipo oficial se encuentra en `assets/icons/orbis-logo.svg`. Los favicons e iconos de extensión residen en `assets/icons/` y `chrome-extension/icons/`.
+El logotipo oficial se encuentra en `assets/icons/orbis-logo.svg` sin trazo exterior. En la barra lateral se integra como SVG adaptable mediante `currentColor` y `--bar-logo-bg` para invertir limpiamente entre estado activo, inactivo, modo claro y modo oscuro. Los favicons e iconos de extensión residen en `assets/icons/` y `chrome-extension/icons/`.
 
 ## Redacción de interfaz
 

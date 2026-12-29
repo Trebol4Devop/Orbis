@@ -1,35 +1,16 @@
-function initMenubarDropdowns() {
-    const editDropdown = document.getElementById("menu-edit-dropdown");
-    const editBtn = document.getElementById("menu-edit-btn");
-    const exportBtn = document.getElementById("btn-export-json");
-    const importBtn = document.getElementById("btn-import-json");
+function initInfoModal() {
+    const infoBtn = document.getElementById("menu-info-btn");
+    const infoModal = document.getElementById("info-modal");
+    const closeBtn = document.getElementById("btn-info-close");
 
-    if (!editDropdown || !editBtn) return;
+    if (!infoBtn || !infoModal) return;
 
-    const closeAll = () => {
-        editDropdown.classList.remove("open");
-        editBtn.setAttribute("aria-expanded", "false");
-    };
-
-    editBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        const isOpen = editDropdown.classList.toggle("open");
-        editBtn.setAttribute("aria-expanded", String(isOpen));
+    infoBtn.addEventListener("click", () => {
+        infoModal.classList.add("active");
     });
 
-    exportBtn?.addEventListener("click", closeAll);
-    importBtn?.addEventListener("click", closeAll);
-
-    document.addEventListener("click", (e) => {
-        if (!editDropdown.contains(e.target)) {
-            closeAll();
-        }
-    });
-
-    document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") {
-            closeAll();
-        }
+    closeBtn?.addEventListener("click", () => {
+        infoModal.classList.remove("active");
     });
 }
 
@@ -57,5 +38,5 @@ export function initNavigation() {
         });
     });
 
-    initMenubarDropdowns();
+    initInfoModal();
 }
