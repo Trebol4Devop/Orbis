@@ -6,6 +6,7 @@ import { initPomodoro } from "./features/pomodoro.js";
 import { initNavigation } from "./features/navigation.js";
 import { initNotes } from "./features/notes.js";
 import { initSummary } from "./features/summary.js";
+import { initCustomSelects } from "./core/custom-select.js";
 
 const THEME_KEY = "devScheduleTheme";
 
@@ -94,6 +95,7 @@ function bootstrap() {
         initNavigation,
         initNotes,
         initSummary,
+        initCustomSelects,
         initGlobalShortcuts
     ];
 

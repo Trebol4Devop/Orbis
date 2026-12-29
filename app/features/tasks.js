@@ -766,12 +766,36 @@ function openFocusMode(taskId) {
     });
 
     document.getElementById("focus-change-subject")?.addEventListener("click", () => {
-        customPrompt("Escribe la materia:", task.subject || "", { title: "Editar materia" }, (newSubject) => {
-            if (typeof newSubject === "string") {
-                task.subject = newSubject.trim();
-                refreshTaskViews();
+        const classNames = [...new Set(
+            (state.classes || [])
+                .filter((cls) => cls.id !== 0 && cls.name && cls.name.trim())
+                .map((cls) => cls.name.trim())
+        )];
+
+        if (task.subject && task.subject.trim() && !classNames.includes(task.subject.trim())) {
+            classNames.unshift(task.subject.trim());
+        }
+
+        const choices = [
+            { value: "", label: "Sin materia" },
+            ...classNames.map((name) => ({ value: name, label: name }))
+        ];
+
+        customPrompt(
+            "Selecciona la materia:",
+            task.subject || "",
+            {
+                title: "Cambiar materia",
+                type: "select",
+                choices
+            },
+            (newSubject) => {
+                if (typeof newSubject === "string") {
+                    task.subject = newSubject.trim();
+                    refreshTaskViews();
+                }
             }
-        });
+        );
     });
 
     document.getElementById("focus-change-desc")?.addEventListener("click", () => {

@@ -189,43 +189,51 @@ summary:focus-visible {
 }
 
 .bar-logo {
+    --bar-logo-bg: var(--card-bg);
     position: relative;
     width: 44px;
     height: 44px;
     padding: 0;
     border-radius: 12px;
     border: none;
-    background: transparent;
+    background: var(--bar-logo-bg);
+    color: var(--text-primary);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     flex-shrink: 0;
-    opacity: 0.86;
-    transition: transform 0.16s ease, opacity 0.16s ease;
+    box-shadow: none;
+    transition: background 0.18s ease, color 0.18s ease, transform 0.16s ease;
 }
 
-.bar-logo-img {
+.bar-logo-svg {
     display: block;
     width: 100%;
     height: 100%;
-    border-radius: 12px;
     pointer-events: none;
 }
 
+.bar-logo-cut {
+    fill: var(--bar-logo-bg);
+    transition: fill 0.18s ease;
+}
+
 .bar-logo:hover {
-    background: transparent;
-    opacity: 1;
+    --bar-logo-bg: var(--hover-surface);
+    background: var(--bar-logo-bg);
+    color: var(--text-primary);
     transform: scale(1.04);
 }
 
 .bar-logo.dock-item.active {
+    --bar-logo-bg: var(--accent-blue);
     width: 44px;
     height: 44px;
     border-radius: 12px;
-    background: transparent;
+    background: var(--bar-logo-bg);
+    color: var(--accent-on);
     box-shadow: none;
-    opacity: 1;
 }
 
 .bar-pill {
@@ -1188,6 +1196,181 @@ button:active {
 .input-group select option {
     background: var(--menu-panel-bg);
     color: var(--text-primary);
+}
+
+/* Selector desplegable personalizado */
+.orbis-select {
+    position: relative;
+    display: inline-flex;
+    min-width: 0;
+    width: 100%;
+}
+
+.orbis-select.is-filter {
+    width: auto;
+    min-width: 142px;
+    max-width: 220px;
+}
+
+.orbis-select.is-subject {
+    max-width: 240px;
+}
+
+.orbis-select-native {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.orbis-select-trigger {
+    width: 100%;
+    min-height: var(--control-md);
+    padding: 0 0.9rem 0 1.05rem;
+    border: none;
+    border-radius: var(--radius-md);
+    background: var(--card-bg);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.orbis-select.is-modal .orbis-select-trigger {
+    background: var(--input-bg);
+    font-size: var(--fs-base);
+    box-shadow: none;
+}
+
+.orbis-select-trigger:hover {
+    background: var(--soft-surface);
+}
+
+.orbis-select.is-modal .orbis-select-trigger:hover {
+    background: var(--input-bg-hover);
+}
+
+.orbis-select-trigger.is-open {
+    background: var(--hover-surface);
+}
+
+.orbis-select.is-modal .orbis-select-trigger.is-open {
+    background: var(--input-bg-hover);
+}
+
+.orbis-select-value {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.orbis-select-chevron {
+    flex-shrink: 0;
+    color: var(--text-secondary);
+    transition: transform 240ms var(--ease-enter), color 0.15s ease;
+}
+
+.orbis-select-trigger.is-open .orbis-select-chevron {
+    transform: rotate(180deg);
+    color: var(--text-primary);
+}
+
+.orbis-select-menu {
+    position: fixed;
+    z-index: 4000;
+    padding: 8px;
+    border-radius: 18px;
+    border: none;
+    background: var(--menu-panel-bg);
+    box-shadow: var(--shadow-float);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    max-height: 280px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-10px) scale(0.96);
+    transform-origin: top center;
+    transition: opacity var(--dur-exit) var(--ease-exit), transform var(--dur-exit) var(--ease-exit), visibility var(--dur-exit);
+}
+
+.orbis-select-menu[data-placement="top"] {
+    transform: translateY(10px) scale(0.96);
+    transform-origin: bottom center;
+}
+
+.orbis-select-menu.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+    transition: opacity 280ms var(--ease-enter), transform 280ms var(--ease-enter), visibility 0s;
+}
+
+.orbis-select-option {
+    width: 100%;
+    border: none;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    min-height: 40px;
+    padding: 0.5rem 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.14s ease, color 0.14s ease;
+}
+
+.orbis-select-option:hover,
+.orbis-select-option:focus-visible {
+    background: var(--hover-surface);
+    outline: none;
+}
+
+.orbis-select-option.is-selected {
+    background: var(--accent-blue-soft);
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.orbis-select-option-label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.orbis-select-check {
+    font-size: 0.95rem;
+    opacity: 0;
+    flex-shrink: 0;
+    color: var(--accent-blue);
+}
+
+.orbis-select-option.is-selected .orbis-select-check {
+    opacity: 1;
 }
 
 .todo-list-draggable {
@@ -3245,10 +3428,20 @@ button:active {
     }
 
     .sleek-select,
-    #filter-subject {
+    #filter-subject,
+    .orbis-select.is-filter,
+    .orbis-select.is-subject {
         width: 100%;
         min-width: 0;
         max-width: 100%;
+    }
+
+    .orbis-select.is-subject {
+        grid-column: 1 / -1;
+    }
+
+    .sleek-select,
+    #filter-subject {
         padding: 0 2.2rem 0 0.75rem;
         background-position: right 0.65rem center;
     }
@@ -3301,10 +3494,6 @@ button:active {
     .bar-logo.dock-item.active {
         width: 34px;
         height: 34px;
-        border-radius: 9px;
-    }
-
-    .bar-logo-img {
         border-radius: 9px;
     }
 
