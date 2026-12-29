@@ -1,0 +1,35 @@
+{
+  "name": "orbis",
+  "version": "1.6.0",
+  "description": "Espacio de estudio todo-en-uno para estudiantes: horario de clases, tareas, calendario, Pomodoro, apuntes con transcripción en vivo y extensión para Google Meet.",
+  "license": "MIT",
+  "private": true,
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node serve-local.js",
+    "check:js": "node scripts/verify.js --js",
+    "check:json": "node scripts/verify.js --json",
+    "verify": "node scripts/verify.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/trebol4devop/Orbis.git"
+  },
+  "bugs": {
+    "url": "https://github.com/trebol4devop/Orbis/issues"
+  },
+  "homepage": "https://github.com/trebol4devop/Orbis#readme",
+  "keywords": [
+    "students",
+    "study-dashboard",
+    "pomodoro",
+    "google-meet",
+    "chrome-extension",
+    "notes",
+    "notebooklm",
+    "open-source"
+  ]
+}

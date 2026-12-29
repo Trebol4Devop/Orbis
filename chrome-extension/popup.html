@@ -4,9 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Orbis</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="popup/popup.css">
 </head>
 <body>
@@ -78,16 +75,16 @@
         </div>
 
         <div class="panel">
-            <h3>Credenciales UEDI</h3>
+            <h3>Portal académico</h3>
             <label class="check-row">
                 <input type="checkbox" id="autoLoginUEDI" checked>
-                <span>Autologin UEDI activado</span>
+                <span>Autologin opcional</span>
             </label>
-            <div>
+            <div class="portal-fields">
                 <input type="text" id="uediUsername" placeholder="Usuario">
                 <input type="password" id="uediPassword" placeholder="Contraseña">
-                <button id="saveUEDICredentials" class="full-width">Guardar credenciales</button>
-                <button id="clearUEDICredentials" class="full-width">Limpiar</button>
+                <button id="saveUEDICredentials" class="full-width" type="button">Guardar credenciales</button>
+                <button id="clearUEDICredentials" class="full-width" type="button">Limpiar</button>
             </div>
             <div id="uediStatus"></div>
         </div>
