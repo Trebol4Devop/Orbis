@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify JS, JSON & Server
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Verify JS syntax and JSON files
+        run: npm run verify
+
+      - name: Check blocked private files are not tracked
+        run: |
+          if git ls-files | grep -E '(^|/)(\.env|\.notebooklm-auth\.json|definitions/|backup_.*\.json)$'; then
+            echo "ERROR: Private or local-only file is tracked in Git!"
+            exit 1
+          fi
