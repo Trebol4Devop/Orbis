@@ -991,4 +991,28 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         return true;
     }
 
+    if (message.type === "SYNC_APPEARANCE") {
+        const themeMode = message.themeMode === "light" || message.themeMode === "dark" || message.themeMode === "system"
+            ? message.themeMode
+            : "system";
+        const resolvedTheme = message.resolvedTheme === "light" || message.resolvedTheme === "dark"
+            ? message.resolvedTheme
+            : null;
+        const allowedPalettes = new Set([
+            "neutral", "ocean", "forest", "amber", "lavender", "rose",
+            "nord", "sunset", "matcha", "cyber", "espresso", "sakura",
+            "indigo", "copper", "mint", "crimson", "solar", "graphite"
+        ]);
+        const palette = allowedPalettes.has(message.palette) ? message.palette : "neutral";
+        const customAccent = /^#[0-9a-f]{6}$/i.test(message.customAccent || "")
+            ? message.customAccent.toLowerCase()
+            : "";
+        chrome.storage.local.set({
+            popupThemeMode: themeMode,
+            popupTheme: themeMode === "system" ? (resolvedTheme || null) : themeMode,
+            popupPalette: palette,
+            popupCustomAccent: customAccent
+        });
+    }
+
 });

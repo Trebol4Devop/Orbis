@@ -80,7 +80,7 @@ window.addEventListener("message", (event) => {
             } catch (error) {
                 console.error("[Bridge] Exception en ACK_PENDING_CALL_ENDED:", error);
             }
-        } else if (type === "TRIGGER_AUTO_SCRAPE_USAC" || type === "CLEAR_SCRAPED_CLASSES" || type === "REMOVE_SCRAPED_CLASSES") {
+        } else if (type === "TRIGGER_AUTO_SCRAPE_USAC" || type === "CLEAR_SCRAPED_CLASSES" || type === "REMOVE_SCRAPED_CLASSES" || type === "SYNC_APPEARANCE") {
             try {
                 chrome.runtime.sendMessage(event.data.data);
             } catch (error) {
