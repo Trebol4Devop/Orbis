@@ -87,40 +87,141 @@
         return "Web";
     }
 
+    const MEET_URL_REGEX = /(?:https?:\/\/|\/\/)?meet\.google\.com\/(?:lookup\/)?[a-z0-9][a-z0-9_-]*(?:\?[^\s"'<>(),;\\]*)?/i;
+    const OTHER_MEETING_URL_REGEX = /(?:https?:\/\/|\/\/)?(?:(?:[a-z0-9-]+\.)?zoom\.us\/(?:j|my|s|wc)\/[^\s"'<>(),;\\]+|teams\.microsoft\.com\/l\/meetup-join\/[^\s"'<>(),;\\]+|teams\.microsoft\.com\/[^\s"'<>(),;\\]+)/i;
+
+    function isExcludedPortalUrl(url) {
+        try {
+            const host = new URL(url).hostname.toLowerCase();
+            return host.includes("ingenieria.usac.edu.gt");
+        } catch {
+            return /ingenieria\.usac\.edu\.gt/i.test(url || "");
+        }
+    }
+
     function normalizeUrl(url) {
         if (!url) return "";
-        const trimmed = url.trim();
-        if (/^https?:\/\//i.test(trimmed)) return trimmed;
+        let trimmed = String(url).trim().replace(/&amp;/gi, "&").replace(/[.,;)\]]+$/, "");
+        if (/^\/\//.test(trimmed)) trimmed = `https:${trimmed}`;
+        if (!/^https?:\/\//i.test(trimmed)) {
+            if (/^(?:meet\.google\.com|(?:[a-z0-9-]+\.)?zoom\.us|teams\.microsoft\.com)\//i.test(trimmed)) {
+                trimmed = `https://${trimmed}`;
+            } else {
+                return "";
+            }
+        }
+        try {
+            const parsed = new URL(trimmed);
+            if (!/^https?:$/i.test(parsed.protocol)) return "";
+            if (isExcludedPortalUrl(parsed.toString())) return "";
+            return parsed.toString();
+        } catch {
+            return "";
+        }
+    }
+
+    function isValidMeetUrl(url) {
+        if (!url) return false;
+        try {
+            const u = new URL(url);
+            return u.hostname.toLowerCase() === "meet.google.com" && u.pathname.replace(/\/+$/, "").length > 1;
+        } catch {
+            return false;
+        }
+    }
+
+    function isValidMeetingUrl(url) {
+        if (!url || isExcludedPortalUrl(url)) return false;
+        try {
+            const u = new URL(url);
+            const host = u.hostname.toLowerCase();
+            const path = u.pathname.replace(/\/+$/, "");
+            if (host === "meet.google.com") return path.length > 1;
+            if (host === "zoom.us" || host.endsWith(".zoom.us")) return path.length > 1;
+            if (host === "teams.microsoft.com" || host.endsWith(".teams.microsoft.com")) return path.length > 1;
+            return false;
+        } catch {
+            return false;
+        }
+    }
+
+    function decodeCandidate(raw) {
+        let decoded = String(raw || "");
+        for (let i = 0; i < 2; i += 1) {
+            if (!/%[0-9a-f]{2}/i.test(decoded)) break;
+            try {
+                const next = decodeURIComponent(decoded);
+                if (next === decoded) break;
+                decoded = next;
+            } catch {
+                break;
+            }
+        }
+        return decoded;
+    }
+
+    function findUrlByRegex(raw, regex, validator) {
+        if (!raw) return "";
+        const source = String(raw);
+        const candidates = [source];
+        const decoded = decodeCandidate(source);
+        if (decoded !== source) candidates.push(decoded);
+
+        for (const candidate of candidates) {
+            const match = candidate.match(regex);
+            if (!match) continue;
+            const normalized = normalizeUrl(match[0]);
+            if (normalized && validator(normalized)) return normalized;
+        }
         return "";
     }
 
-    function pickBestLink(container) {
+    function findMeetingLinkByRegex(container, regex, validator) {
         const anchors = Array.from(container.querySelectorAll("a[href]"));
-        const priority = [
-            a => a.href.includes("meet.google.com"),
-            a => a.href.includes("zoom.us"),
-            a => a.href.includes("teams.microsoft.com"),
-            a => /^https?:\/\//i.test(a.href) && !a.href.includes("dashboardacademico.ingenieria.usac.edu.gt")
-        ];
-        for (const predicate of priority) {
-            const match = anchors.find(predicate);
-            if (match) return normalizeUrl(match.href);
+        for (const a of anchors) {
+            const direct = normalizeUrl(a.href);
+            if (direct && validator(direct)) return direct;
+            const fromHref = findUrlByRegex(a.getAttribute("href") || "", regex, validator);
+            if (fromHref) return fromHref;
         }
 
-        const meetingUrlRegex = /https?:\/\/(?:meet\.google\.com|zoom\.us|teams\.microsoft\.com)[^\s"'<>]+/i;
-        const attrNodes = Array.from(container.querySelectorAll("[onclick], [data-url], [data-href], [data-link]"));
-        for (const node of attrNodes) {
-            for (const attr of ["data-url", "data-href", "data-link", "onclick"]) {
-                const val = node.getAttribute(attr) || "";
-                const match = val.match(meetingUrlRegex);
-                if (match) return normalizeUrl(match[0]);
+        const attrNames = [
+            "data-url",
+            "data-href",
+            "data-link",
+            "data-meet",
+            "data-clipboard-text",
+            "onclick",
+            "title",
+            "aria-label",
+            "value"
+        ];
+        const nodes = Array.from(container.querySelectorAll("*"));
+        for (const node of nodes) {
+            for (const attr of attrNames) {
+                const val = node.getAttribute(attr);
+                if (!val) continue;
+                const found = findUrlByRegex(val, regex, validator);
+                if (found) return found;
+            }
+            if (node.dataset) {
+                for (const val of Object.values(node.dataset)) {
+                    if (!val) continue;
+                    const found = findUrlByRegex(val, regex, validator);
+                    if (found) return found;
+                }
             }
         }
 
-        const textMatch = (container.innerText || "").match(meetingUrlRegex);
-        if (textMatch) return normalizeUrl(textMatch[0]);
+        return findUrlByRegex(container.innerText || container.textContent || "", regex, validator);
+    }
 
-        return "";
+    function pickBestLink(container) {
+        if (!container) return "";
+        const meetUrl = findMeetingLinkByRegex(container, MEET_URL_REGEX, isValidMeetUrl);
+        if (meetUrl) return meetUrl;
+
+        return findMeetingLinkByRegex(container, OTHER_MEETING_URL_REGEX, isValidMeetingUrl);
     }
 
     function extractCode(text) {
@@ -162,7 +263,15 @@
                 : Array.from(table.querySelector("tr")?.children || []);
 
             const headers = firstRowCells.map(c => (c.innerText || "").toLowerCase().trim());
+            const findLinkCol = () => {
+                const meetIdx = headers.findIndex(h => /meet/.test(h));
+                if (meetIdx >= 0) return meetIdx;
+                const otherMeetingIdx = headers.findIndex(h => /zoom|teams|sala|reuni/.test(h));
+                if (otherMeetingIdx >= 0) return otherMeetingIdx;
+                return headers.findIndex(h => /enlace|link|url|clase/.test(h) && !/uedi|moodle|portal|campus/.test(h));
+            };
             const colIndex = {
+                code: headers.findIndex(h => /c[oó]digo|cod\.?/.test(h)),
                 name: headers.findIndex(h => /curso|materia|asignatura|nombre/.test(h)),
                 type: headers.findIndex(h => /tipo|modalidad/.test(h)),
                 section: headers.findIndex(h => /secci/.test(h)),
@@ -170,7 +279,7 @@
                 start: headers.findIndex(h => /inicio|desde/.test(h)),
                 end: headers.findIndex(h => /fin|hasta|salida/.test(h)),
                 schedule: headers.findIndex(h => /horario|hora/.test(h)),
-                link: headers.findIndex(h => /enlace|link|url|meet|clase|sala|reuni/.test(h))
+                link: findLinkCol()
             };
 
             const dayColPatterns = [
@@ -197,19 +306,24 @@
                 if (cells.length === 0) return;
 
                 const rowText = (tr.innerText || "").replace(/\s+/g, " ").trim();
-                const link = colIndex.link >= 0 && cells[colIndex.link]
-                    ? (pickBestLink(cells[colIndex.link]) || pickBestLink(tr))
-                    : pickBestLink(tr);
+                const cellLink = colIndex.link >= 0 && cells[colIndex.link] ? pickBestLink(cells[colIndex.link]) : "";
+                const rowLink = pickBestLink(tr);
+                const link = isValidMeetUrl(cellLink) ? cellLink : (isValidMeetUrl(rowLink) ? rowLink : (cellLink || rowLink));
 
                 const rawName = colIndex.name >= 0 && cells[colIndex.name]
                     ? cells[colIndex.name].innerText
                     : (cells[0]?.innerText || "");
+                const codeText = colIndex.code >= 0 && cells[colIndex.code] ? cells[colIndex.code].innerText : "";
 
                 const typeText = colIndex.type >= 0 && cells[colIndex.type] ? cells[colIndex.type].innerText : "";
                 const sectionText = colIndex.section >= 0 && cells[colIndex.section] ? cells[colIndex.section].innerText : "";
 
-                const meta = formatCourseMeta(rawName, `${typeText} ${rowText}`, sectionText);
+                const meta = formatCourseMeta(rawName, `${codeText} ${typeText} ${rowText}`, sectionText);
                 if (!meta) return;
+                if (codeText) {
+                    const explicitCode = extractCode(codeText);
+                    if (explicitCode) meta.code = explicitCode;
+                }
 
                 let days = [];
                 if (perDayCols.length >= 3) {
@@ -262,13 +376,14 @@
 
     function extractFromCards() {
         const results = [];
-        const anchors = Array.from(document.querySelectorAll(
-            'a[href*="meet.google.com"], a[href*="zoom.us"], a[href*="teams.microsoft.com"]'
-        ));
+        const anchors = [
+            ...Array.from(document.querySelectorAll('a[href*="meet.google.com"]')),
+            ...Array.from(document.querySelectorAll('a[href*="zoom.us"], a[href*="teams.microsoft.com"]'))
+        ];
 
         anchors.forEach(anchor => {
             const url = normalizeUrl(anchor.href);
-            if (!url) return;
+            if (!url || !isValidMeetingUrl(url)) return;
 
             const card = anchor.closest('[class*="card"], article, li, [class*="curso"], [class*="course"], .row, tr') || anchor.parentElement?.parentElement;
             if (!card) return;
@@ -377,14 +492,59 @@
     }
 
     const scrapeSource = window.location.hostname.includes("infoestudiantes") ? "schedule" : "links";
+    const EMPTY_STATE_PATTERNS = [
+        /no\s+tienes?\s+cursos/i,
+        /no\s+se\s+encontraron\s+(?:cursos|resultados|registros|asignaciones|datos)/i,
+        /no\s+hay\s+(?:cursos|resultados|registros|asignaciones|datos)/i,
+        /sin\s+(?:cursos|resultados|registros|asignaciones|datos)/i,
+        /no\s+existen\s+(?:cursos|resultados|registros|asignaciones|datos)/i,
+        /ning[uú]n\s+(?:curso|resultado|registro)/i
+    ];
     let lastSentHash = "";
     let debounceTimer = null;
     let hardCompleteTimer = null;
-    let completeExtended = false;
+    let maxWaitTimer = null;
     let completeSent = false;
     let testTarget = null;
     let testTargetAppliedAt = 0;
+    let periodSelectAttempted = false;
     let domObserver = null;
+    const scraperStartedAt = Date.now();
+
+    function armHardCompleteTimer(delayMs) {
+        if (completeSent) return;
+        if (hardCompleteTimer) {
+            clearTimeout(hardCompleteTimer);
+        }
+        hardCompleteTimer = setTimeout(() => {
+            if (!lastSentHash) emitComplete(0);
+        }, delayMs);
+    }
+
+    function hasEmptyState(bodyText) {
+        if (!bodyText || /\b(cargando|buscando|loading|espere)\b/i.test(bodyText)) {
+            return false;
+        }
+        if (EMPTY_STATE_PATTERNS.some(re => re.test(bodyText))) {
+            return true;
+        }
+        const elapsed = Date.now() - (testTargetAppliedAt || scraperStartedAt);
+        if (elapsed >= 3000) {
+            const tables = Array.from(document.querySelectorAll("table"));
+            if (tables.length > 0) {
+                const hasRealDataRow = tables.some(table => {
+                    const bodyRows = Array.from(table.querySelectorAll("tbody tr"));
+                    const rows = bodyRows.length > 0 ? bodyRows : Array.from(table.querySelectorAll("tr")).slice(1);
+                    return rows.some(tr => {
+                        const text = (tr.innerText || "").replace(/\s+/g, " ").trim();
+                        return text.length > 0 && !/^(no\s+hay|sin\s+datos|ning[uú]n|empty)/i.test(text);
+                    });
+                });
+                if (!hasRealDataRow) return true;
+            }
+        }
+        return false;
+    }
 
     function selectPeriodAndYear(targetYear, targetPeriodRegex, targetPeriodCode) {
         const selects = Array.from(document.querySelectorAll("select"));
@@ -420,10 +580,7 @@
         });
 
         if (changed) {
-            if (hardCompleteTimer) {
-                clearTimeout(hardCompleteTimer);
-                hardCompleteTimer = null;
-            }
+            armHardCompleteTimer(8000);
             setTimeout(() => {
                 const scope = changedForm || document;
                 const btn = Array.from(scope.querySelectorAll("button, input[type='submit']")).find(b => {
@@ -472,6 +629,10 @@
             clearTimeout(hardCompleteTimer);
             hardCompleteTimer = null;
         }
+        if (maxWaitTimer) {
+            clearTimeout(maxWaitTimer);
+            maxWaitTimer = null;
+        }
         if (debounceTimer) {
             clearTimeout(debounceTimer);
             debounceTimer = null;
@@ -490,29 +651,26 @@
     }
 
     function runSync() {
-        if (testTarget) {
+        if (testTarget && !periodSelectAttempted) {
             const periodRegex = /segundo|2do|semestre\s*2/i;
             const justChanged = selectPeriodAndYear(testTarget.year, periodRegex, testTarget.periodCode);
             if (justChanged) {
+                periodSelectAttempted = true;
                 testTargetAppliedAt = Date.now();
-                if (!completeExtended && !completeSent) {
-                    completeExtended = true;
-                    hardCompleteTimer = setTimeout(() => {
-                        if (!lastSentHash) emitComplete(0);
-                    }, 8000);
-                }
-                setTimeout(runSync, 1200);
+                armHardCompleteTimer(8000);
+                setTimeout(runSync, 1500);
                 return;
             }
-            if (testTargetAppliedAt && Date.now() - testTargetAppliedAt < 1100) {
-                return;
-            }
+        }
+
+        if (testTargetAppliedAt && Date.now() - testTargetAppliedAt < 1400) {
+            return;
         }
 
         const classes = extractCoursesFromDOM();
         if (classes.length === 0) {
             const bodyText = (document.body?.innerText || "").toLowerCase();
-            if (bodyText.includes("no tienes cursos asignados")) {
+            if (hasEmptyState(bodyText)) {
                 emitComplete(0);
             }
             return;
@@ -522,14 +680,26 @@
         if (hash === lastSentHash) return;
         lastSentHash = hash;
 
+        let fallbackCompleteTimer = null;
         try {
+            fallbackCompleteTimer = setTimeout(() => emitComplete(classes.length), 3000);
             chrome.runtime.sendMessage({ type: "NEW_SCRAPED_CLASSES", classes, source: scrapeSource }, () => {
+                if (fallbackCompleteTimer) {
+                    clearTimeout(fallbackCompleteTimer);
+                    fallbackCompleteTimer = null;
+                }
                 if (!chrome.runtime.lastError) {
                     showSyncToast(classes.length);
                 }
                 emitComplete(classes.length);
             });
-        } catch (e) {}
+        } catch (e) {
+            if (fallbackCompleteTimer) {
+                clearTimeout(fallbackCompleteTimer);
+                fallbackCompleteTimer = null;
+            }
+            emitComplete(classes.length);
+        }
     }
 
     function scheduleSync() {
@@ -545,17 +715,18 @@
             scheduleSync();
         }
 
-        hardCompleteTimer = setTimeout(() => {
+        armHardCompleteTimer(testTarget ? 10000 : 7000);
+        maxWaitTimer = setTimeout(() => {
             if (!lastSentHash) {
                 emitComplete(0);
             }
-        }, testTarget ? 12000 : 8000);
+        }, 15000);
 
         domObserver = new MutationObserver(scheduleSync);
         if (document.documentElement) {
             domObserver.observe(document.documentElement, { childList: true, subtree: true });
         }
-        setTimeout(() => domObserver?.disconnect(), 20000);
+        setTimeout(() => domObserver?.disconnect(), 16000);
     }
 
     try {

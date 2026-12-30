@@ -4,6 +4,25 @@ Registro de cambios relevantes de **Orbis**. Sigue el formato [Keep a Changelog]
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-29
+
+### Added
+- Selección múltiple en **Clases** mediante el botón **Eliminar varias** y barra flotante inferior con contador, **Todas / Ninguna**, confirmación y atajos de teclado.
+- 18 paletas de color completas para modo claro y oscuro (6 principales y 12 adicionales dentro del selector **Ver más (12)** con desplazamiento sin barra visible) y selector de **acento personalizado** con cálculo automático de contraste (`devScheduleCustomAccent`).
+- Recorrido interactivo guiado en **Ayuda** (`app/features/tour.js`) con navegación completa o por sección, ejemplos temporales en el DOM sin modificar datos reales, apertura automática de submenús y modales en modo solo lectura y navegación por teclado.
+- Mensajes `REMOVE_SCRAPED_CLASSES` y `CLEAR_SCRAPED_CLASSES` en la extensión para mantener sincronizadas las eliminaciones de clases con `chrome.storage.local`.
+
+### Changed
+- El fondo de pantalla local ahora se aplica únicamente dentro del área principal (`.app-window`), manteniendo la barra lateral y el marco exterior con color sólido acorde a la paleta activa.
+- El panel de **Apariencia** intercambia las paletas principales y adicionales en el mismo espacio de altura fija (`128px`), evitando scroll en el menú principal.
+- Documentación sincronizada en `README.md`, `DESIGN.md`, `docs/architecture.md`, `docs/extension-guide.md` y `chrome-extension/README.md`.
+
+### Fixed
+- `content/courses-scraper.js` prioriza explícitamente la columna y enlaces de Google Meet frente a enlaces del portal, extrae el código desde la columna `Código`, evita bucles al seleccionar año y período, amplía la detección de estados vacíos y añade un tope absoluto para finalizar la extracción.
+- `background/index.js` persiste el estado de sincronización en `chrome.storage.local` (`orbisAutoScrapeState`) para sobrevivir reinicios del service worker MV3, serializa operaciones, agrega timeout de 8 s en consultas de horario oficial, cierra pestañas ante redirecciones inesperadas o login sin autologin y conserva enlaces Meet válidos al deduplicar.
+- `app/core/state.js` conserva listas vacías `[]` en `devScheduleClasses` en lugar de restaurar las clases por defecto al recargar.
+- `app/features/classes.js` solo solicita o aplica clases de la extensión cuando la sincronización automática está activada.
+
 ## [1.8.0] - 2026-12-29
 
 ### Added

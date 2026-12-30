@@ -39,7 +39,7 @@ chrome-extension/
 - **Google Meet:** carga las preferencias guardadas en `chrome.storage.sync` al abrir la llamada (y las actualiza en vivo mediante `chrome.storage.onChanged`), desactiva micrófono y cámara al unirse si el estado detectado es activo, activa subtítulos al inicio de la llamada cuando el interruptor está encendido respetando el apagado manual posterior, gestiona salida automática con tiempo extra y captura subtítulos deduplicados.
 - **Popup:** interfaz compacta con pestañas **Meet** y **Portal**, selector de tema claro/oscuro, superficies sólidas opacas sin bordes ni barra de scroll e interruptores tipo pill (`.orbis-switch`).
 - **Transcripción:** el service worker combina y elimina duplicados antes de enviar las actualizaciones al dashboard web mediante `dashboard-bridge.js`.
-- **Portales académicos:** los scripts en `content/` ejecutan autologin opcional, extracción de tareas y sincronización de horarios configurables en `manifest.json`.
+- **Portales académicos:** los scripts en `content/` ejecutan autologin opcional, extracción de tareas y sincronización de horarios configurables en `manifest.json`. `courses-scraper.js` prioriza explícitamente columnas y enlaces de videollamada, excluye enlaces internos del portal y emite el cierre tras detectar tablas vacías o completar el tiempo máximo; el service worker persiste el estado de sincronización en `chrome.storage.local` (`orbisAutoScrapeState`) para cerrar la pestaña incluso tras reinicios de MV3 o redirecciones inesperadas.
 - **Puente local:** `dashboard-bridge.js` escucha mensajes en `http://localhost/*` y `http://127.0.0.1/*` para sincronizar datos sin exponer directamente el contexto de la extensión.
 
 ## Flujo de mensajes
@@ -50,6 +50,7 @@ chrome-extension/
 | Scrapers → Background | `NEW_SCRAPED_TASKS`, `NEW_SCRAPED_CLASSES` | Registra tareas y cursos extraídos |
 | Dashboard → Background | `GET_TRANSCRIPT`, `CLEAR_TRANSCRIPT` | Consulta o limpia la transcripción activa |
 | Dashboard → Background | `GET_SCRAPED_TASKS`, `GET_SCRAPED_CLASSES` | Obtiene el último estado sincronizado |
+| Dashboard → Background | `REMOVE_SCRAPED_CLASSES`, `CLEAR_SCRAPED_CLASSES` | Elimina clases borradas de la caché local de la extensión |
 | Dashboard → Background | `ADD_EXTRA_TIME` | Extiende el temporizador de salida automática |
 | Background → Dashboard | `NEW_TRANSCRIPT_LINE`, `MEET_CALL_ENDED` | Actualiza apuntes y notifica fin de llamada |
 

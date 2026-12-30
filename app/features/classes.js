@@ -18,6 +18,187 @@ const inpEnd = document.getElementById("inp-end");
 const dayCheckboxes = document.querySelectorAll(".day-cb");
 
 let currentEditId = null;
+let selectionMode = false;
+const selectedClassIds = new Set();
+
+function syncSelectionControls() {
+    const bulkActions = document.getElementById("classes-bulk-actions");
+    const bulkCount = document.getElementById("classes-bulk-count");
+    const btnSelect = document.getElementById("btn-select-classes");
+    const btnAddClass = document.getElementById("btn-add-class");
+    const btnSelectAll = document.getElementById("btn-select-all-classes");
+    const btnDeleteSelected = document.getElementById("btn-delete-selected-classes");
+
+    const validIds = new Set(state.classes.map(c => c.id));
+    for (const id of Array.from(selectedClassIds)) {
+        if (!validIds.has(id)) selectedClassIds.delete(id);
+    }
+
+    if (state.classes.length === 0 && selectionMode) {
+        selectionMode = false;
+        selectedClassIds.clear();
+    }
+
+    if (btnSelect) {
+        btnSelect.disabled = state.classes.length === 0;
+        btnSelect.classList.toggle("active", selectionMode);
+        btnSelect.setAttribute("aria-pressed", String(selectionMode));
+        btnSelect.setAttribute("aria-label", selectionMode ? "Salir de selección múltiple" : "Seleccionar varias clases para eliminar");
+        btnSelect.setAttribute("title", selectionMode ? "Salir de selección múltiple" : "Seleccionar varias clases para eliminar");
+        btnSelect.innerHTML = selectionMode
+            ? `<i class="ph-bold ph-check" aria-hidden="true"></i><span>Listo</span>`
+            : `<i class="ph-bold ph-trash" aria-hidden="true"></i><span>Eliminar varias</span>`;
+    }
+    if (btnAddClass) {
+        btnAddClass.disabled = selectionMode;
+    }
+    if (bulkActions) bulkActions.hidden = !selectionMode;
+
+    if (grid) {
+        grid.classList.toggle("is-selecting", selectionMode);
+        grid.querySelectorAll(".card").forEach((card) => {
+            const id = parseInt(card.dataset.id, 10);
+            const isSelected = selectionMode && selectedClassIds.has(id);
+            card.classList.toggle("is-selected", isSelected);
+            const check = card.querySelector(".card-select-check");
+            if (check) check.classList.toggle("checked", isSelected);
+            if (selectionMode) {
+                card.setAttribute("role", "checkbox");
+                card.setAttribute("aria-checked", String(isSelected));
+                card.setAttribute("tabindex", "0");
+            } else {
+                card.removeAttribute("role");
+                card.removeAttribute("aria-checked");
+                card.removeAttribute("tabindex");
+            }
+        });
+    }
+
+    const count = selectedClassIds.size;
+    if (bulkCount) {
+        bulkCount.textContent = count === 0
+            ? "Elige clases"
+            : (count === 1 ? "1 seleccionada" : `${count} seleccionadas`);
+    }
+    if (btnSelectAll) {
+        const allSelected = state.classes.length > 0 && count === state.classes.length;
+        btnSelectAll.innerHTML = allSelected
+            ? `<i class="ph-bold ph-minus-square" aria-hidden="true"></i><span>Ninguna</span>`
+            : `<i class="ph-bold ph-checks" aria-hidden="true"></i><span>Todas</span>`;
+    }
+    if (btnDeleteSelected) {
+        btnDeleteSelected.disabled = count === 0;
+        btnDeleteSelected.innerHTML = count > 0
+            ? `<i class="ph-bold ph-trash" aria-hidden="true"></i><span>Eliminar (${count})</span>`
+            : `<i class="ph-bold ph-trash" aria-hidden="true"></i><span>Eliminar</span>`;
+    }
+}
+
+function setSelectionMode(enabled) {
+    selectionMode = Boolean(enabled) && state.classes.length > 0;
+    if (!selectionMode) {
+        selectedClassIds.clear();
+    }
+    syncSelectionControls();
+}
+
+function toggleClassSelection(classId) {
+    if (!selectionMode) return;
+    if (selectedClassIds.has(classId)) {
+        selectedClassIds.delete(classId);
+    } else {
+        selectedClassIds.add(classId);
+    }
+    syncSelectionControls();
+}
+
+const AUTO_SYNC_KEY = "orbis_auto_sync_portal";
+
+function syncDeletedClassesWithExtension(deletedClasses, clearedAll = false) {
+    try {
+        if (clearedAll) {
+            window.postMessage({ from: "devschedule-dashboard", data: { type: "CLEAR_SCRAPED_CLASSES" } }, "*");
+            return;
+        }
+        if (!Array.isArray(deletedClasses) || deletedClasses.length === 0) return;
+        const payload = deletedClasses.map(c => ({
+            name: c.name || "",
+            url: c.url || "",
+            startTime: c.startTime || "",
+            endTime: c.endTime || "",
+            days: Array.isArray(c.days) ? c.days : []
+        }));
+        window.postMessage({ from: "devschedule-dashboard", data: { type: "REMOVE_SCRAPED_CLASSES", classes: payload } }, "*");
+    } catch {}
+}
+
+function setupBulkSelectionControls() {
+    const btnSelect = document.getElementById("btn-select-classes");
+    const btnSelectAll = document.getElementById("btn-select-all-classes");
+    const btnDeleteSelected = document.getElementById("btn-delete-selected-classes");
+    const btnCancel = document.getElementById("btn-cancel-select-classes");
+
+    btnSelect?.addEventListener("click", () => {
+        setSelectionMode(!selectionMode);
+    });
+
+    btnCancel?.addEventListener("click", () => {
+        setSelectionMode(false);
+    });
+
+    btnSelectAll?.addEventListener("click", () => {
+        if (!selectionMode) return;
+        const allSelected = state.classes.length > 0 && selectedClassIds.size === state.classes.length;
+        selectedClassIds.clear();
+        if (!allSelected) {
+            state.classes.forEach(c => selectedClassIds.add(c.id));
+        }
+        syncSelectionControls();
+    });
+
+    btnDeleteSelected?.addEventListener("click", () => {
+        const count = selectedClassIds.size;
+        if (count === 0) return;
+        const label = count === 1
+            ? "¿Confirmas la eliminación de 1 clase seleccionada?"
+            : `¿Confirmas la eliminación de ${count} clases seleccionadas?`;
+        customConfirm(label, () => {
+            const removed = state.classes.filter(c => selectedClassIds.has(c.id));
+            state.classes = state.classes.filter(c => !selectedClassIds.has(c.id));
+            setSelectionMode(false);
+            saveClasses();
+            syncDeletedClassesWithExtension(removed, state.classes.length === 0);
+            renderClasses();
+            updateClock();
+        });
+    });
+
+    grid?.addEventListener("click", (e) => {
+        if (!selectionMode) return;
+        const card = e.target.closest(".card");
+        if (!card) return;
+        e.preventDefault();
+        e.stopPropagation();
+        const id = parseInt(card.dataset.id, 10);
+        if (!Number.isNaN(id)) toggleClassSelection(id);
+    }, true);
+
+    grid?.addEventListener("keydown", (e) => {
+        if (!selectionMode) return;
+        if (e.key !== "Enter" && e.key !== " ") return;
+        const card = e.target.closest(".card");
+        if (!card) return;
+        e.preventDefault();
+        const id = parseInt(card.dataset.id, 10);
+        if (!Number.isNaN(id)) toggleClassSelection(id);
+    });
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && selectionMode && !document.querySelector(".modal.active")) {
+            setSelectionMode(false);
+        }
+    });
+}
 
 function clearModal() {
     inpName.value = "";
@@ -104,6 +285,9 @@ export function renderClasses() {
                                 : '<i class="ph ph-video-camera"></i>'
                         }
                     </div>
+                    <span class="card-select-check" aria-hidden="true">
+                        <i class="ph-bold ph-check"></i>
+                    </span>
                 </div>
 
                 <div class="card-footer">
@@ -135,6 +319,8 @@ export function renderClasses() {
         `;
         })
         .join("");
+
+    syncSelectionControls();
 }
 
 function closeAutoJoinedMeet(classId, className, reason = "class-ended") {
@@ -349,8 +535,10 @@ export function openEditModal(id) {
 
 export function deleteClass(id) {
     customConfirm("¿Confirmas la eliminación?", () => {
+        const removed = state.classes.filter((c) => c.id === id);
         state.classes = state.classes.filter((c) => c.id !== id);
         saveClasses();
+        syncDeletedClassesWithExtension(removed, state.classes.length === 0);
         renderClasses();
         updateClock();
     });
@@ -567,10 +755,11 @@ export function initClasses() {
     requestNotificationPermission();
     setupClassModalControls();
     setupExtraTimeModalControls();
+    setupBulkSelectionControls();
 
     const toggleSwitch = document.getElementById("toggle-auto-sync-portal") || document.getElementById("toggle-auto-sync-usac");
     const switchWrap = document.getElementById("wrap-auto-sync-portal") || document.getElementById("wrap-auto-sync-usac");
-    const autoSyncKey = "orbis_auto_sync_portal";
+    const autoSyncKey = AUTO_SYNC_KEY;
     const lastSyncKey = "orbis_last_portal_sync";
     const sixHoursMs = 6 * 60 * 60 * 1000;
     let bridgeAckTimer = null;
@@ -610,7 +799,9 @@ export function initClasses() {
 
     window.addEventListener("message", (event) => {
         if (event.data?.from === "devschedule-ext" && event.data?.data?.type === "NEW_SCRAPED_CLASSES") {
-            mergeScrapedClasses(event.data.data.classes);
+            if (localStorage.getItem(autoSyncKey) === "true") {
+                mergeScrapedClasses(event.data.data.classes);
+            }
         }
         if (event.data?.from === "devschedule-ext" && event.data?.data?.type === "USAC_SYNC_STATUS") {
             const payload = event.data.data;
@@ -642,9 +833,11 @@ export function initClasses() {
     renderClasses();
     updateClock();
 
-    setTimeout(() => {
-        window.postMessage({ from: "devschedule-dashboard", data: { type: "GET_SCRAPED_CLASSES" } }, "*");
-    }, 700);
+    if (localStorage.getItem(autoSyncKey) === "true") {
+        setTimeout(() => {
+            window.postMessage({ from: "devschedule-dashboard", data: { type: "GET_SCRAPED_CLASSES" } }, "*");
+        }, 700);
+    }
 }
 
 let currentExtraClassId = null;

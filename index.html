@@ -129,10 +129,29 @@
                         <input type="checkbox" id="toggle-auto-sync-portal" aria-label="Sincronización automática de portal">
                         <span class="orbis-switch-track"></span>
                     </label>
-                    <button id="btn-add-class" class="btn-action-primary" type="button"><i class="ph-bold ph-plus"></i> Nueva clase</button>
+                    <button id="btn-select-classes" class="btn-secondary btn-bulk-trigger" type="button" aria-pressed="false" aria-label="Seleccionar varias clases para eliminar" title="Seleccionar varias clases para eliminar">
+                        <i class="ph-bold ph-trash" aria-hidden="true"></i>
+                        <span>Eliminar varias</span>
+                    </button>
+                    <button id="btn-add-class" class="btn-action-primary" type="button"><i class="ph-bold ph-plus" aria-hidden="true"></i> Nueva clase</button>
                 </div>
             </div>
             <div id="grid"></div>
+            <div id="classes-bulk-actions" class="classes-bulk-bar" role="toolbar" aria-label="Acciones para clases seleccionadas" hidden>
+                <span id="classes-bulk-count" class="classes-bulk-count">Elige clases</span>
+                <span class="classes-bulk-sep" aria-hidden="true"></span>
+                <button id="btn-select-all-classes" class="classes-bulk-btn" type="button">
+                    <i class="ph-bold ph-checks" aria-hidden="true"></i>
+                    <span>Todas</span>
+                </button>
+                <button id="btn-delete-selected-classes" class="btn-danger-solid" type="button" disabled>
+                    <i class="ph-bold ph-trash" aria-hidden="true"></i>
+                    <span>Eliminar</span>
+                </button>
+                <button id="btn-cancel-select-classes" class="classes-bulk-close" type="button" aria-label="Cancelar selección" title="Cancelar selección">
+                    <i class="ph-bold ph-x" aria-hidden="true"></i>
+                </button>
+            </div>
         </section>
 
         <section id="view-tiempos" class="view">
@@ -690,6 +709,99 @@
             </div>
 
             <div class="appearance-section">
+                <div class="appearance-label-row">
+                    <span class="appearance-label">Paleta</span>
+                    <div class="appearance-palette-tools">
+                        <div class="appearance-accent-inline" title="Color de acento personalizado">
+                            <span id="appearance-accent-hex" class="appearance-accent-hex" hidden></span>
+                            <input type="color" id="appearance-custom-accent" value="#3b82f6" aria-label="Elegir color de acento personalizado">
+                            <button id="btn-accent-reset" class="appearance-reset-dot" type="button" aria-label="Restablecer acento" title="Restablecer acento" hidden><i class="ph-bold ph-x" aria-hidden="true"></i></button>
+                        </div>
+                        <button id="btn-palettes-toggle" class="appearance-more-btn" type="button" aria-expanded="false" aria-controls="appearance-palettes-more">
+                            <span>Ver más (12)</span>
+                            <i class="ph-bold ph-caret-down" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="appearance-palettes-primary" class="appearance-palettes" role="group" aria-label="Paletas principales">
+                    <button class="appearance-palette-btn" type="button" data-palette-option="neutral" aria-pressed="false" aria-label="Paleta Neutra">
+                        <span class="palette-swatch" aria-hidden="true"></span>
+                        <span class="palette-name">Neutra</span>
+                    </button>
+                    <button class="appearance-palette-btn" type="button" data-palette-option="ocean" aria-pressed="false" aria-label="Paleta Océano">
+                        <span class="palette-swatch" aria-hidden="true"></span>
+                        <span class="palette-name">Océano</span>
+                    </button>
+                    <button class="appearance-palette-btn" type="button" data-palette-option="forest" aria-pressed="false" aria-label="Paleta Bosque">
+                        <span class="palette-swatch" aria-hidden="true"></span>
+                        <span class="palette-name">Bosque</span>
+                    </button>
+                    <button class="appearance-palette-btn" type="button" data-palette-option="amber" aria-pressed="false" aria-label="Paleta Ámbar">
+                        <span class="palette-swatch" aria-hidden="true"></span>
+                        <span class="palette-name">Ámbar</span>
+                    </button>
+                    <button class="appearance-palette-btn" type="button" data-palette-option="lavender" aria-pressed="false" aria-label="Paleta Lavanda">
+                        <span class="palette-swatch" aria-hidden="true"></span>
+                        <span class="palette-name">Lavanda</span>
+                    </button>
+                    <button class="appearance-palette-btn" type="button" data-palette-option="rose" aria-pressed="false" aria-label="Paleta Rosa">
+                        <span class="palette-swatch" aria-hidden="true"></span>
+                        <span class="palette-name">Rosa</span>
+                    </button>
+                </div>
+                <div id="appearance-palettes-more" class="appearance-palettes appearance-palettes-scroll" role="group" aria-label="Más paletas de colores" hidden>
+                    <button class="appearance-palette-btn" type="button" data-palette-option="nord" aria-pressed="false" aria-label="Paleta Nórdica">
+                        <span class="palette-swatch" aria-hidden="true"></span>
+                        <span class="palette-name">Nórdica</span>
+                    </button>
+                    <button class="appearance-palette-btn" type="button" data-palette-option="sunset" aria-pressed="false" aria-label="Paleta Atardecer">
+                        <span class="palette-swatch" aria-hidden="true"></span>
+                        <span class="palette-name">Atardecer</span>
+                    </button>
+                    <button class="appearance-palette-btn" type="button" data-palette-option="matcha" aria-pressed="false" aria-label="Paleta Matcha">
+                        <span class="palette-swatch" aria-hidden="true"></span>
+                        <span class="palette-name">Matcha</span>
+                    </button>
+                    <button class="appearance-palette-btn" type="button" data-palette-option="cyber" aria-pressed="false" aria-label="Paleta Cian">
+                        <span class="palette-swatch" aria-hidden="true"></span>
+                        <span class="palette-name">Cian</span>
+                    </button>
+                    <button class="appearance-palette-btn" type="button" data-palette-option="espresso" aria-pressed="false" aria-label="Paleta Café">
+                        <span class="palette-swatch" aria-hidden="true"></span>
+                        <span class="palette-name">Café</span>
+                    </button>
+                    <button class="appearance-palette-btn" type="button" data-palette-option="sakura" aria-pressed="false" aria-label="Paleta Sakura">
+                        <span class="palette-swatch" aria-hidden="true"></span>
+                        <span class="palette-name">Sakura</span>
+                    </button>
+                    <button class="appearance-palette-btn" type="button" data-palette-option="indigo" aria-pressed="false" aria-label="Paleta Índigo">
+                        <span class="palette-swatch" aria-hidden="true"></span>
+                        <span class="palette-name">Índigo</span>
+                    </button>
+                    <button class="appearance-palette-btn" type="button" data-palette-option="copper" aria-pressed="false" aria-label="Paleta Cobre">
+                        <span class="palette-swatch" aria-hidden="true"></span>
+                        <span class="palette-name">Cobre</span>
+                    </button>
+                    <button class="appearance-palette-btn" type="button" data-palette-option="mint" aria-pressed="false" aria-label="Paleta Menta">
+                        <span class="palette-swatch" aria-hidden="true"></span>
+                        <span class="palette-name">Menta</span>
+                    </button>
+                    <button class="appearance-palette-btn" type="button" data-palette-option="crimson" aria-pressed="false" aria-label="Paleta Carmesí">
+                        <span class="palette-swatch" aria-hidden="true"></span>
+                        <span class="palette-name">Carmesí</span>
+                    </button>
+                    <button class="appearance-palette-btn" type="button" data-palette-option="solar" aria-pressed="false" aria-label="Paleta Solar">
+                        <span class="palette-swatch" aria-hidden="true"></span>
+                        <span class="palette-name">Solar</span>
+                    </button>
+                    <button class="appearance-palette-btn" type="button" data-palette-option="graphite" aria-pressed="false" aria-label="Paleta Grafito">
+                        <span class="palette-swatch" aria-hidden="true"></span>
+                        <span class="palette-name">Grafito</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="appearance-section">
                 <label class="appearance-label" for="appearance-font-select">Tipografía</label>
                 <select id="appearance-font-select" aria-label="Tipografía">
                     <option value="sans">Google Sans</option>
@@ -732,69 +844,88 @@
 
     <div id="info-modal" class="modal" data-drawer="left">
         <div class="modal-content modal-md info-content">
+            <div class="info-tour-banner">
+                <div>
+                    <strong>Recorrido interactivo</strong>
+                    <p>Explora la interfaz paso a paso con ejemplos temporales que se borran automáticamente al salir.</p>
+                </div>
+                <button id="btn-start-full-tour" class="btn-action-primary" type="button">
+                    <i class="ph-bold ph-play" aria-hidden="true"></i>
+                    <span>Iniciar guía</span>
+                </button>
+            </div>
             <div class="info-list">
                 <div class="info-item">
                     <i class="ph-bold ph-compass" aria-hidden="true"></i>
-                    <div>
+                    <div class="info-item-body">
                         <strong>Resumen</strong>
-                        <p>Pulsa el logotipo de Orbis en la parte superior para ver la clase activa o próxima, Pomodoro, tareas pendientes y tiempo registrado.</p>
+                        <p>Pulsa el logotipo de Orbis para ver la clase activa o próxima, Pomodoro, tareas pendientes y tiempo registrado.</p>
                     </div>
+                    <button class="info-try-btn" type="button" data-tour-id="resumen" aria-label="Probar recorrido de Resumen">Probar</button>
                 </div>
                 <div class="info-item">
                     <i class="ph-fill ph-video-camera" aria-hidden="true"></i>
-                    <div>
+                    <div class="info-item-body">
                         <strong>Clases</strong>
-                        <p>Crea, edita o elimina clases con horario y días. Añade tiempo extra desde cada tarjeta y usa el interruptor superior para sincronizar tareas desde el portal.</p>
+                        <p>Crea, edita o borra varias clases a la vez con Eliminar varias. Usa el interruptor superior para sincronizar tus clases y enlaces de Google Meet.</p>
                     </div>
+                    <button class="info-try-btn" type="button" data-tour-id="clases" aria-label="Probar recorrido de Clases">Probar</button>
                 </div>
                 <div class="info-item">
                     <i class="ph-fill ph-kanban" aria-hidden="true"></i>
-                    <div>
+                    <div class="info-item-body">
                         <strong>Tareas</strong>
-                        <p>Añade tareas manualmente o desde capturas. Filtra por estado (Hoy, Vencidas, Pendientes o Completadas), prioridad o materia. Pulsa cualquier tarjeta para editar todos sus campos o arrástrala al calendario.</p>
+                        <p>Añade tareas manualmente o desde capturas. Filtra por estado, prioridad o materia, edita cualquier tarjeta o arrástrala al calendario.</p>
                     </div>
+                    <button class="info-try-btn" type="button" data-tour-id="tareas" aria-label="Probar recorrido de Tareas">Probar</button>
                 </div>
                 <div class="info-item">
                     <i class="ph-fill ph-calendar-blank" aria-hidden="true"></i>
-                    <div>
+                    <div class="info-item-body">
                         <strong>Calendario</strong>
                         <p>Consulta las entregas del mes y arrastra tareas entre días. En móvil se muestran barras de color según prioridad.</p>
                     </div>
+                    <button class="info-try-btn" type="button" data-tour-id="calendario" aria-label="Probar recorrido de Calendario">Probar</button>
                 </div>
                 <div class="info-item">
                     <i class="ph-fill ph-notepad" aria-hidden="true"></i>
-                    <div>
+                    <div class="info-item-body">
                         <strong>Notas</strong>
-                        <p>Recibe transcripciones de Google Meet y escribe o lee apuntes en Markdown. Los botones de solo icono permiten alternar edición y vista previa, copiar, descargar .md, guardar o abrir el historial y borrar.</p>
+                        <p>Recibe transcripciones de Google Meet y escribe o lee apuntes en Markdown con vista previa, copia, descarga .md e historial.</p>
                     </div>
+                    <button class="info-try-btn" type="button" data-tour-id="notas" aria-label="Probar recorrido de Notas">Probar</button>
                 </div>
                 <div class="info-item">
                     <i class="ph-fill ph-hourglass-high" aria-hidden="true"></i>
-                    <div>
+                    <div class="info-item-body">
                         <strong>Pomodoro</strong>
                         <p>Ajusta los minutos de trabajo y descanso. Al completar un bloque, pulsa Aceptar para registrar el tiempo y continuar.</p>
                     </div>
+                    <button class="info-try-btn" type="button" data-tour-id="pomodoro" aria-label="Probar recorrido de Pomodoro">Probar</button>
                 </div>
                 <div class="info-item">
                     <i class="ph-fill ph-timer" aria-hidden="true"></i>
-                    <div>
+                    <div class="info-item-body">
                         <strong>Temporizadores</strong>
                         <p>Pulsa una tarjeta para expandirla y Escape o clic fuera para volver. El icono de lápiz permite renombrar la categoría o fijar una meta diaria.</p>
                     </div>
+                    <button class="info-try-btn" type="button" data-tour-id="tiempos" aria-label="Probar recorrido de Temporizadores">Probar</button>
                 </div>
                 <div class="info-item">
                     <i class="ph-bold ph-key" aria-hidden="true"></i>
-                    <div>
+                    <div class="info-item-body">
                         <strong>API y NotebookLM</strong>
-                        <p>Guarda tu API Key de IA (AIza, AQ., gsk_ o sk-or-) en el botón de llave; permanece en el navegador. Las credenciales OAuth de NotebookLM se configuran en el archivo .env local.</p>
+                        <p>Guarda tu API Key de IA en el botón de llave; permanece en el navegador. Las credenciales OAuth de NotebookLM se configuran en el archivo .env local.</p>
                     </div>
+                    <button class="info-try-btn" type="button" data-tour-id="api" aria-label="Ver ubicación de API">Ver</button>
                 </div>
                 <div class="info-item">
                     <i class="ph-bold ph-palette" aria-hidden="true"></i>
-                    <div>
+                    <div class="info-item-body">
                         <strong>Apariencia</strong>
-                        <p>Desde el icono de paleta puedes elegir tema claro, oscuro o del sistema, cambiar la tipografía y cargar un fondo de pantalla local con control de atenuación.</p>
+                        <p>Elige tema claro, oscuro o del sistema, selecciona entre 6 paletas de color, cambia la tipografía y aplica un fondo en el área principal.</p>
                     </div>
+                    <button class="info-try-btn" type="button" data-tour-id="apariencia" aria-label="Ver ubicación de Apariencia">Ver</button>
                 </div>
             </div>
             <div class="modal-footer">
