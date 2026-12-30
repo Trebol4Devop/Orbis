@@ -709,6 +709,99 @@
             </div>
 
             <div class="appearance-section">
+                <div class="appearance-label-row">
+                    <span class="appearance-label">Paleta</span>
+                    <div class="appearance-palette-tools">
+                        <div class="appearance-accent-inline" title="Color de acento personalizado">
+                            <span id="appearance-accent-hex" class="appearance-accent-hex" hidden></span>
+                            <input type="color" id="appearance-custom-accent" value="#3b82f6" aria-label="Elegir color de acento personalizado">
+                            <button id="btn-accent-reset" class="appearance-reset-dot" type="button" aria-label="Restablecer acento" title="Restablecer acento" hidden><i class="ph-bold ph-x" aria-hidden="true"></i></button>
+                        </div>
+                        <button id="btn-palettes-toggle" class="appearance-more-btn" type="button" aria-expanded="false" aria-controls="appearance-palettes-more">
+                            <span>Ver más (12)</span>
+                            <i class="ph-bold ph-caret-down" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="appearance-palettes-primary" class="appearance-palettes" role="group" aria-label="Paletas principales">
+                    <button class="appearance-palette-btn" type="button" data-palette-option="neutral" aria-pressed="false" aria-label="Paleta Neutra">
+                        <span class="palette-swatch" aria-hidden="true"></span>
+                        <span class="palette-name">Neutra</span>
+                    </button>
+                    <button class="appearance-palette-btn" type="button" data-palette-option="ocean" aria-pressed="false" aria-label="Paleta Océano">
+                        <span class="palette-swatch" aria-hidden="true"></span>
+                        <span class="palette-name">Océano</span>
+                    </button>
+                    <button class="appearance-palette-btn" type="button" data-palette-option="forest" aria-pressed="false" aria-label="Paleta Bosque">
+                        <span class="palette-swatch" aria-hidden="true"></span>
+                        <span class="palette-name">Bosque</span>
+                    </button>
+                    <button class="appearance-palette-btn" type="button" data-palette-option="amber" aria-pressed="false" aria-label="Paleta Ámbar">
+                        <span class="palette-swatch" aria-hidden="true"></span>
+                        <span class="palette-name">Ámbar</span>
+                    </button>
+                    <button class="appearance-palette-btn" type="button" data-palette-option="lavender" aria-pressed="false" aria-label="Paleta Lavanda">
+                        <span class="palette-swatch" aria-hidden="true"></span>
+                        <span class="palette-name">Lavanda</span>
+                    </button>
+                    <button class="appearance-palette-btn" type="button" data-palette-option="rose" aria-pressed="false" aria-label="Paleta Rosa">
+                        <span class="palette-swatch" aria-hidden="true"></span>
+                        <span class="palette-name">Rosa</span>
+                    </button>
+                </div>
+                <div id="appearance-palettes-more" class="appearance-palettes appearance-palettes-scroll" role="group" aria-label="Más paletas de colores" hidden>
+                    <button class="appearance-palette-btn" type="button" data-palette-option="nord" aria-pressed="false" aria-label="Paleta Nórdica">
+                        <span class="palette-swatch" aria-hidden="true"></span>
+                        <span class="palette-name">Nórdica</span>
+                    </button>
+                    <button class="appearance-palette-btn" type="button" data-palette-option="sunset" aria-pressed="false" aria-label="Paleta Atardecer">
+                        <span class="palette-swatch" aria-hidden="true"></span>
+                        <span class="palette-name">Atardecer</span>
+                    </button>
+                    <button class="appearance-palette-btn" type="button" data-palette-option="matcha" aria-pressed="false" aria-label="Paleta Matcha">
+                        <span class="palette-swatch" aria-hidden="true"></span>
+                        <span class="palette-name">Matcha</span>
+                    </button>
+                    <button class="appearance-palette-btn" type="button" data-palette-option="cyber" aria-pressed="false" aria-label="Paleta Cian">
+                        <span class="palette-swatch" aria-hidden="true"></span>
+                        <span class="palette-name">Cian</span>
+                    </button>
+                    <button class="appearance-palette-btn" type="button" data-palette-option="espresso" aria-pressed="false" aria-label="Paleta Café">
+                        <span class="palette-swatch" aria-hidden="true"></span>
+                        <span class="palette-name">Café</span>
+                    </button>
+                    <button class="appearance-palette-btn" type="button" data-palette-option="sakura" aria-pressed="false" aria-label="Paleta Sakura">
+                        <span class="palette-swatch" aria-hidden="true"></span>
+                        <span class="palette-name">Sakura</span>
+                    </button>
+                    <button class="appearance-palette-btn" type="button" data-palette-option="indigo" aria-pressed="false" aria-label="Paleta Índigo">
+                        <span class="palette-swatch" aria-hidden="true"></span>
+                        <span class="palette-name">Índigo</span>
+                    </button>
+                    <button class="appearance-palette-btn" type="button" data-palette-option="copper" aria-pressed="false" aria-label="Paleta Cobre">
+                        <span class="palette-swatch" aria-hidden="true"></span>
+                        <span class="palette-name">Cobre</span>
+                    </button>
+                    <button class="appearance-palette-btn" type="button" data-palette-option="mint" aria-pressed="false" aria-label="Paleta Menta">
+                        <span class="palette-swatch" aria-hidden="true"></span>
+                        <span class="palette-name">Menta</span>
+                    </button>
+                    <button class="appearance-palette-btn" type="button" data-palette-option="crimson" aria-pressed="false" aria-label="Paleta Carmesí">
+                        <span class="palette-swatch" aria-hidden="true"></span>
+                        <span class="palette-name">Carmesí</span>
+                    </button>
+                    <button class="appearance-palette-btn" type="button" data-palette-option="solar" aria-pressed="false" aria-label="Paleta Solar">
+                        <span class="palette-swatch" aria-hidden="true"></span>
+                        <span class="palette-name">Solar</span>
+                    </button>
+                    <button class="appearance-palette-btn" type="button" data-palette-option="graphite" aria-pressed="false" aria-label="Paleta Grafito">
+                        <span class="palette-swatch" aria-hidden="true"></span>
+                        <span class="palette-name">Grafito</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="appearance-section">
                 <label class="appearance-label" for="appearance-font-select">Tipografía</label>
                 <select id="appearance-font-select" aria-label="Tipografía">
                     <option value="sans">Google Sans</option>
