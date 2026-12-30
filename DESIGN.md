@@ -57,6 +57,14 @@ Este documento establece los parámetros visuales, escalas, componentes y reglas
 | `--accent-orange` | `#945b0e` | Advertencia y prioridad media |
 | `--accent-red` | `#9f3935` | Error, eliminación y prioridad alta |
 
+### Paletas y personalización
+
+Además de la paleta **Neutra** definida arriba, **Orbis** ofrece 17 paletas adicionales en modo claro y oscuro (`ocean`, `forest`, `amber`, `lavender`, `rose`, `nord`, `sunset`, `matcha`, `cyber`, `espresso`, `sakura`, `indigo`, `copper`, `mint`, `crimson`, `solar` y `graphite`), todas verificadas con contraste WCAG AA mínimo de `4.5:1`.
+
+- El panel **Apariencia** muestra 6 paletas principales e intercambia en el mismo espacio fijo (`128px`, con desplazamiento sin barra visible) las 12 paletas adicionales para evitar scroll en el menú principal.
+- El selector de acento personalizado (`devScheduleCustomAccent`) recalcula automáticamente `--accent-on` según la luminancia del color elegido.
+- El fondo de pantalla local se aplica únicamente dentro de `.app-window` con `isolation: isolate`, conservando la barra lateral y el marco exterior en `--shell-bg`.
+
 ---
 
 ## Tipografía
