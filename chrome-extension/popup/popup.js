@@ -11,6 +11,23 @@ if (browserAPI) {
     initializePopup();
 }
 
+const PALETTE_OPTIONS = new Set([
+    "neutral", "ocean", "forest", "amber", "lavender", "rose",
+    "nord", "sunset", "matcha", "cyber", "espresso", "sakura",
+    "indigo", "copper", "mint", "crimson", "solar", "graphite"
+]);
+
+function getAccentOnColor(hex) {
+    if (!/^#[0-9a-f]{6}$/i.test(hex || "")) return "";
+    const n = parseInt(hex.slice(1), 16);
+    const ch = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => {
+        const s = v / 255;
+        return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    });
+    const lum = 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
+    return lum > 0.36 ? "#141414" : "#f7f7f7";
+}
+
 function initThemeToggle() {
     const toggleBtn = document.getElementById("themeToggle");
     const root = document.documentElement;
@@ -37,17 +54,50 @@ function initThemeToggle() {
         }
     };
 
+    const applyPalette = (palette) => {
+        const normalized = PALETTE_OPTIONS.has(palette) ? palette : "neutral";
+        root.setAttribute("data-palette", normalized);
+    };
+
+    const applyCustomAccent = (hex) => {
+        if (/^#[0-9a-f]{6}$/i.test(hex || "")) {
+            const normalized = hex.toLowerCase();
+            root.style.setProperty("--accent-blue", normalized);
+            root.style.setProperty("--accent-hover", normalized);
+            root.style.setProperty("--accent-on", getAccentOnColor(normalized));
+        } else {
+            root.style.removeProperty("--accent-blue");
+            root.style.removeProperty("--accent-hover");
+            root.style.removeProperty("--accent-on");
+        }
+    };
+
+    const applyAppearanceData = (data) => {
+        if (!data) return;
+        const theme = data.popupTheme === "light" || data.popupTheme === "dark"
+            ? data.popupTheme
+            : null;
+        applyTheme(theme);
+        applyPalette(data.popupPalette);
+        applyCustomAccent(data.popupCustomAccent);
+    };
+
     if (storageArea) {
-        storageArea.get(["popupTheme"], (data) => {
-            if (data?.popupTheme === "light" || data?.popupTheme === "dark") {
-                applyTheme(data.popupTheme);
-            } else {
-                applyTheme(null);
-            }
+        storageArea.get(["popupTheme", "popupPalette", "popupCustomAccent"], (data) => {
+            applyAppearanceData(data || {});
         });
     } else {
         applyTheme(null);
+        applyPalette("neutral");
     }
+
+    browserAPI?.storage?.onChanged?.addListener((changes, areaName) => {
+        if (areaName !== "local") return;
+        if (!changes.popupTheme && !changes.popupPalette && !changes.popupCustomAccent) return;
+        storageArea?.get(["popupTheme", "popupPalette", "popupCustomAccent"], (data) => {
+            applyAppearanceData(data || {});
+        });
+    });
 
     window.matchMedia?.("(prefers-color-scheme: dark)").addEventListener?.("change", () => {
         if (!root.getAttribute("data-theme")) {
@@ -58,7 +108,7 @@ function initThemeToggle() {
     toggleBtn?.addEventListener("click", () => {
         const next = getEffectiveTheme() === "dark" ? "light" : "dark";
         applyTheme(next);
-        storageArea?.set({ popupTheme: next });
+        storageArea?.set({ popupTheme: next, popupThemeMode: next });
     });
 }
 
