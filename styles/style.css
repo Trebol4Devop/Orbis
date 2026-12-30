@@ -3491,11 +3491,217 @@ button:active {
 
 .info-item {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     gap: 0.85rem;
     background: var(--input-bg);
     border-radius: 14px;
     padding: 0.85rem 1rem;
+}
+
+.info-item-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.info-tour-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+    padding: 0.95rem 1.05rem;
+    border-radius: 14px;
+    background: var(--accent-blue-soft);
+    flex-wrap: wrap;
+}
+
+.info-tour-banner strong {
+    display: block;
+    font-size: var(--fs-base);
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.15rem;
+}
+
+.info-tour-banner p {
+    font-size: var(--fs-xs);
+    line-height: 1.45;
+    color: var(--text-secondary);
+    max-width: 34ch;
+}
+
+.info-try-btn {
+    min-height: 36px;
+    padding: 0.35rem 0.8rem;
+    border: none;
+    border-radius: var(--radius-md);
+    background: var(--card-bg);
+    color: var(--text-primary);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.info-try-btn:hover {
+    background: var(--accent-blue);
+    color: var(--accent-on);
+}
+
+/* Recorrido guiado */
+.tour-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
+    pointer-events: auto;
+}
+
+.tour-layer[hidden] {
+    display: none;
+}
+
+.tour-backdrop {
+    position: fixed;
+    inset: 0;
+    background: var(--scrim);
+}
+
+.tour-backdrop[hidden],
+.tour-spotlight[hidden],
+.tour-demo-badge[hidden] {
+    display: none;
+}
+
+.tour-spotlight {
+    position: fixed;
+    border-radius: 14px;
+    box-shadow: 0 0 0 9999px var(--scrim), 0 0 0 2px var(--accent-blue);
+    pointer-events: none;
+    transition: top 0.24s var(--ease-enter), left 0.24s var(--ease-enter), width 0.24s var(--ease-enter), height 0.24s var(--ease-enter);
+}
+
+.tour-popover {
+    position: fixed;
+    z-index: 5010;
+    background: var(--menu-panel-bg);
+    color: var(--text-primary);
+    border-radius: var(--radius-lg);
+    padding: 1.1rem 1.2rem;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    transition: top 0.24s var(--ease-enter), left 0.24s var(--ease-enter);
+}
+
+.tour-popover-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.tour-step-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+}
+
+.tour-step-count {
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+.tour-demo-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.16rem 0.5rem;
+    border-radius: var(--radius-pill);
+    background: var(--accent-orange-soft);
+    color: var(--accent-orange);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    line-height: 1.2;
+    width: fit-content;
+}
+
+.tour-close-btn {
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.tour-close-btn:hover {
+    background: var(--hover-surface);
+    color: var(--text-primary);
+}
+
+.tour-title {
+    font-size: var(--fs-md);
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.25;
+}
+
+.tour-text {
+    font-size: var(--fs-sm);
+    line-height: 1.5;
+    color: var(--text-secondary);
+}
+
+.tour-progress {
+    width: 100%;
+    height: 4px;
+    border-radius: var(--radius-pill);
+    background: var(--input-bg);
+    overflow: hidden;
+    margin-top: 0.15rem;
+}
+
+.tour-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--accent-blue);
+    border-radius: inherit;
+    transition: width 0.25s var(--ease-enter);
+}
+
+.tour-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+}
+
+.tour-nav-btn {
+    min-height: 38px;
+    padding: 0.4rem 0.9rem;
+    font-size: var(--fs-sm);
+}
+
+.tour-demo-card,
+.tour-demo-task {
+    pointer-events: none;
+    box-shadow: inset 0 0 0 2px var(--accent-orange);
+}
+
+.tour-demo-card .tour-demo-badge {
+    margin-bottom: 0.4rem;
+}
+
+.modal.is-tour-preview .modal-content {
+    pointer-events: none;
 }
 
 .info-item i {

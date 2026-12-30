@@ -844,69 +844,88 @@
 
     <div id="info-modal" class="modal" data-drawer="left">
         <div class="modal-content modal-md info-content">
+            <div class="info-tour-banner">
+                <div>
+                    <strong>Recorrido interactivo</strong>
+                    <p>Explora la interfaz paso a paso con ejemplos temporales que se borran automáticamente al salir.</p>
+                </div>
+                <button id="btn-start-full-tour" class="btn-action-primary" type="button">
+                    <i class="ph-bold ph-play" aria-hidden="true"></i>
+                    <span>Iniciar guía</span>
+                </button>
+            </div>
             <div class="info-list">
                 <div class="info-item">
                     <i class="ph-bold ph-compass" aria-hidden="true"></i>
-                    <div>
+                    <div class="info-item-body">
                         <strong>Resumen</strong>
-                        <p>Pulsa el logotipo de Orbis en la parte superior para ver la clase activa o próxima, Pomodoro, tareas pendientes y tiempo registrado.</p>
+                        <p>Pulsa el logotipo de Orbis para ver la clase activa o próxima, Pomodoro, tareas pendientes y tiempo registrado.</p>
                     </div>
+                    <button class="info-try-btn" type="button" data-tour-id="resumen" aria-label="Probar recorrido de Resumen">Probar</button>
                 </div>
                 <div class="info-item">
                     <i class="ph-fill ph-video-camera" aria-hidden="true"></i>
-                    <div>
+                    <div class="info-item-body">
                         <strong>Clases</strong>
-                        <p>Crea, edita o elimina clases con horario y días. Añade tiempo extra desde cada tarjeta y usa el interruptor superior para sincronizar tareas desde el portal.</p>
+                        <p>Crea, edita o borra varias clases a la vez con Eliminar varias. Usa el interruptor superior para sincronizar tus clases y enlaces de Google Meet.</p>
                     </div>
+                    <button class="info-try-btn" type="button" data-tour-id="clases" aria-label="Probar recorrido de Clases">Probar</button>
                 </div>
                 <div class="info-item">
                     <i class="ph-fill ph-kanban" aria-hidden="true"></i>
-                    <div>
+                    <div class="info-item-body">
                         <strong>Tareas</strong>
-                        <p>Añade tareas manualmente o desde capturas. Filtra por estado (Hoy, Vencidas, Pendientes o Completadas), prioridad o materia. Pulsa cualquier tarjeta para editar todos sus campos o arrástrala al calendario.</p>
+                        <p>Añade tareas manualmente o desde capturas. Filtra por estado, prioridad o materia, edita cualquier tarjeta o arrástrala al calendario.</p>
                     </div>
+                    <button class="info-try-btn" type="button" data-tour-id="tareas" aria-label="Probar recorrido de Tareas">Probar</button>
                 </div>
                 <div class="info-item">
                     <i class="ph-fill ph-calendar-blank" aria-hidden="true"></i>
-                    <div>
+                    <div class="info-item-body">
                         <strong>Calendario</strong>
                         <p>Consulta las entregas del mes y arrastra tareas entre días. En móvil se muestran barras de color según prioridad.</p>
                     </div>
+                    <button class="info-try-btn" type="button" data-tour-id="calendario" aria-label="Probar recorrido de Calendario">Probar</button>
                 </div>
                 <div class="info-item">
                     <i class="ph-fill ph-notepad" aria-hidden="true"></i>
-                    <div>
+                    <div class="info-item-body">
                         <strong>Notas</strong>
-                        <p>Recibe transcripciones de Google Meet y escribe o lee apuntes en Markdown. Los botones de solo icono permiten alternar edición y vista previa, copiar, descargar .md, guardar o abrir el historial y borrar.</p>
+                        <p>Recibe transcripciones de Google Meet y escribe o lee apuntes en Markdown con vista previa, copia, descarga .md e historial.</p>
                     </div>
+                    <button class="info-try-btn" type="button" data-tour-id="notas" aria-label="Probar recorrido de Notas">Probar</button>
                 </div>
                 <div class="info-item">
                     <i class="ph-fill ph-hourglass-high" aria-hidden="true"></i>
-                    <div>
+                    <div class="info-item-body">
                         <strong>Pomodoro</strong>
                         <p>Ajusta los minutos de trabajo y descanso. Al completar un bloque, pulsa Aceptar para registrar el tiempo y continuar.</p>
                     </div>
+                    <button class="info-try-btn" type="button" data-tour-id="pomodoro" aria-label="Probar recorrido de Pomodoro">Probar</button>
                 </div>
                 <div class="info-item">
                     <i class="ph-fill ph-timer" aria-hidden="true"></i>
-                    <div>
+                    <div class="info-item-body">
                         <strong>Temporizadores</strong>
                         <p>Pulsa una tarjeta para expandirla y Escape o clic fuera para volver. El icono de lápiz permite renombrar la categoría o fijar una meta diaria.</p>
                     </div>
+                    <button class="info-try-btn" type="button" data-tour-id="tiempos" aria-label="Probar recorrido de Temporizadores">Probar</button>
                 </div>
                 <div class="info-item">
                     <i class="ph-bold ph-key" aria-hidden="true"></i>
-                    <div>
+                    <div class="info-item-body">
                         <strong>API y NotebookLM</strong>
-                        <p>Guarda tu API Key de IA (AIza, AQ., gsk_ o sk-or-) en el botón de llave; permanece en el navegador. Las credenciales OAuth de NotebookLM se configuran en el archivo .env local.</p>
+                        <p>Guarda tu API Key de IA en el botón de llave; permanece en el navegador. Las credenciales OAuth de NotebookLM se configuran en el archivo .env local.</p>
                     </div>
+                    <button class="info-try-btn" type="button" data-tour-id="api" aria-label="Ver ubicación de API">Ver</button>
                 </div>
                 <div class="info-item">
                     <i class="ph-bold ph-palette" aria-hidden="true"></i>
-                    <div>
+                    <div class="info-item-body">
                         <strong>Apariencia</strong>
-                        <p>Desde el icono de paleta puedes elegir tema claro, oscuro o del sistema, cambiar la tipografía y cargar un fondo de pantalla local con control de atenuación.</p>
+                        <p>Elige tema claro, oscuro o del sistema, selecciona entre 6 paletas de color, cambia la tipografía y aplica un fondo en el área principal.</p>
                     </div>
+                    <button class="info-try-btn" type="button" data-tour-id="apariencia" aria-label="Ver ubicación de Apariencia">Ver</button>
                 </div>
             </div>
             <div class="modal-footer">
