@@ -8,6 +8,7 @@ import { initNavigation } from "./features/navigation.js?v=2";
 import { initNotes } from "./features/notes.js?v=6";
 import { initSummary } from "./features/summary.js";
 import { initCustomSelects } from "./core/custom-select.js";
+import { initTour } from "./features/tour.js";
 
 function initGlobalBridge() {
     window.DevScheduleApp = {
@@ -48,6 +49,7 @@ function bootstrap() {
         initNotes,
         initSummary,
         initCustomSelects,
+        initTour,
         initGlobalShortcuts
     ];
 
