@@ -1,7 +1,73 @@
 const THEME_KEY = "devScheduleTheme";
+const PALETTE_KEY = "devSchedulePalette";
+const CUSTOM_ACCENT_KEY = "devScheduleCustomAccent";
 const FONT_KEY = "devScheduleFont";
 const WALLPAPER_KEY = "devScheduleWallpaper";
 const WALLPAPER_DIM_KEY = "devScheduleWallpaperDim";
+
+const PALETTE_OPTIONS = new Set([
+    "neutral", "ocean", "forest", "amber", "lavender", "rose",
+    "nord", "sunset", "matcha", "cyber", "espresso", "sakura",
+    "indigo", "copper", "mint", "crimson", "solar", "graphite"
+]);
+
+function hexToRgb(hex) {
+    if (!/^#[0-9a-f]{6}$/i.test(hex || "")) return null;
+    const n = parseInt(hex.slice(1), 16);
+    return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+}
+
+function getRelativeLuminance({ r, g, b }) {
+    const ch = [r, g, b].map((v) => {
+        const s = v / 255;
+        return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
+}
+
+function applyCustomAccent(hex) {
+    const rootStyle = document.documentElement.style;
+    const input = document.getElementById("appearance-custom-accent");
+    const hexLabel = document.getElementById("appearance-accent-hex");
+    const resetBtn = document.getElementById("btn-accent-reset");
+
+    const rgb = hexToRgb(hex);
+    if (!rgb) {
+        rootStyle.removeProperty("--accent-blue");
+        rootStyle.removeProperty("--accent-blue-soft");
+        rootStyle.removeProperty("--accent-on");
+        rootStyle.removeProperty("--card-upcoming-border");
+        if (hexLabel) {
+            hexLabel.textContent = "";
+            hexLabel.hidden = true;
+        }
+        if (resetBtn) resetBtn.hidden = true;
+        try {
+            localStorage.removeItem(CUSTOM_ACCENT_KEY);
+        } catch {}
+        return;
+    }
+
+    const lum = getRelativeLuminance(rgb);
+    const onColor = lum > 0.36 ? "#141414" : "#f7f7f7";
+    const normalizedHex = hex.toLowerCase();
+
+    rootStyle.setProperty("--accent-blue", normalizedHex);
+    rootStyle.setProperty("--accent-blue-soft", `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.16)`);
+    rootStyle.setProperty("--accent-on", onColor);
+    rootStyle.setProperty("--card-upcoming-border", normalizedHex);
+
+    if (input) input.value = normalizedHex;
+    if (hexLabel) {
+        hexLabel.textContent = normalizedHex.toUpperCase();
+        hexLabel.hidden = false;
+    }
+    if (resetBtn) resetBtn.hidden = false;
+
+    try {
+        localStorage.setItem(CUSTOM_ACCENT_KEY, normalizedHex);
+    } catch {}
+}
 
 const FONT_OPTIONS = {
     sans: {
@@ -70,15 +136,38 @@ function resolveTheme(mode) {
         : "light";
 }
 
+function syncThemeColorMeta() {
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (!themeMeta) return;
+    const shellBg = getComputedStyle(document.documentElement).getPropertyValue("--shell-bg").trim();
+    if (shellBg) {
+        themeMeta.setAttribute("content", shellBg);
+    }
+}
+
+function applyPalette(paletteId) {
+    const normalized = PALETTE_OPTIONS.has(paletteId) ? paletteId : "neutral";
+    document.documentElement.setAttribute("data-palette", normalized);
+    syncThemeColorMeta();
+
+    document.querySelectorAll("[data-palette-option]").forEach((btn) => {
+        const active = btn.getAttribute("data-palette-option") === normalized;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-pressed", String(active));
+    });
+
+    try {
+        localStorage.setItem(PALETTE_KEY, normalized);
+    } catch {}
+
+    return normalized;
+}
+
 function applyThemeMode(mode) {
     const normalized = mode === "light" || mode === "dark" || mode === "system" ? mode : "system";
     const resolved = resolveTheme(normalized);
     document.documentElement.setAttribute("data-theme", resolved);
-
-    const themeMeta = document.querySelector('meta[name="theme-color"]');
-    if (themeMeta) {
-        themeMeta.setAttribute("content", resolved === "dark" ? "#0e0e0e" : "#ececec");
-    }
+    syncThemeColorMeta();
 
     document.querySelectorAll("[data-theme-option]").forEach((btn) => {
         const active = btn.getAttribute("data-theme-option") === normalized;
@@ -194,6 +283,8 @@ export function initAppearance() {
     };
 
     let savedTheme = "system";
+    let savedPalette = "neutral";
+    let savedCustomAccent = "";
     let savedFont = "sans";
     let savedWallpaper = "";
     let savedDim = 45;
@@ -202,6 +293,14 @@ export function initAppearance() {
         const storedTheme = localStorage.getItem(THEME_KEY);
         if (storedTheme === "light" || storedTheme === "dark" || storedTheme === "system") {
             savedTheme = storedTheme;
+        }
+        const storedPalette = localStorage.getItem(PALETTE_KEY);
+        if (storedPalette && PALETTE_OPTIONS.has(storedPalette)) {
+            savedPalette = storedPalette;
+        }
+        const storedAccent = localStorage.getItem(CUSTOM_ACCENT_KEY);
+        if (storedAccent && /^#[0-9a-f]{6}$/i.test(storedAccent)) {
+            savedCustomAccent = storedAccent;
         }
         const storedFont = localStorage.getItem(FONT_KEY);
         if (storedFont && FONT_OPTIONS[storedFont]) {
@@ -214,6 +313,10 @@ export function initAppearance() {
         }
     } catch {}
 
+    applyPalette(savedPalette);
+    if (savedCustomAccent) {
+        applyCustomAccent(savedCustomAccent);
+    }
     applyThemeMode(savedTheme);
     applyFont(savedFont);
     applyWallpaper(savedWallpaper, savedDim);
@@ -241,6 +344,45 @@ export function initAppearance() {
             const mode = btn.getAttribute("data-theme-option") || "system";
             applyThemeMode(mode);
         });
+    });
+
+    const moreToggle = document.getElementById("btn-palettes-toggle");
+    const primaryPalettes = document.getElementById("appearance-palettes-primary");
+    const morePanel = document.getElementById("appearance-palettes-more");
+    const customAccentInput = document.getElementById("appearance-custom-accent");
+    const resetAccentBtn = document.getElementById("btn-accent-reset");
+
+    const setMoreOpen = (open) => {
+        if (!morePanel || !moreToggle) return;
+        if (primaryPalettes) primaryPalettes.hidden = open;
+        morePanel.hidden = !open;
+        if (open) morePanel.scrollTop = 0;
+        moreToggle.setAttribute("aria-expanded", String(open));
+        moreToggle.classList.toggle("is-open", open);
+        const label = moreToggle.querySelector("span");
+        if (label) {
+            label.textContent = open ? "Principales" : "Ver más (12)";
+        }
+    };
+
+    moreToggle?.addEventListener("click", () => {
+        setMoreOpen(morePanel?.hidden ?? false);
+    });
+
+    document.querySelectorAll("[data-palette-option]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const palette = btn.getAttribute("data-palette-option") || "neutral";
+            applyCustomAccent("");
+            applyPalette(palette);
+        });
+    });
+
+    customAccentInput?.addEventListener("input", () => {
+        applyCustomAccent(customAccentInput.value);
+    });
+
+    resetAccentBtn?.addEventListener("click", () => {
+        applyCustomAccent("");
     });
 
     fontSelect?.addEventListener("change", () => {
