@@ -163,20 +163,110 @@ function broadcastToDashboard() {
     });
 }
 
+const AUTO_SCRAPE_STATE_KEY = "orbisAutoScrapeState";
+const AUTO_SCRAPE_TIMEOUT_MS = 45000;
+const OFFICIAL_FETCH_TIMEOUT_MS = 8000;
+const SCHEDULE_URL = "https://infoestudiantes.ingenieria.usac.edu.gt/horarioCursosAsignados";
+const DEFAULT_YEAR = "2026";
+const DEFAULT_PERIOD_CODE = "05";
+const DEFAULT_LINKS_URL = `https://dashboardacademico.ingenieria.usac.edu.gt/cursos-en-linea?anio=${DEFAULT_YEAR}&periodo=${DEFAULT_PERIOD_CODE}`;
+
 let officialScheduleCache = {
     url: "",
     fetchedAt: 0,
     rows: []
 };
-let autoScrapeTabId = null;
 let autoScrapeTimeout = null;
-let autoScrapeStep = null;
-let rootRedirectAttempts = 0;
-let currentLinksUrl = "https://dashboardacademico.ingenieria.usac.edu.gt/cursos-en-linea?anio=2026&periodo=05";
-let sessionScrapedLinks = [];
-let sessionScrapedSchedules = [];
-let sessionDebugLogs = [];
-let sessionFinalCount = 0;
+let autoScrapeQueue = Promise.resolve();
+
+function runAutoScrapeOp(fn) {
+    const next = autoScrapeQueue.then(fn, fn);
+    autoScrapeQueue = next.catch((err) => {
+        console.warn("[Background] Error en operación de sincronización:", err);
+    });
+    return next;
+}
+
+function loadAutoScrapeState() {
+    return new Promise((resolve) => {
+        chrome.storage.local.get({ [AUTO_SCRAPE_STATE_KEY]: null }, (data) => {
+            if (chrome.runtime.lastError) {
+                resolve(null);
+                return;
+            }
+            resolve(data?.[AUTO_SCRAPE_STATE_KEY] || null);
+        });
+    });
+}
+
+function saveAutoScrapeState(state) {
+    return new Promise((resolve) => {
+        const op = state
+            ? chrome.storage.local.set({ [AUTO_SCRAPE_STATE_KEY]: state })
+            : chrome.storage.local.remove(AUTO_SCRAPE_STATE_KEY);
+        Promise.resolve(op).catch(() => {}).finally(resolve);
+    });
+}
+
+function clearAutoScrapeTimer() {
+    if (autoScrapeTimeout) {
+        clearTimeout(autoScrapeTimeout);
+        autoScrapeTimeout = null;
+    }
+}
+
+function scheduleAutoScrapeTimeout(tabId, delayMs = AUTO_SCRAPE_TIMEOUT_MS) {
+    clearAutoScrapeTimer();
+    autoScrapeTimeout = setTimeout(() => {
+        runAutoScrapeOp(async () => {
+            const state = await loadAutoScrapeState();
+            if (!state || state.tabId !== tabId) return;
+            try {
+                const t = await chrome.tabs.get(tabId);
+                if (t) {
+                    state.debugLogs = Array.isArray(state.debugLogs) ? state.debugLogs : [];
+                    state.debugLogs.push({ source: "timeout", url: t.url || "", title: t.title || "" });
+                }
+            } catch {}
+            await cleanupAutoScrapeTab(state);
+        });
+    }, delayMs);
+}
+
+function isValidMeetingUrl(url) {
+    if (!url) return false;
+    try {
+        const u = new URL(url.trim());
+        if (!/^https?:$/i.test(u.protocol)) return false;
+        const host = u.hostname.toLowerCase();
+        if (host.includes("ingenieria.usac.edu.gt")) return false;
+        const path = u.pathname.replace(/\/+$/, "");
+        if (host === "meet.google.com") return path.length > 1;
+        if (host === "zoom.us" || host.endsWith(".zoom.us")) return path.length > 1;
+        if (host === "teams.microsoft.com" || host.endsWith(".teams.microsoft.com")) return path.length > 1;
+        return false;
+    } catch {
+        return false;
+    }
+}
+
+function sanitizeScrapedClass(cls) {
+    if (!cls || typeof cls !== "object") return cls;
+    const rawUrl = typeof cls.url === "string" ? cls.url.trim() : "";
+    if (!rawUrl || isValidMeetingUrl(rawUrl)) {
+        return cls;
+    }
+    return {
+        ...cls,
+        url: "",
+        platform: "Web"
+    };
+}
+
+function sanitizeScrapedClasses(list) {
+    if (!Array.isArray(list)) return [];
+    return list.map(sanitizeScrapedClass);
+}
 
 function getActiveUsacScheduleUrls() {
     const month = new Date().getMonth();
@@ -265,8 +355,10 @@ async function fetchOfficialScheduleRows() {
     }
 
     for (const url of urls) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), OFFICIAL_FETCH_TIMEOUT_MS);
         try {
-            const res = await fetch(url);
+            const res = await fetch(url, { signal: controller.signal });
             if (!res.ok) continue;
             const html = await res.text();
             const parsed = parseFiusacHorariosHtml(html);
@@ -276,6 +368,8 @@ async function fetchOfficialScheduleRows() {
             }
         } catch (e) {
             console.warn(`[Background] Error obteniendo horarios FIUSAC (${url}):`, e);
+        } finally {
+            clearTimeout(timer);
         }
     }
     return [];
@@ -409,8 +503,8 @@ function normalizeMeetingUrl(url) {
 function deduplicateFinalClasses(list) {
     if (!Array.isArray(list) || list.length === 0) return [];
     const out = [];
-    const seenNameSched = new Set();
-    const seenUrlSched = new Set();
+    const byNameSched = new Map();
+    const byUrlSched = new Map();
 
     list.forEach(cls => {
         const normName = normalizeStr((cls.name || "").replace(/^(lab|laboratorio|práctica|practica)\s+/i, ""));
@@ -420,12 +514,19 @@ function deduplicateFinalClasses(list) {
         const normUrl = normalizeMeetingUrl(cls.url);
         const urlKey = normUrl ? `${normUrl}|${schedKey}` : "";
 
-        if (seenNameSched.has(nameKey) || (urlKey && seenUrlSched.has(urlKey))) {
+        const existing = byNameSched.get(nameKey) || (urlKey ? byUrlSched.get(urlKey) : null);
+        if (existing) {
+            if (!existing.url && cls.url) {
+                existing.url = cls.url;
+                existing.platform = cls.platform;
+                if (urlKey) byUrlSched.set(urlKey, existing);
+            }
             return;
         }
-        seenNameSched.add(nameKey);
-        if (urlKey) seenUrlSched.add(urlKey);
-        out.push(cls);
+        const entry = { ...cls };
+        byNameSched.set(nameKey, entry);
+        if (urlKey) byUrlSched.set(urlKey, entry);
+        out.push(entry);
     });
 
     return out;
@@ -447,146 +548,235 @@ function deduplicateScrapedTasks(list) {
     return out;
 }
 
-function cleanupAutoScrapeTab() {
-    if (autoScrapeTimeout) {
-        clearTimeout(autoScrapeTimeout);
-        autoScrapeTimeout = null;
+async function cleanupAutoScrapeTab(overrideState = null) {
+    clearAutoScrapeTimer();
+    const state = overrideState || await loadAutoScrapeState();
+    const tabToClose = state?.tabId ?? null;
+    const finalCount = state?.finalCount ?? 0;
+    const debugLogs = Array.isArray(state?.debugLogs) ? state.debugLogs : [];
+
+    // Limpiar el estado antes de cerrar la pestaña evita que onRemoved retransmita el cierre.
+    await saveAutoScrapeState(null);
+    await Promise.resolve(chrome.storage.local.set({ orbisTestTarget: null })).catch(() => {});
+
+    if (tabToClose !== null) {
+        try {
+            await chrome.tabs.remove(tabToClose);
+        } catch (err) {
+            console.warn("[Background] No se pudo cerrar la pestaña de sincronización:", err);
+        }
     }
-    autoScrapeStep = null;
-    chrome.storage.local.set({ orbisTestTarget: null });
-    if (autoScrapeTabId !== null) {
-        const tabToClose = autoScrapeTabId;
-        autoScrapeTabId = null;
-        chrome.tabs.remove(tabToClose).catch(() => {});
-    }
+
     broadcastMessageToDashboard({
         type: "USAC_SYNC_STATUS",
         syncing: false,
-        count: sessionFinalCount,
-        debug: sessionDebugLogs
+        count: finalCount,
+        debug: debugLogs
     });
 }
 
-function advanceOrFinishAutoScrape(senderTabId) {
-    if (!senderTabId || senderTabId !== autoScrapeTabId) return;
+async function advanceOrFinishAutoScrape(state) {
+    if (!state || !state.tabId) return;
 
-    if (autoScrapeStep === "links") {
-        autoScrapeStep = "schedule";
-        rootRedirectAttempts = 0;
-        chrome.tabs.update(autoScrapeTabId, {
-            url: "https://infoestudiantes.ingenieria.usac.edu.gt/horarioCursosAsignados"
-        }).catch(() => {
-            cleanupAutoScrapeTab();
-        });
+    if (state.step === "links") {
+        state.step = "schedule";
+        state.rootRedirectAttempts = 0;
+        await saveAutoScrapeState(state);
+        try {
+            await chrome.tabs.update(state.tabId, { url: SCHEDULE_URL });
+        } catch {
+            await cleanupAutoScrapeTab(state);
+        }
         return;
     }
 
-    const combined = mergeLinksAndSchedules(sessionScrapedLinks, sessionScrapedSchedules);
-    enrichClassesWithOfficialSchedule(combined).then((enrichedList) => {
-        const finalList = deduplicateFinalClasses(enrichedList);
-        sessionFinalCount = finalList.length;
-        chrome.storage.local.set({ scrapedClasses: finalList, lastUsacSyncAt: Date.now() }, () => {
-            broadcastMessageToDashboard({ type: "NEW_SCRAPED_CLASSES", classes: finalList });
-            cleanupAutoScrapeTab();
-        });
-    }).catch(() => {
-        cleanupAutoScrapeTab();
-    });
+    try {
+        const links = sanitizeScrapedClasses(state.links);
+        const schedules = sanitizeScrapedClasses(state.schedules);
+        const combined = mergeLinksAndSchedules(links, schedules);
+        const enrichedList = await enrichClassesWithOfficialSchedule(combined);
+        const finalList = deduplicateFinalClasses(sanitizeScrapedClasses(enrichedList));
+        state.finalCount = finalList.length;
+        await Promise.resolve(chrome.storage.local.set({ scrapedClasses: finalList, lastUsacSyncAt: Date.now() }));
+        broadcastMessageToDashboard({ type: "NEW_SCRAPED_CLASSES", classes: finalList });
+    } catch (err) {
+        console.warn("[Background] Error finalizando sincronización:", err);
+    } finally {
+        await cleanupAutoScrapeTab(state);
+    }
 }
 
 function triggerBackgroundUsacScrape(options = {}) {
-    if (autoScrapeTabId !== null) {
-        broadcastMessageToDashboard({ type: "USAC_SYNC_STATUS", syncing: true });
-        return;
-    }
-
-    sessionScrapedLinks = [];
-    sessionScrapedSchedules = [];
-    sessionDebugLogs = [];
-    sessionFinalCount = 0;
-    rootRedirectAttempts = 0;
-    autoScrapeStep = "links";
-
-    const targetYear = (options && options.year) ? String(options.year) : "2026";
-    const targetPeriodCode = (options && options.periodCode) ? String(options.periodCode) : "05";
-    const targetPeriodLabel = (options && options.period) ? String(options.period) : "segundo semestre";
-    currentLinksUrl = `https://dashboardacademico.ingenieria.usac.edu.gt/cursos-en-linea?anio=${encodeURIComponent(targetYear)}&periodo=${encodeURIComponent(targetPeriodCode)}`;
-
-    const testTarget = {
-        year: targetYear,
-        period: targetPeriodLabel,
-        periodCode: targetPeriodCode
-    };
-
-    chrome.storage.local.set({ orbisTestTarget: testTarget }, () => {
-        broadcastMessageToDashboard({ type: "USAC_SYNC_STATUS", syncing: true });
-        chrome.tabs.create({
-            url: currentLinksUrl,
-            active: false
-        }, (tab) => {
-            if (chrome.runtime.lastError || !tab?.id) {
-                cleanupAutoScrapeTab();
+    runAutoScrapeOp(async () => {
+        const existing = await loadAutoScrapeState();
+        if (existing?.tabId) {
+            const isRecent = Date.now() - (existing.startedAt || 0) < AUTO_SCRAPE_TIMEOUT_MS;
+            let tabAlive = false;
+            try {
+                tabAlive = Boolean(await chrome.tabs.get(existing.tabId));
+            } catch {}
+            if (tabAlive && isRecent) {
+                broadcastMessageToDashboard({ type: "USAC_SYNC_STATUS", syncing: true });
                 return;
             }
-            autoScrapeTabId = tab.id;
-            autoScrapeTimeout = setTimeout(() => {
-                chrome.tabs.get(autoScrapeTabId, (t) => {
-                    if (!chrome.runtime.lastError && t) {
-                        sessionDebugLogs.push({ source: "timeout", url: t.url || "", title: t.title || "" });
-                    }
-                    cleanupAutoScrapeTab();
-                });
-            }, 45000);
-        });
+            await cleanupAutoScrapeTab(existing);
+        }
+
+        const targetYear = (options && options.year) ? String(options.year) : DEFAULT_YEAR;
+        const targetPeriodCode = (options && options.periodCode) ? String(options.periodCode) : DEFAULT_PERIOD_CODE;
+        const targetPeriodLabel = (options && options.period) ? String(options.period) : "segundo semestre";
+        const linksUrl = `https://dashboardacademico.ingenieria.usac.edu.gt/cursos-en-linea?anio=${encodeURIComponent(targetYear)}&periodo=${encodeURIComponent(targetPeriodCode)}`;
+
+        const testTarget = {
+            year: targetYear,
+            period: targetPeriodLabel,
+            periodCode: targetPeriodCode
+        };
+
+        await Promise.resolve(chrome.storage.local.set({ orbisTestTarget: testTarget })).catch(() => {});
+        broadcastMessageToDashboard({ type: "USAC_SYNC_STATUS", syncing: true });
+
+        try {
+            const tab = await chrome.tabs.create({
+                url: linksUrl,
+                active: false
+            });
+            if (!tab?.id) {
+                await cleanupAutoScrapeTab(null);
+                return;
+            }
+            const nextState = {
+                tabId: tab.id,
+                step: "links",
+                rootRedirectAttempts: 0,
+                linksUrl,
+                links: [],
+                schedules: [],
+                debugLogs: [],
+                finalCount: 0,
+                startedAt: Date.now()
+            };
+            await saveAutoScrapeState(nextState);
+            scheduleAutoScrapeTimeout(tab.id);
+        } catch {
+            await cleanupAutoScrapeTab(null);
+        }
     });
 }
 
 chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
-    if (tabId !== autoScrapeTabId || changeInfo.status !== "complete" || !tab?.url) return;
-    try {
-        const u = new URL(tab.url);
-        if (u.hostname === "dashboardacademico.ingenieria.usac.edu.gt" && (u.pathname === "/" || u.pathname === "" || u.pathname === "/dashboard")) {
-            if (rootRedirectAttempts < 1) {
-                rootRedirectAttempts += 1;
-                const nextUrl = autoScrapeStep === "schedule"
-                    ? "https://infoestudiantes.ingenieria.usac.edu.gt/horarioCursosAsignados"
-                    : currentLinksUrl;
-                chrome.tabs.update(tabId, { url: nextUrl }).catch(() => {});
-            } else if (autoScrapeStep === "schedule") {
-                sessionDebugLogs.push({
-                    source: "schedule-redirect",
+    if (changeInfo.status !== "complete" || !tab?.url) return;
+    runAutoScrapeOp(async () => {
+        const state = await loadAutoScrapeState();
+        if (!state || tabId !== state.tabId) return;
+
+        // Reprogramar el cierre automático si el service worker se reinició.
+        const remainingMs = Math.max(1000, AUTO_SCRAPE_TIMEOUT_MS - (Date.now() - (state.startedAt || 0)));
+        if (Date.now() - (state.startedAt || 0) >= AUTO_SCRAPE_TIMEOUT_MS) {
+            state.debugLogs = Array.isArray(state.debugLogs) ? state.debugLogs : [];
+            state.debugLogs.push({ source: "timeout", url: tab.url, title: tab.title || "" });
+            await cleanupAutoScrapeTab(state);
+            return;
+        }
+        if (!autoScrapeTimeout) {
+            scheduleAutoScrapeTimeout(tabId, remainingMs);
+        }
+
+        try {
+            const u = new URL(tab.url);
+            const host = u.hostname.toLowerCase();
+            const path = u.pathname || "/";
+
+            if (host === "auth.ingenieria.usac.edu.gt") {
+                const creds = await new Promise((resolve) => {
+                    chrome.storage.sync.get({ autoLoginUEDI: false, uediUsername: "", uediPassword: "" }, (data) => {
+                        resolve(data || {});
+                    });
+                });
+                const hasAutoLogin = Boolean(creds.autoLoginUEDI && creds.uediUsername && creds.uediPassword);
+                if (!hasAutoLogin) {
+                    state.debugLogs = Array.isArray(state.debugLogs) ? state.debugLogs : [];
+                    state.debugLogs.push({
+                        source: "auth-redirect",
+                        url: tab.url,
+                        title: tab.title || "",
+                        bodySnippet: "Redirigido a inicio de sesión sin autologin configurado"
+                    });
+                    await cleanupAutoScrapeTab(state);
+                } else {
+                    scheduleAutoScrapeTimeout(tabId, Math.min(remainingMs, 15000));
+                }
+                return;
+            }
+
+            if (host === "dashboardacademico.ingenieria.usac.edu.gt" && (path === "/" || path === "" || path === "/dashboard")) {
+                if ((state.rootRedirectAttempts || 0) < 1) {
+                    state.rootRedirectAttempts = (state.rootRedirectAttempts || 0) + 1;
+                    await saveAutoScrapeState(state);
+                    const nextUrl = state.step === "schedule" ? SCHEDULE_URL : (state.linksUrl || DEFAULT_LINKS_URL);
+                    chrome.tabs.update(tabId, { url: nextUrl }).catch(() => {});
+                } else {
+                    state.debugLogs = Array.isArray(state.debugLogs) ? state.debugLogs : [];
+                    state.debugLogs.push({
+                        source: state.step === "schedule" ? "schedule-redirect" : "links-redirect",
+                        url: tab.url,
+                        title: tab.title || "",
+                        bodySnippet: "El portal redirigió al dashboard sin sesión activa"
+                    });
+                    await advanceOrFinishAutoScrape(state);
+                }
+                return;
+            }
+
+            // Cerrar o avanzar si el portal redirigió a una ruta donde no corre el scraper.
+            const isExpectedLinksPage = host === "dashboardacademico.ingenieria.usac.edu.gt" && path.startsWith("/cursos-en-linea");
+            const isExpectedSchedulePage = host === "infoestudiantes.ingenieria.usac.edu.gt" && path.startsWith("/horarioCursosAsignados");
+            const isAuthCallback = /callback|oauth|oidc|sso/i.test(path);
+            if (!isExpectedLinksPage && !isExpectedSchedulePage && !isAuthCallback) {
+                state.debugLogs = Array.isArray(state.debugLogs) ? state.debugLogs : [];
+                state.debugLogs.push({
+                    source: "unexpected-redirect",
                     url: tab.url,
                     title: tab.title || "",
-                    bodySnippet: "infoestudiantes redirigió al dashboard (sin sesión activa en infoestudiantes)"
+                    bodySnippet: "La pestaña redirigió a una ruta no soportada por el scraper"
                 });
-                advanceOrFinishAutoScrape(tabId);
+                await advanceOrFinishAutoScrape(state);
+            } else if (isAuthCallback) {
+                scheduleAutoScrapeTimeout(tabId, Math.min(remainingMs, 10000));
             }
-        }
-    } catch (e) {}
+        } catch {}
+    });
 });
 
 chrome.tabs.onRemoved.addListener((tabId) => {
-    if (tabId === autoScrapeTabId) {
-        if (autoScrapeTimeout) {
-            clearTimeout(autoScrapeTimeout);
-            autoScrapeTimeout = null;
-        }
-        autoScrapeTabId = null;
-        autoScrapeStep = null;
+    runAutoScrapeOp(async () => {
+        const state = await loadAutoScrapeState();
+        if (!state || tabId !== state.tabId) return;
+        clearAutoScrapeTimer();
+        await saveAutoScrapeState(null);
+        await Promise.resolve(chrome.storage.local.set({ orbisTestTarget: null })).catch(() => {});
         broadcastMessageToDashboard({
             type: "USAC_SYNC_STATUS",
             syncing: false,
-            count: sessionFinalCount,
-            debug: sessionDebugLogs
+            count: state.finalCount || 0,
+            debug: Array.isArray(state.debugLogs) ? state.debugLogs : []
         });
-    }
+    });
 });
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     console.log("[Background] Mensaje recibido:", message, "de tab:", sender.tab ? sender.tab.id : "no-tab");
     
-    // Registrar el ID de la pestaña que envía la solicitud
-    if (sender.tab && sender.tab.id) {
+    // Registrar únicamente pestañas del dashboard para retransmitir actualizaciones.
+    const nonDashboardMessages = new Set([
+        "NEW_SCRAPED_CLASSES",
+        "USAC_SCRAPE_COMPLETE",
+        "NEW_SCRAPED_TASKS",
+        "MEET_CALL_ENDED",
+        "NEW_FINALIZED_LINE",
+        "ACTIVE_TRANSCRIPT_UPDATE"
+    ]);
+    if (sender.tab && sender.tab.id && !nonDashboardMessages.has(message.type)) {
         dashboardTabIds.add(sender.tab.id);
     }
     
@@ -688,28 +878,34 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     }
 
     if (message.type === "NEW_SCRAPED_CLASSES") {
-        const classes = Array.isArray(message.classes) ? message.classes : [];
+        const classes = sanitizeScrapedClasses(Array.isArray(message.classes) ? message.classes : []);
         const senderTabId = sender.tab?.id;
         const source = message.source || "links";
 
-        if (senderTabId && senderTabId === autoScrapeTabId) {
-            if (source === "schedule") {
-                sessionScrapedSchedules = classes;
-            } else {
-                sessionScrapedLinks = classes;
+        runAutoScrapeOp(async () => {
+            const state = await loadAutoScrapeState();
+            if (senderTabId && state && senderTabId === state.tabId) {
+                if (source === "schedule") {
+                    state.schedules = classes;
+                } else {
+                    state.links = classes;
+                }
+                await saveAutoScrapeState(state);
+                sendResponse({ ok: true });
+                return true;
             }
-            sendResponse({ ok: true });
-            return;
-        }
-
-        enrichClassesWithOfficialSchedule(classes).then((enriched) => {
-            const finalList = deduplicateFinalClasses(enriched);
-            chrome.storage.local.set({ scrapedClasses: finalList, lastUsacSyncAt: Date.now() }, () => {
+            return false;
+        }).then(async (handled) => {
+            if (handled) return;
+            try {
+                const enriched = await enrichClassesWithOfficialSchedule(classes);
+                const finalList = deduplicateFinalClasses(sanitizeScrapedClasses(enriched));
+                await Promise.resolve(chrome.storage.local.set({ scrapedClasses: finalList, lastUsacSyncAt: Date.now() }));
                 broadcastMessageToDashboard({ type: "NEW_SCRAPED_CLASSES", classes: finalList });
-            });
-        }).catch(() => {});
-        sendResponse({ ok: true });
-        return;
+            } catch {}
+            sendResponse({ ok: true });
+        });
+        return true;
     }
 
     if (message.type === "TRIGGER_AUTO_SCRAPE_USAC") {
@@ -717,22 +913,61 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     }
 
     if (message.type === "USAC_SCRAPE_COMPLETE") {
-        if (message.debug) {
-            sessionDebugLogs.push(message.debug);
-        }
-        if (sender.tab?.id && sender.tab.id === autoScrapeTabId) {
-            advanceOrFinishAutoScrape(sender.tab.id);
-        }
+        const senderTabId = sender.tab?.id;
+        runAutoScrapeOp(async () => {
+            const state = await loadAutoScrapeState();
+            if (!state || !senderTabId || senderTabId !== state.tabId) return;
+            if (message.debug) {
+                state.debugLogs = Array.isArray(state.debugLogs) ? state.debugLogs : [];
+                state.debugLogs.push(message.debug);
+                await saveAutoScrapeState(state);
+            }
+            await advanceOrFinishAutoScrape(state);
+        });
     }
 
     if (message.type === "GET_SCRAPED_CLASSES") {
         chrome.storage.local.get({ scrapedClasses: [] }, (data) => {
             sendResponse({
                 type: "NEW_SCRAPED_CLASSES",
-                classes: Array.isArray(data.scrapedClasses) ? data.scrapedClasses : []
+                classes: sanitizeScrapedClasses(Array.isArray(data.scrapedClasses) ? data.scrapedClasses : [])
             });
         });
         return true;
+    }
+
+    if (message.type === "CLEAR_SCRAPED_CLASSES") {
+        chrome.storage.local.set({ scrapedClasses: [] });
+    }
+
+    if (message.type === "REMOVE_SCRAPED_CLASSES") {
+        const targets = Array.isArray(message.classes) ? message.classes : [];
+        if (targets.length === 0) return;
+        const makeClassKeys = (cls) => {
+            const normName = normalizeStr(cls?.name || "");
+            const daysKey = Array.isArray(cls?.days) ? [...cls.days].map(Number).sort((a, b) => a - b).join(",") : "";
+            const schedKey = `${cls?.startTime || ""}|${cls?.endTime || ""}|${daysKey}`;
+            const normUrl = normalizeMeetingUrl(cls?.url || "");
+            return {
+                nameSched: normName ? `${normName}|${schedKey}` : "",
+                urlSched: normUrl ? `${normUrl}|${schedKey}` : "",
+                normUrl,
+                normName
+            };
+        };
+        const targetKeys = targets.map(makeClassKeys);
+        chrome.storage.local.get({ scrapedClasses: [] }, (data) => {
+            const current = Array.isArray(data.scrapedClasses) ? data.scrapedClasses : [];
+            const filtered = current.filter((cls) => {
+                const k = makeClassKeys(cls);
+                return !targetKeys.some((t) =>
+                    (t.nameSched && k.nameSched && t.nameSched === k.nameSched)
+                    || (t.urlSched && k.urlSched && t.urlSched === k.urlSched)
+                    || (t.normUrl && k.normUrl && t.normUrl === k.normUrl && (!t.normName || !k.normName || t.normName === k.normName))
+                );
+            });
+            chrome.storage.local.set({ scrapedClasses: filtered });
+        });
     }
 
     if (message.type === "NEW_SCRAPED_TASKS") {

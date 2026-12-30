@@ -8,7 +8,7 @@ function loadClasses() {
 
     try {
         const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) && parsed.length > 0 ? parsed : [...defaultClasses];
+        return Array.isArray(parsed) ? parsed : [...defaultClasses];
     } catch {
         return [...defaultClasses];
     }
