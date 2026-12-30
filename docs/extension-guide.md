@@ -13,8 +13,8 @@ La extensión ubicada en `chrome-extension/` usa Manifest v3 y ejecuta las autom
 ## Componentes principales
 
 - **Automatización en Google Meet:** `content/state.js`, `content/dom.js`, `content/actions.js`, `content/messages.js` y `content/bootstrap.js`.
-- **Scrapers y autologin:** `content/portal-autologin.js`, `content/scraper.js` y `content/courses-scraper.js`.
-- **Puente con el dashboard:** `content/dashboard-bridge.js`.
+- **Scrapers y autologin:** `content/portal-autologin.js`, `content/scraper.js` y `content/courses-scraper.js` con priorización explícita de enlaces de videollamada, detección de estados vacíos y cierre garantizado de pestañas temporales.
+- **Puente con el dashboard:** `content/dashboard-bridge.js`, incluyendo sincronización de eliminaciones de clases (`REMOVE_SCRAPED_CLASSES` y `CLEAR_SCRAPED_CLASSES`).
 - **Service worker:** `background/index.js`.
 - **Popup de configuración:** `popup.html`, `popup/popup.js`, `popup/popup.css`, `popup/meet-controls.js` y `popup/portal-controls.js` con pestañas **Meet** y **Portal**, selector de tema claro/oscuro e interruptores para extensión activa, micrófono, cámara, subtítulos y autologin.
 

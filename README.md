@@ -19,12 +19,13 @@
 ## Características
 
 - **Resumen:** vista inicial accesible desde el logotipo de Orbis con estado de clase activa o próxima, Pomodoro, tareas pendientes y tiempo registrado.
-- **Clases:** tarjetas con cuenta regresiva, estado en vivo, tiempo extra y barra de progreso.
+- **Clases:** tarjetas con cuenta regresiva, estado en vivo, tiempo extra, barra de progreso y selección múltiple mediante barra flotante inferior para eliminar varias clases a la vez.
 - **Tareas y analíticas:** lista priorizable a ancho completo con filtros de estado, prioridad, materia, hoy y vencidas, arrastrar y soltar en el calendario y extracción asistida desde capturas.
 - **Calendario:** vista mensual de entregas con reorganización directa.
 - **Temporizadores y Pomodoro:** cronómetros por categoría con resaltado activo, nombre editable, meta diaria y ciclos de concentración con estadísticas locales.
 - **Notas y transcripción:** captura deduplicada de subtítulos de Google Meet, editor y visor Markdown con copia, descarga `.md` e historial local, resúmenes con IA e integración opcional con NotebookLM.
-- **Apariencia:** selector de tema claro, oscuro o del sistema, cambio de tipografía y fondo de pantalla local con control de atenuación.
+- **Apariencia:** tema claro, oscuro o del sistema, 18 paletas de color con selector de acento personalizado, cambio de tipografía y fondo de pantalla local en el área principal con control de atenuación.
+- **Ayuda interactiva:** recorrido guiado completo o por sección que abre submenús reales y muestra ejemplos temporales que se eliminan al salir.
 - **Extensión de navegador:** desactiva micrófono y cámara al unirse a Google Meet, sincroniza subtítulos y habilita atajos rápidos.
 
 Orbis opera de forma local, sin base de datos externa ni dependencias de npm.
