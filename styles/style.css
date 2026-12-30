@@ -472,6 +472,202 @@ button:active {
     transform: scale(0.97);
 }
 
+#view-clases {
+    position: relative;
+}
+
+.btn-bulk-trigger.active {
+    background: var(--accent-blue);
+    color: var(--accent-on);
+}
+
+.btn-action-primary:disabled,
+.btn-secondary:disabled,
+.btn-danger-solid:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.classes-bulk-bar {
+    position: absolute;
+    left: 50%;
+    bottom: 0.9rem;
+    transform: translateX(-50%);
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.55rem 0.45rem 1rem;
+    border-radius: var(--radius-lg);
+    background: var(--menu-panel-bg);
+    box-shadow: var(--shadow-md);
+    max-width: calc(100% - 1rem);
+    animation: bulkBarIn var(--dur-enter) var(--ease-enter);
+}
+
+.classes-bulk-bar[hidden] {
+    display: none;
+}
+
+@keyframes bulkBarIn {
+    0% { opacity: 0; transform: translate(-50%, 16px) scale(0.97); }
+    100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+.classes-bulk-count {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--text-primary);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.classes-bulk-sep {
+    width: 1px;
+    height: 22px;
+    background: var(--border-color);
+    margin: 0 0.15rem;
+    flex-shrink: 0;
+}
+
+.classes-bulk-btn {
+    min-height: var(--control-sm);
+    padding: 0.45rem 0.85rem;
+    border: none;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--text-primary);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    white-space: nowrap;
+}
+
+.classes-bulk-btn:hover {
+    background: var(--hover-surface);
+}
+
+.btn-danger-solid {
+    min-height: var(--control-sm);
+    padding: 0.45rem 0.95rem;
+    border: none;
+    border-radius: var(--radius-md);
+    background: var(--accent-red);
+    color: var(--card-bg);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.btn-danger-solid:hover:not(:disabled) {
+    opacity: 0.9;
+}
+
+.classes-bulk-close {
+    width: var(--control-sm);
+    height: var(--control-sm);
+    border: none;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.classes-bulk-close:hover {
+    background: var(--hover-surface);
+    color: var(--text-primary);
+}
+
+.card-select-check {
+    display: none;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-pill);
+    background: var(--input-bg);
+    box-shadow: inset 0 0 0 2px var(--text-secondary);
+    color: transparent;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+    transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card-select-check.checked {
+    background: var(--accent-blue);
+    box-shadow: none;
+    color: var(--accent-on);
+}
+
+#grid.is-selecting {
+    padding-bottom: 5.25rem;
+}
+
+#grid.is-selecting .card {
+    cursor: pointer;
+    user-select: none;
+}
+
+#grid.is-selecting .card .platform-icon {
+    display: none;
+}
+
+#grid.is-selecting .card .card-select-check {
+    display: inline-flex;
+}
+
+#grid.is-selecting .card .card-footer {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+#grid.is-selecting .card.is-selected {
+    box-shadow: inset 0 0 0 2px var(--accent-blue), var(--shadow-float);
+}
+
+#grid.is-selecting .card.active .card-select-check {
+    background: var(--card-active-soft);
+    box-shadow: inset 0 0 0 2px var(--card-active-muted);
+    color: transparent;
+}
+
+#grid.is-selecting .card.active .card-select-check.checked {
+    background: var(--card-active-fg);
+    box-shadow: none;
+    color: var(--card-active-bg);
+}
+
+#grid.is-selecting .card.active.is-selected {
+    box-shadow: inset 0 0 0 2px var(--card-active-fg), var(--shadow-float);
+}
+
+@media (max-width: 640px) {
+    .classes-bulk-bar {
+        gap: 0.35rem;
+        padding: 0.4rem 0.45rem 0.4rem 0.8rem;
+        width: calc(100% - 0.5rem);
+        justify-content: space-between;
+    }
+
+    .classes-bulk-sep {
+        display: none;
+    }
+}
+
 .btn-action-primary {
     background: var(--accent-blue);
     border: none;

@@ -129,10 +129,29 @@
                         <input type="checkbox" id="toggle-auto-sync-portal" aria-label="Sincronización automática de portal">
                         <span class="orbis-switch-track"></span>
                     </label>
-                    <button id="btn-add-class" class="btn-action-primary" type="button"><i class="ph-bold ph-plus"></i> Nueva clase</button>
+                    <button id="btn-select-classes" class="btn-secondary btn-bulk-trigger" type="button" aria-pressed="false" aria-label="Seleccionar varias clases para eliminar" title="Seleccionar varias clases para eliminar">
+                        <i class="ph-bold ph-trash" aria-hidden="true"></i>
+                        <span>Eliminar varias</span>
+                    </button>
+                    <button id="btn-add-class" class="btn-action-primary" type="button"><i class="ph-bold ph-plus" aria-hidden="true"></i> Nueva clase</button>
                 </div>
             </div>
             <div id="grid"></div>
+            <div id="classes-bulk-actions" class="classes-bulk-bar" role="toolbar" aria-label="Acciones para clases seleccionadas" hidden>
+                <span id="classes-bulk-count" class="classes-bulk-count">Elige clases</span>
+                <span class="classes-bulk-sep" aria-hidden="true"></span>
+                <button id="btn-select-all-classes" class="classes-bulk-btn" type="button">
+                    <i class="ph-bold ph-checks" aria-hidden="true"></i>
+                    <span>Todas</span>
+                </button>
+                <button id="btn-delete-selected-classes" class="btn-danger-solid" type="button" disabled>
+                    <i class="ph-bold ph-trash" aria-hidden="true"></i>
+                    <span>Eliminar</span>
+                </button>
+                <button id="btn-cancel-select-classes" class="classes-bulk-close" type="button" aria-label="Cancelar selección" title="Cancelar selección">
+                    <i class="ph-bold ph-x" aria-hidden="true"></i>
+                </button>
+            </div>
         </section>
 
         <section id="view-tiempos" class="view">
