@@ -45,6 +45,7 @@ function applyCustomAccent(hex) {
         try {
             localStorage.removeItem(CUSTOM_ACCENT_KEY);
         } catch {}
+        broadcastAppearanceToExtension();
         return;
     }
 
@@ -67,6 +68,7 @@ function applyCustomAccent(hex) {
     try {
         localStorage.setItem(CUSTOM_ACCENT_KEY, normalizedHex);
     } catch {}
+    broadcastAppearanceToExtension();
 }
 
 const FONT_OPTIONS = {
@@ -145,6 +147,25 @@ function syncThemeColorMeta() {
     }
 }
 
+function broadcastAppearanceToExtension() {
+    try {
+        const themeMode = localStorage.getItem(THEME_KEY) || "system";
+        const resolvedTheme = resolveTheme(themeMode);
+        const palette = localStorage.getItem(PALETTE_KEY) || "neutral";
+        const customAccent = localStorage.getItem(CUSTOM_ACCENT_KEY) || "";
+        window.postMessage({
+            from: "devschedule-dashboard",
+            data: {
+                type: "SYNC_APPEARANCE",
+                themeMode,
+                resolvedTheme,
+                palette,
+                customAccent
+            }
+        }, "*");
+    } catch {}
+}
+
 function applyPalette(paletteId) {
     const normalized = PALETTE_OPTIONS.has(paletteId) ? paletteId : "neutral";
     document.documentElement.setAttribute("data-palette", normalized);
@@ -160,6 +181,7 @@ function applyPalette(paletteId) {
         localStorage.setItem(PALETTE_KEY, normalized);
     } catch {}
 
+    broadcastAppearanceToExtension();
     return normalized;
 }
 
@@ -179,6 +201,7 @@ function applyThemeMode(mode) {
         localStorage.setItem(THEME_KEY, normalized);
     } catch {}
 
+    broadcastAppearanceToExtension();
     return resolved;
 }
 
@@ -320,6 +343,7 @@ export function initAppearance() {
     applyThemeMode(savedTheme);
     applyFont(savedFont);
     applyWallpaper(savedWallpaper, savedDim);
+    setTimeout(broadcastAppearanceToExtension, 600);
 
     if (window.matchMedia) {
         const mq = window.matchMedia("(prefers-color-scheme: dark)");
