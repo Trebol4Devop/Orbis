@@ -1,6 +1,7 @@
 import { state, savePomodoroState } from "../core/state.js";
 import { customAlert, customConfirm } from "../core/alerts.js";
 import { playNotificationSound, notify } from "../core/notifications.js";
+import { grantCompanionReward, notifyCompanionEvent } from "../core/companion-stage.js";
 
 const pomodoroTime = document.getElementById("pomodoro-time");
 const pomodoroStatus = document.getElementById("pomodoro-status");
@@ -122,10 +123,20 @@ export function acceptPomodoroTransition() {
     state.pomodoroState.waitingSince = 0;
 
     if (state.pomodoroState.isWorkTime) {
+        const completedMins = state.pomodoroState.workMinutes;
         state.pomodoroState.totalWorkSeconds += (state.pomodoroState.workMinutes * 60) + extraTime;
         state.pomodoroState.isWorkTime = false;
         state.pomodoroState.timeLeft = state.pomodoroState.breakMinutes * 60;
         state.pomodoroState.totalTime = state.pomodoroState.timeLeft;
+        grantCompanionReward({
+            xp: 25,
+            treats: 0,
+            reason: "done",
+            targetEl: btnPomodoroAccept,
+            celebrate: true,
+            title: "Pomodoro completado",
+            subtitle: `Completaste ${completedMins} min de enfoque.`
+        });
     } else {
         state.pomodoroState.totalBreakSeconds += (state.pomodoroState.breakMinutes * 60) + extraTime;
         state.pomodoroState.isWorkTime = true;
@@ -200,6 +211,9 @@ function startPomodoro() {
     updatePomodoroDisplay();
     savePomodoroState();
     startPomodoroInterval();
+    if (state.pomodoroState.isWorkTime) {
+        notifyCompanionEvent("start");
+    }
 }
 
 function pausePomodoro() {
