@@ -1,3 +1,5 @@
+import { COMPANION_PALETTE_IDS, isCompanionPalette } from "./themes-registry.js";
+
 const THEME_KEY = "devScheduleTheme";
 const PALETTE_KEY = "devSchedulePalette";
 const CUSTOM_ACCENT_KEY = "devScheduleCustomAccent";
@@ -8,7 +10,8 @@ const WALLPAPER_DIM_KEY = "devScheduleWallpaperDim";
 const PALETTE_OPTIONS = new Set([
     "neutral", "ocean", "forest", "amber", "lavender", "rose",
     "nord", "sunset", "matcha", "cyber", "espresso", "sakura",
-    "indigo", "copper", "mint", "crimson", "solar", "graphite"
+    "indigo", "copper", "mint", "crimson", "solar", "graphite",
+    ...COMPANION_PALETTE_IDS
 ]);
 
 function hexToRgb(hex) {
@@ -166,9 +169,26 @@ function broadcastAppearanceToExtension() {
     } catch {}
 }
 
+function ensurePixelFont(enabled) {
+    const id = "orbis-voxel-pixel-font";
+    const existing = document.getElementById(id);
+    if (!enabled) {
+        existing?.remove();
+        return;
+    }
+    if (existing) return;
+    const link = document.createElement("link");
+    link.id = id;
+    link.rel = "stylesheet";
+    link.href = "https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap";
+    document.head.appendChild(link);
+}
+
 function applyPalette(paletteId) {
     const normalized = PALETTE_OPTIONS.has(paletteId) ? paletteId : "neutral";
     document.documentElement.setAttribute("data-palette", normalized);
+    document.documentElement.classList.toggle("has-companion-theme", isCompanionPalette(normalized));
+    ensurePixelFont(normalized === "voxel" || normalized === "cherry" || normalized === "valley" || normalized === "pokemon");
     syncThemeColorMeta();
 
     document.querySelectorAll("[data-palette-option]").forEach((btn) => {
@@ -318,7 +338,9 @@ export function initAppearance() {
             savedTheme = storedTheme;
         }
         const storedPalette = localStorage.getItem(PALETTE_KEY);
-        if (storedPalette && PALETTE_OPTIONS.has(storedPalette)) {
+        if (storedPalette === "slime") {
+            savedPalette = "pokemon";
+        } else if (storedPalette && PALETTE_OPTIONS.has(storedPalette)) {
             savedPalette = storedPalette;
         }
         const storedAccent = localStorage.getItem(CUSTOM_ACCENT_KEY);
