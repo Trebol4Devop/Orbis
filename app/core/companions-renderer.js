@@ -24,6 +24,11 @@ import {
     drawPokemonTreat as renderPokemonTreat,
     drawPokemonContainer as renderPokemonContainer
 } from "./renderers/pokemon-renderer.js";
+import {
+    drawCrewCompanion as renderCrewCompanion,
+    drawCrewTreat as renderCrewTreat,
+    drawCrewContainer as renderCrewContainer
+} from "./renderers/crew-renderer.js";
 
 function clamp(v, min, max) {
     return Math.max(min, Math.min(max, v));
@@ -355,6 +360,10 @@ export function drawThemeTreat(themeId, ctx, width, height, {
         renderPokemonTreat(ctx, width, height, { rotZ, biteLevel });
         return;
     }
+    if (themeId === "crew") {
+        renderCrewTreat(ctx, width, height, { rotZ, biteLevel });
+        return;
+    }
     ctx.clearRect(0, 0, width, height);
     const scale = Math.min(width, height) / 44;
     ctx.save();
@@ -394,6 +403,10 @@ export function drawThemeContainer(themeId, ctx, width, height, { openAmount = 0
     }
     if (themeId === "pokemon") {
         renderPokemonContainer(ctx, width, height, { openAmount });
+        return;
+    }
+    if (themeId === "crew") {
+        renderCrewContainer(ctx, width, height, { openAmount });
         return;
     }
     ctx.clearRect(0, 0, width, height);
@@ -1692,6 +1705,10 @@ export function drawThemeCompanion(themeId, ctx, width, height, state = {}) {
         renderPokemonCompanion(ctx, width, height, state);
         return;
     }
+    if (themeId === "crew") {
+        renderCrewCompanion(ctx, width, height, state);
+        return;
+    }
     ctx.clearRect(0, 0, width, height);
     const scale = Math.min(width / 170, height / 145);
     const facing = state.facing ?? 1;
@@ -1707,7 +1724,6 @@ export function drawThemeCompanion(themeId, ctx, width, height, state = {}) {
         case "valley": drawValleyCompanion(ctx, state); break;
         case "slime": drawSlimeCompanion(ctx, state); break;
         case "astro": drawAstroCompanion(ctx, state); break;
-        case "crew": drawCrewCompanion(ctx, state); break;
         default: drawValleyCompanion(ctx, state); break;
     }
 

@@ -6062,19 +6062,19 @@ html[data-theme="dark"][data-palette="valley"] .scene-backdrop {
 }
 
 html[data-palette="pokemon"] .scene-backdrop {
-    background-image: url("../assets/icons/theme-pokemon-day.jpg?v=3");
+    background-image: url("../assets/icons/theme-pokemon-day.jpg?v=4");
     image-rendering: pixelated;
 }
 html[data-theme="dark"][data-palette="pokemon"] .scene-backdrop {
-    background-image: url("../assets/icons/theme-pokemon-night.jpg?v=3");
+    background-image: url("../assets/icons/theme-pokemon-night.jpg?v=4");
     image-rendering: pixelated;
 }
 
 html[data-palette="astro"] .scene-backdrop { background-image: url("../assets/icons/theme-astro-day.jpg?v=2"); }
 html[data-theme="dark"][data-palette="astro"] .scene-backdrop { background-image: url("../assets/icons/theme-astro-night.jpg?v=2"); }
 
-html[data-palette="crew"] .scene-backdrop { background-image: url("../assets/icons/theme-crew-day.jpg?v=2"); }
-html[data-theme="dark"][data-palette="crew"] .scene-backdrop { background-image: url("../assets/icons/theme-crew-night.jpg?v=2"); }
+html[data-palette="crew"] .scene-backdrop { background-image: url("../assets/icons/theme-crew-day.jpg?v=3"); }
+html[data-theme="dark"][data-palette="crew"] .scene-backdrop { background-image: url("../assets/icons/theme-crew-night.jpg?v=3"); }
 
 body.has-wallpaper .scene-backdrop {
     display: none !important;
@@ -6414,6 +6414,23 @@ html.has-companion-theme .calendar-header h3 {
     display: block;
     image-rendering: pixelated;
     image-rendering: crisp-edges;
+}
+
+/* Proporciones más grandes para Pikachu y la canasta en el mundo Pokémon */
+html[data-palette="pokemon"] .companion-sprite,
+html[data-palette="crew"] .companion-sprite {
+    transform: scale(1.28);
+    transform-origin: center bottom;
+}
+
+html[data-palette="pokemon"] .treat-bucket-art {
+    transform: scale(1.32);
+    transform-origin: center bottom;
+}
+
+html[data-palette="crew"] .treat-bucket-art {
+    transform: scale(1.62);
+    transform-origin: center bottom;
 }
 
 .companion-ground-shadow {
