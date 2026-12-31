@@ -1,5 +1,6 @@
 import { state, saveTasks } from "../core/state.js";
 import { customAlert, customConfirm, customPrompt } from "../core/alerts.js";
+import { grantCompanionReward } from "../core/companion-stage.js";
 import { notify, playNotificationSound } from "../core/notifications.js";
 
 const todoInput = document.getElementById("new-todo");
@@ -215,7 +216,17 @@ function addTodoFromData(taskData) {
         li.classList.toggle("completed", e.target.checked);
         const task = state.tasks.find((t) => t.id === taskData.id);
         if (task) {
+            const wasCompleted = Boolean(task.completed);
             task.completed = e.target.checked;
+            if (!wasCompleted && task.completed && !task.rewarded) {
+                task.rewarded = true;
+                grantCompanionReward({
+                    xp: 10,
+                    treats: 0,
+                    reason: "correct",
+                    targetEl: li
+                });
+            }
             saveTasks();
             renderAllTasksSorted();
         }
@@ -757,8 +768,18 @@ function openFocusMode(taskId) {
         renderCalendar();
     };
 
-    document.getElementById("focus-toggle-complete")?.addEventListener("click", () => {
+    document.getElementById("focus-toggle-complete")?.addEventListener("click", (e) => {
+        const wasCompleted = Boolean(task.completed);
         task.completed = !task.completed;
+        if (!wasCompleted && task.completed && !task.rewarded) {
+            task.rewarded = true;
+            grantCompanionReward({
+                xp: 10,
+                treats: 0,
+                reason: "correct",
+                targetEl: e.currentTarget
+            });
+        }
         refreshTaskViews();
     });
 

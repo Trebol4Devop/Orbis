@@ -832,6 +832,490 @@ html[data-theme="dark"][data-palette="graphite"] {
     --card-active-muted: #122b59;
 }
 
+/* Paleta Pradera Vóxel 3D (claro: día soleado / oscuro: noche con antorchas) */
+html[data-palette="voxel"] {
+    --shell-bg: #6fa8f5;
+    --bg-dark: #5a90dc;
+    --window-body-bg: #f1f7ec;
+    --card-bg: rgba(253, 252, 247, 0.91);
+    --soft-surface: #e6efe0;
+    --hover-surface: #d6e6cc;
+    --input-bg: #f2f6ee;
+    --input-bg-hover: #e5eee0;
+    --menu-panel-bg: #fafcf7;
+    --text-primary: #221c16;
+    --text-secondary: #564d42;
+    --accent-blue: #3f9133;
+    --accent-blue-soft: rgba(63, 145, 51, 0.18);
+    --accent-on: #f7fff4;
+    --card-upcoming-border: #3f9133;
+    --card-active-bg: #3b822f;
+    --card-active-fg: #f7fff4;
+    --card-active-muted: #cce8c5;
+    --scene-stroke: #261e17;
+    --scene-lip: #5a4a3a;
+    --scene-accent: #4fa643;
+    --scene-accent-lip: #2b6324;
+    --pixel-font: "Pixelify Sans", "Adwaita Mono", ui-monospace, monospace;
+}
+
+html[data-theme="dark"][data-palette="voxel"] {
+    --shell-bg: #0e1729;
+    --bg-dark: #0a1120;
+    --window-body-bg: #152136;
+    --card-bg: rgba(21, 33, 54, 0.89);
+    --soft-surface: #22334d;
+    --hover-surface: #2c4161;
+    --input-bg: #111c2e;
+    --input-bg-hover: #1a2942;
+    --menu-panel-bg: #1a2940;
+    --text-primary: #eff5fc;
+    --text-secondary: #a8b7cc;
+    --accent-blue: #6bc95b;
+    --accent-blue-soft: rgba(107, 201, 91, 0.2);
+    --accent-on: #0f210c;
+    --card-upcoming-border: #6bc95b;
+    --card-active-bg: #4da83e;
+    --card-active-fg: #f5fff2;
+    --card-active-muted: #c2ebc0;
+    --scene-stroke: #0c1321;
+    --scene-lip: #080d17;
+    --scene-accent: #6bc95b;
+    --scene-accent-lip: #2d6324;
+    --scene-radius: 3px;
+}
+
+html[data-palette="voxel"] {
+    --scene-radius: 3px;
+}
+
+/* 2. Cerezo (Zorro vóxel 3D) */
+html[data-palette="cherry"] {
+    --shell-bg: #8fc0f5;
+    --bg-dark: #74a7e3;
+    --window-body-bg: #fdf2f6;
+    --card-bg: rgba(255, 250, 252, 0.91);
+    --soft-surface: #f7e4ec;
+    --hover-surface: #efd1df;
+    --input-bg: #faf0f4;
+    --input-bg-hover: #f3e0e8;
+    --menu-panel-bg: #fff8fa;
+    --text-primary: #2d1b24;
+    --text-secondary: #6b4d5b;
+    --accent-blue: #d94c84;
+    --accent-blue-soft: rgba(217, 76, 132, 0.17);
+    --accent-on: #fff9fb;
+    --card-upcoming-border: #d94c84;
+    --card-active-bg: #c93d75;
+    --card-active-fg: #fff8fb;
+    --card-active-muted: #ffd6e6;
+    --scene-stroke: #331d28;
+    --scene-lip: #704157;
+    --scene-accent: #e0568d;
+    --scene-accent-lip: #8c2850;
+    --scene-radius: 3px;
+    --pixel-font: "Pixelify Sans", "Adwaita Mono", ui-monospace, monospace;
+}
+
+html[data-theme="dark"][data-palette="cherry"] {
+    --shell-bg: #161428;
+    --bg-dark: #100e1e;
+    --window-body-bg: #201a34;
+    --card-bg: rgba(31, 24, 51, 0.89);
+    --soft-surface: #30244a;
+    --hover-surface: #3d2e5c;
+    --input-bg: #19142a;
+    --input-bg-hover: #251d3d;
+    --menu-panel-bg: #261e3e;
+    --text-primary: #fbf2f7;
+    --text-secondary: #c5adc0;
+    --accent-blue: #f47eb0;
+    --accent-blue-soft: rgba(244, 126, 176, 0.2);
+    --accent-on: #260d19;
+    --card-upcoming-border: #f47eb0;
+    --card-active-bg: #d95790;
+    --card-active-fg: #fff7fb;
+    --card-active-muted: #ffd1e6;
+    --scene-stroke: #110c1c;
+    --scene-lip: #0a0712;
+    --scene-accent: #f47eb0;
+    --scene-accent-lip: #8f2d59;
+    --scene-radius: 3px;
+}
+
+/* 3. Abismo (Caballerito) */
+html[data-palette="hollow"] {
+    --shell-bg: #9cb9c4;
+    --bg-dark: #85a4b0;
+    --window-body-bg: #eef4f7;
+    --card-bg: rgba(247, 251, 253, 0.91);
+    --soft-surface: #dce8ee;
+    --hover-surface: #cadbe4;
+    --input-bg: #edf4f7;
+    --input-bg-hover: #dfebf0;
+    --menu-panel-bg: #f6fafc;
+    --text-primary: #182330;
+    --text-secondary: #4e6173;
+    --accent-blue: #387ea8;
+    --accent-blue-soft: rgba(56, 126, 168, 0.17);
+    --accent-on: #f5fbff;
+    --card-upcoming-border: #387ea8;
+    --card-active-bg: #2f6c91;
+    --card-active-fg: #f4fbff;
+    --card-active-muted: #c2e3f5;
+    --scene-stroke: #1b2736;
+    --scene-lip: #465b70;
+    --scene-accent: #428db8;
+    --scene-accent-lip: #225370;
+    --scene-radius: 14px;
+}
+
+html[data-theme="dark"][data-palette="hollow"] {
+    --shell-bg: #0c1322;
+    --bg-dark: #080d18;
+    --window-body-bg: #131e33;
+    --card-bg: rgba(18, 29, 49, 0.9);
+    --soft-surface: #1f304f;
+    --hover-surface: #283d63;
+    --input-bg: #10192b;
+    --input-bg-hover: #182640;
+    --menu-panel-bg: #17243d;
+    --text-primary: #edf5fc;
+    --text-secondary: #9fb4cc;
+    --accent-blue: #70c7f2;
+    --accent-blue-soft: rgba(112, 199, 242, 0.2);
+    --accent-on: #091d2b;
+    --card-upcoming-border: #70c7f2;
+    --card-active-bg: #3e8db8;
+    --card-active-fg: #f5fbff;
+    --card-active-muted: #c8ebfc;
+    --scene-stroke: #09101d;
+    --scene-lip: #050a12;
+    --scene-accent: #70c7f2;
+    --scene-accent-lip: #2a6585;
+    --scene-radius: 14px;
+}
+
+/* 4. Santuario (Espíritu hoja) */
+html[data-palette="hyrule"] {
+    --shell-bg: #8fc3dd;
+    --bg-dark: #74aecb;
+    --window-body-bg: #f6f8ec;
+    --card-bg: rgba(253, 253, 244, 0.91);
+    --soft-surface: #e8eed8;
+    --hover-surface: #dbe4c5;
+    --input-bg: #f4f7e9;
+    --input-bg-hover: #e7eed4;
+    --menu-panel-bg: #fcfdf6;
+    --text-primary: #242b1c;
+    --text-secondary: #58634a;
+    --accent-blue: #468f3c;
+    --accent-blue-soft: rgba(70, 143, 60, 0.17);
+    --accent-on: #f9fff4;
+    --card-upcoming-border: #468f3c;
+    --card-active-bg: #3a7c32;
+    --card-active-fg: #f8fff2;
+    --card-active-muted: #d2edc9;
+    --scene-stroke: #2c3820;
+    --scene-lip: #61734b;
+    --scene-accent: #4fa144;
+    --scene-accent-lip: #2a5e24;
+    --scene-radius: 14px;
+}
+
+html[data-theme="dark"][data-palette="hyrule"] {
+    --shell-bg: #0f1a2c;
+    --bg-dark: #0a1220;
+    --window-body-bg: #172638;
+    --card-bg: rgba(22, 36, 54, 0.9);
+    --soft-surface: #23384f;
+    --hover-surface: #2e4864;
+    --input-bg: #122030;
+    --input-bg-hover: #1b2e45;
+    --menu-panel-bg: #1a2d42;
+    --text-primary: #f1f7ef;
+    --text-secondary: #a8bda8;
+    --accent-blue: #7fd468;
+    --accent-blue-soft: rgba(127, 212, 104, 0.2);
+    --accent-on: #10240d;
+    --card-upcoming-border: #7fd468;
+    --card-active-bg: #4c9c3c;
+    --card-active-fg: #f6fff4;
+    --card-active-muted: #cbf0c2;
+    --scene-stroke: #0b141f;
+    --scene-lip: #060c14;
+    --scene-accent: #7fd468;
+    --scene-accent-lip: #2f6925;
+    --scene-radius: 14px;
+}
+
+/* 5. Nube (Puff rosado) */
+html[data-palette="dreamland"] {
+    --shell-bg: #a3d7f0;
+    --bg-dark: #88c5e3;
+    --window-body-bg: #fff5f8;
+    --card-bg: rgba(255, 251, 253, 0.92);
+    --soft-surface: #fce6ef;
+    --hover-surface: #f7d4e3;
+    --input-bg: #fff2f7;
+    --input-bg-hover: #fbe2ec;
+    --menu-panel-bg: #fff9fb;
+    --text-primary: #3b2032;
+    --text-secondary: #7c566e;
+    --accent-blue: #e5538b;
+    --accent-blue-soft: rgba(229, 83, 139, 0.17);
+    --accent-on: #fff9fc;
+    --card-upcoming-border: #e5538b;
+    --card-active-bg: #d9437d;
+    --card-active-fg: #fff9fc;
+    --card-active-muted: #ffd4e6;
+    --scene-stroke: #542840;
+    --scene-lip: #a35a80;
+    --scene-accent: #ef5e96;
+    --scene-accent-lip: #9e2a58;
+    --scene-radius: 18px;
+}
+
+html[data-theme="dark"][data-palette="dreamland"] {
+    --shell-bg: #1c183c;
+    --bg-dark: #14102e;
+    --window-body-bg: #27204d;
+    --card-bg: rgba(39, 31, 77, 0.9);
+    --soft-surface: #382d69;
+    --hover-surface: #473980;
+    --input-bg: #201a40;
+    --input-bg-hover: #2d2457;
+    --menu-panel-bg: #2e2559;
+    --text-primary: #fcf4fa;
+    --text-secondary: #c7b5db;
+    --accent-blue: #ff8bc0;
+    --accent-blue-soft: rgba(255, 139, 192, 0.2);
+    --accent-on: #2c0d1f;
+    --card-upcoming-border: #ff8bc0;
+    --card-active-bg: #e05a98;
+    --card-active-fg: #fff8fc;
+    --card-active-muted: #ffd6ea;
+    --scene-stroke: #140f2b;
+    --scene-lip: #0c091c;
+    --scene-accent: #ff8bc0;
+    --scene-accent-lip: #993064;
+    --scene-radius: 18px;
+}
+
+/* 6. Valle (Espíritu de cosecha) */
+html[data-palette="valley"] {
+    --shell-bg: #e5c694;
+    --bg-dark: #d1ae77;
+    --window-body-bg: #fbf6eb;
+    --card-bg: rgba(254, 250, 240, 0.92);
+    --soft-surface: #f2e7d0;
+    --hover-surface: #e7d7b8;
+    --input-bg: #faf3e3;
+    --input-bg-hover: #efe3c8;
+    --menu-panel-bg: #fdfaf0;
+    --text-primary: #302216;
+    --text-secondary: #6e5742;
+    --accent-blue: #c77424;
+    --accent-blue-soft: rgba(199, 116, 36, 0.18);
+    --accent-on: #fffaf2;
+    --card-upcoming-border: #c77424;
+    --card-active-bg: #b5641a;
+    --card-active-fg: #fffaf2;
+    --card-active-muted: #fae0bf;
+    --scene-stroke: #402916;
+    --scene-lip: #875b36;
+    --scene-accent: #d47f2a;
+    --scene-accent-lip: #854811;
+    --scene-radius: 4px;
+    --pixel-font: "Pixelify Sans", "Adwaita Mono", ui-monospace, monospace;
+}
+
+html[data-theme="dark"][data-palette="valley"] {
+    --shell-bg: #12172b;
+    --bg-dark: #0c1020;
+    --window-body-bg: #1c2238;
+    --card-bg: rgba(28, 34, 56, 0.9);
+    --soft-surface: #2a3250;
+    --hover-surface: #364064;
+    --input-bg: #161b2e;
+    --input-bg-hover: #212842;
+    --menu-panel-bg: #222942;
+    --text-primary: #fbf6ea;
+    --text-secondary: #bfb8a8;
+    --accent-blue: #f0a848;
+    --accent-blue-soft: rgba(240, 168, 72, 0.2);
+    --accent-on: #261606;
+    --card-upcoming-border: #f0a848;
+    --card-active-bg: #cc7e24;
+    --card-active-fg: #fffaf0;
+    --card-active-muted: #fce1ba;
+    --scene-stroke: #0c101f;
+    --scene-lip: #070a14;
+    --scene-accent: #f0a848;
+    --scene-accent-lip: #874e10;
+    --scene-radius: 4px;
+}
+
+/* 7. Pokémon (Pikachu — Pradera de Kanto) */
+html[data-palette="pokemon"] {
+    --shell-bg: #65b2f2;
+    --bg-dark: #4c9be0;
+    --window-body-bg: #fffdf0;
+    --card-bg: rgba(255, 253, 245, 0.92);
+    --soft-surface: #faf1cf;
+    --hover-surface: #f5e5b0;
+    --input-bg: #fcf8e3;
+    --input-bg-hover: #f5ecc6;
+    --menu-panel-bg: #fffdf4;
+    --text-primary: #292012;
+    --text-secondary: #66563b;
+    --accent-blue: #e0343e;
+    --accent-blue-soft: rgba(224, 52, 62, 0.16);
+    --accent-on: #fff9f9;
+    --card-upcoming-border: #e0343e;
+    --card-active-bg: #cc2933;
+    --card-active-fg: #fff9f9;
+    --card-active-muted: #ffd4d6;
+    --scene-stroke: #36240f;
+    --scene-lip: #8c6626;
+    --scene-accent: #e63943;
+    --scene-accent-lip: #961922;
+    --scene-radius: 4px;
+    --pixel-font: "Pixelify Sans", "Adwaita Mono", ui-monospace, monospace;
+}
+
+html[data-theme="dark"][data-palette="pokemon"] {
+    --shell-bg: #0c152e;
+    --bg-dark: #081022;
+    --window-body-bg: #142040;
+    --card-bg: rgba(19, 31, 61, 0.90);
+    --soft-surface: #213461;
+    --hover-surface: #2c4378;
+    --input-bg: #101b36;
+    --input-bg-hover: #19294f;
+    --menu-panel-bg: #18264a;
+    --text-primary: #fdf8e8;
+    --text-secondary: #b5bfd6;
+    --accent-blue: #ffd438;
+    --accent-blue-soft: rgba(255, 212, 56, 0.2);
+    --accent-on: #261b04;
+    --card-upcoming-border: #ffd438;
+    --card-active-bg: #e0b319;
+    --card-active-fg: #1f1603;
+    --card-active-muted: #4a3508;
+    --scene-stroke: #091024;
+    --scene-lip: #050a17;
+    --scene-accent: #ffd438;
+    --scene-accent-lip: #9e7808;
+    --scene-radius: 4px;
+}
+
+/* 8. Órbita (Astro Bot) */
+html[data-palette="astro"] {
+    --shell-bg: #79b8f2;
+    --bg-dark: #5fa3e3;
+    --window-body-bg: #f3f8fd;
+    --card-bg: rgba(250, 253, 255, 0.91);
+    --soft-surface: #e3effa;
+    --hover-surface: #d1e5f7;
+    --input-bg: #f0f6fc;
+    --input-bg-hover: #e2eef9;
+    --menu-panel-bg: #f8fbff;
+    --text-primary: #14233b;
+    --text-secondary: #4e6485;
+    --accent-blue: #0891b2;
+    --accent-blue-soft: rgba(8, 145, 178, 0.16);
+    --accent-on: #f5feff;
+    --card-upcoming-border: #0891b2;
+    --card-active-bg: #0e7490;
+    --card-active-fg: #f5feff;
+    --card-active-muted: #baeef7;
+    --scene-stroke: #1c3557;
+    --scene-lip: #5578a3;
+    --scene-accent: #0ea5c6;
+    --scene-accent-lip: #0a5b73;
+    --scene-radius: 16px;
+}
+
+html[data-theme="dark"][data-palette="astro"] {
+    --shell-bg: #091228;
+    --bg-dark: #060d1e;
+    --window-body-bg: #111e3d;
+    --card-bg: rgba(16, 29, 60, 0.9);
+    --soft-surface: #1c315e;
+    --hover-surface: #254078;
+    --input-bg: #0d1833;
+    --input-bg-hover: #15254a;
+    --menu-panel-bg: #142447;
+    --text-primary: #eff8ff;
+    --text-secondary: #9fb8d9;
+    --accent-blue: #38e2f5;
+    --accent-blue-soft: rgba(56, 226, 245, 0.2);
+    --accent-on: #051e26;
+    --card-upcoming-border: #38e2f5;
+    --card-active-bg: #1094b0;
+    --card-active-fg: #f2fdff;
+    --card-active-muted: #bdf4fc;
+    --scene-stroke: #071024;
+    --scene-lip: #040914;
+    --scene-accent: #38e2f5;
+    --scene-accent-lip: #0c6278;
+    --scene-radius: 16px;
+}
+
+/* 9. Nave (Tripulante) */
+html[data-palette="crew"] {
+    --shell-bg: #58728a;
+    --bg-dark: #455e75;
+    --window-body-bg: #f1f5f8;
+    --card-bg: rgba(248, 250, 252, 0.92);
+    --soft-surface: #e0e8ef;
+    --hover-surface: #cfdce6;
+    --input-bg: #eef3f7;
+    --input-bg-hover: #dfe8ef;
+    --menu-panel-bg: #f7fafc;
+    --text-primary: #1a222d;
+    --text-secondary: #516173;
+    --accent-blue: #d93848;
+    --accent-blue-soft: rgba(217, 56, 72, 0.16);
+    --accent-on: #fff7f8;
+    --card-upcoming-border: #d93848;
+    --card-active-bg: #c42c3c;
+    --card-active-fg: #fff7f8;
+    --card-active-muted: #ffd1d6;
+    --scene-stroke: #1b2430;
+    --scene-lip: #4d5f73;
+    --scene-accent: #e04352;
+    --scene-accent-lip: #8c1e29;
+    --scene-radius: 12px;
+}
+
+html[data-theme="dark"][data-palette="crew"] {
+    --shell-bg: #0f1624;
+    --bg-dark: #0a101b;
+    --window-body-bg: #182236;
+    --card-bg: rgba(24, 34, 54, 0.9);
+    --soft-surface: #25334d;
+    --hover-surface: #304263;
+    --input-bg: #131b2b;
+    --input-bg-hover: #1d2840;
+    --menu-panel-bg: #1c273d;
+    --text-primary: #f2f6fb;
+    --text-secondary: #a2b2c7;
+    --accent-blue: #ff6270;
+    --accent-blue-soft: rgba(255, 98, 112, 0.2);
+    --accent-on: #29090d;
+    --card-upcoming-border: #ff6270;
+    --card-active-bg: #d93d4d;
+    --card-active-fg: #fff7f8;
+    --card-active-muted: #ffd4d9;
+    --scene-stroke: #0a101c;
+    --scene-lip: #050912;
+    --scene-accent: #ff6270;
+    --scene-accent-lip: #91202d;
+    --scene-radius: 12px;
+}
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -3388,6 +3872,15 @@ button:active {
 [data-palette-option="crimson"] { --swatch-surface: #f2e8e9; --swatch-accent: #9c2b3e; }
 [data-palette-option="solar"] { --swatch-surface: #f2eee2; --swatch-accent: #87630d; }
 [data-palette-option="graphite"] { --swatch-surface: #e8eaed; --swatch-accent: #1a56db; }
+[data-palette-option="voxel"] { --swatch-surface: #dff0d5; --swatch-accent: #4fa643; }
+[data-palette-option="cherry"] { --swatch-surface: #fce4ef; --swatch-accent: #d94c84; }
+[data-palette-option="hollow"] { --swatch-surface: #dce8ee; --swatch-accent: #387ea8; }
+[data-palette-option="hyrule"] { --swatch-surface: #e8eed8; --swatch-accent: #468f3c; }
+[data-palette-option="dreamland"] { --swatch-surface: #fce6ef; --swatch-accent: #e5538b; }
+[data-palette-option="valley"] { --swatch-surface: #f2e7d0; --swatch-accent: #c77424; }
+[data-palette-option="pokemon"] { --swatch-surface: #ffe866; --swatch-accent: #e0343e; }
+[data-palette-option="astro"] { --swatch-surface: #e3effa; --swatch-accent: #0891b2; }
+[data-palette-option="crew"] { --swatch-surface: #e0e8ef; --swatch-accent: #d93848; }
 
 [data-theme="dark"] [data-palette-option="nord"] { --swatch-surface: #2e3440; --swatch-accent: #88c0d0; }
 [data-theme="dark"] [data-palette-option="sunset"] { --swatch-surface: #261917; --swatch-accent: #f08a6c; }
@@ -3401,6 +3894,15 @@ button:active {
 [data-theme="dark"] [data-palette-option="crimson"] { --swatch-surface: #241719; --swatch-accent: #eb8596; }
 [data-theme="dark"] [data-palette-option="solar"] { --swatch-surface: #231f14; --swatch-accent: #e8c35f; }
 [data-theme="dark"] [data-palette-option="graphite"] { --swatch-surface: #1c2027; --swatch-accent: #6fa3ff; }
+[data-theme="dark"] [data-palette-option="voxel"] { --swatch-surface: #152136; --swatch-accent: #6bc95b; }
+[data-theme="dark"] [data-palette-option="cherry"] { --swatch-surface: #201a34; --swatch-accent: #f47eb0; }
+[data-theme="dark"] [data-palette-option="hollow"] { --swatch-surface: #131e33; --swatch-accent: #70c7f2; }
+[data-theme="dark"] [data-palette-option="hyrule"] { --swatch-surface: #172638; --swatch-accent: #7fd468; }
+[data-theme="dark"] [data-palette-option="dreamland"] { --swatch-surface: #27204d; --swatch-accent: #ff8bc0; }
+[data-theme="dark"] [data-palette-option="valley"] { --swatch-surface: #1c2238; --swatch-accent: #f0a848; }
+[data-theme="dark"] [data-palette-option="pokemon"] { --swatch-surface: #142040; --swatch-accent: #ffd438; }
+[data-theme="dark"] [data-palette-option="astro"] { --swatch-surface: #111e3d; --swatch-accent: #38e2f5; }
+[data-theme="dark"] [data-palette-option="crew"] { --swatch-surface: #182236; --swatch-accent: #ff6270; }
 
 .appearance-wallpaper-preview {
     width: 100%;
@@ -5510,11 +6012,921 @@ button:active {
     }
 }
 
+/* =========================================================
+   Tema exterior Pradera Vóxel, compañero interactivo y FX
+   ========================================================= */
+
+html,
+body,
+.app-shell {
+    overflow-x: hidden;
+}
+
+.scene-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    display: none;
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+}
+
+html.has-companion-theme .scene-backdrop {
+    display: block;
+}
+
+html[data-palette="voxel"] .scene-backdrop { background-image: url("../assets/icons/theme-day.jpg?v=3"); }
+html[data-theme="dark"][data-palette="voxel"] .scene-backdrop { background-image: url("../assets/icons/theme-night.jpg?v=3"); }
+
+html[data-palette="cherry"] .scene-backdrop { background-image: url("../assets/icons/theme-cherry-day.jpg?v=6"); }
+html[data-theme="dark"][data-palette="cherry"] .scene-backdrop { background-image: url("../assets/icons/theme-cherry-night.jpg?v=6"); }
+
+html[data-palette="hollow"] .scene-backdrop { background-image: url("../assets/icons/theme-hollow-day.jpg?v=4"); }
+html[data-theme="dark"][data-palette="hollow"] .scene-backdrop { background-image: url("../assets/icons/theme-hollow-night.jpg?v=4"); }
+
+html[data-palette="hyrule"] .scene-backdrop { background-image: url("../assets/icons/theme-hyrule-day.jpg?v=2"); }
+html[data-theme="dark"][data-palette="hyrule"] .scene-backdrop { background-image: url("../assets/icons/theme-hyrule-night.jpg?v=2"); }
+
+html[data-palette="dreamland"] .scene-backdrop { background-image: url("../assets/icons/theme-dreamland-day.jpg?v=3"); }
+html[data-theme="dark"][data-palette="dreamland"] .scene-backdrop { background-image: url("../assets/icons/theme-dreamland-night.jpg?v=3"); }
+
+html[data-palette="valley"] .scene-backdrop {
+    background-image: url("../assets/icons/theme-valley-day.jpg?v=6");
+    image-rendering: pixelated;
+}
+html[data-theme="dark"][data-palette="valley"] .scene-backdrop {
+    background-image: url("../assets/icons/theme-valley-night.jpg?v=6");
+    image-rendering: pixelated;
+}
+
+html[data-palette="pokemon"] .scene-backdrop {
+    background-image: url("../assets/icons/theme-pokemon-day.jpg?v=4");
+    image-rendering: pixelated;
+}
+html[data-theme="dark"][data-palette="pokemon"] .scene-backdrop {
+    background-image: url("../assets/icons/theme-pokemon-night.jpg?v=4");
+    image-rendering: pixelated;
+}
+
+html[data-palette="astro"] .scene-backdrop { background-image: url("../assets/icons/theme-astro-day.jpg?v=2"); }
+html[data-theme="dark"][data-palette="astro"] .scene-backdrop { background-image: url("../assets/icons/theme-astro-night.jpg?v=2"); }
+
+html[data-palette="crew"] .scene-backdrop { background-image: url("../assets/icons/theme-crew-day.jpg?v=3"); }
+html[data-theme="dark"][data-palette="crew"] .scene-backdrop { background-image: url("../assets/icons/theme-crew-night.jpg?v=3"); }
+
+body.has-wallpaper .scene-backdrop {
+    display: none !important;
+}
+
+/* Transparencia selectiva solo con mundos interactivos y sin wallpaper */
+html.has-companion-theme body:not(.has-wallpaper) .app-shell,
+html.has-companion-theme body:not(.has-wallpaper) .app-bar,
+html.has-companion-theme body:not(.has-wallpaper) .app-window,
+html.has-companion-theme body:not(.has-wallpaper) .main-content {
+    background: transparent;
+}
+
+html.has-companion-theme .bar-pill {
+    background: var(--card-bg);
+}
+
+html.has-companion-theme .bar-clock {
+    padding: 6px 4px;
+    border-radius: var(--scene-radius, 12px);
+}
+
+html.has-companion-theme .bar-icon-btn,
+html.has-companion-theme .dock-item:not(.active) {
+    color: var(--text-primary);
+}
+
+/* Botón de sonido: oculto en las demás paletas clásicas para no alterar la barra original */
+#btn-sfx-toggle {
+    display: none;
+}
+
+html.has-companion-theme #btn-sfx-toggle {
+    display: inline-flex;
+}
+
+/* Tipografía pixel SOLO en los mundos vóxel (Pradera y Cerezo) sobre títulos grandes y cifras */
+html[data-palette="voxel"] h1,
+html[data-palette="voxel"] .view-hero h2,
+html[data-palette="voxel"] .pomodoro-time-value,
+html[data-palette="voxel"] .summary-big-time,
+html[data-palette="voxel"] .summary-metric,
+html[data-palette="voxel"] .time-display,
+html[data-palette="voxel"] .fx-celeb-title,
+html[data-palette="voxel"] .fx-celeb-stat-value,
+html[data-palette="cherry"] h1,
+html[data-palette="cherry"] .view-hero h2,
+html[data-palette="cherry"] .pomodoro-time-value,
+html[data-palette="cherry"] .summary-big-time,
+html[data-palette="cherry"] .summary-metric,
+html[data-palette="cherry"] .time-display,
+html[data-palette="cherry"] .fx-celeb-title,
+html[data-palette="cherry"] .fx-celeb-stat-value,
+html[data-palette="valley"] h1,
+html[data-palette="valley"] .view-hero h2,
+html[data-palette="valley"] .pomodoro-time-value,
+html[data-palette="valley"] .summary-big-time,
+html[data-palette="valley"] .summary-metric,
+html[data-palette="valley"] .time-display,
+html[data-palette="valley"] .fx-celeb-title,
+html[data-palette="valley"] .fx-celeb-stat-value,
+html[data-palette="pokemon"] h1,
+html[data-palette="pokemon"] .view-hero h2,
+html[data-palette="pokemon"] .pomodoro-time-value,
+html[data-palette="pokemon"] .summary-big-time,
+html[data-palette="pokemon"] .summary-metric,
+html[data-palette="pokemon"] .time-display,
+html[data-palette="pokemon"] .fx-celeb-title,
+html[data-palette="pokemon"] .fx-celeb-stat-value {
+    font-family: var(--pixel-font);
+    letter-spacing: 0.02em;
+}
+
+/* Margen inferior para que el compañero y su contenedor tengan su carril libre sin tapar tarjetas */
+html.has-companion-theme .main-content {
+    --content-pad-bottom: 6.5rem;
+}
+
+html.has-companion-theme .summary-layout,
+html.has-companion-theme .notes-layout,
+html.has-companion-theme .tracker-section,
+html.has-companion-theme .todo-section,
+html.has-companion-theme #grid {
+    padding-bottom: 5.5rem;
+}
+
+html.has-companion-theme .pomodoro-layout {
+    padding-bottom: 4.5rem;
+    gap: 1.25rem;
+}
+
+html.has-companion-theme .pomodoro-display {
+    padding: 1.75rem 2rem;
+}
+
+/* Contenedores y tarjetas consistentes en TODAS las vistas de mundos interactivos */
+html.has-companion-theme .summary-card,
+html.has-companion-theme .card,
+html.has-companion-theme .timer-card,
+html.has-companion-theme .bar-pill,
+html.has-companion-theme .todo-creation-dock,
+html.has-companion-theme .search-bar,
+html.has-companion-theme .orbis-select-trigger,
+html.has-companion-theme .sleek-select,
+html.has-companion-theme #todo-list li,
+html.has-companion-theme .calendar-container,
+html.has-companion-theme .pomodoro-display,
+html.has-companion-theme .pomodoro-settings,
+html.has-companion-theme .pomodoro-stats-sidebar,
+html.has-companion-theme .transcription-panel,
+html.has-companion-theme .manual-notes-panel,
+html.has-companion-theme .auto-status-pill,
+html.has-companion-theme .stat-card,
+html.has-companion-theme .analytics-panel,
+html.has-companion-theme .classes-bulk-bar,
+html.has-companion-theme .modal-content {
+    border: 2.5px solid var(--scene-stroke);
+    border-radius: var(--scene-radius, 14px);
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.28), 0 4px 0 var(--scene-lip);
+}
+
+html.has-companion-theme .pomodoro-display,
+html.has-companion-theme .transcription-panel,
+html.has-companion-theme .manual-notes-panel,
+html.has-companion-theme .search-bar,
+html.has-companion-theme .orbis-select-trigger,
+html.has-companion-theme .sleek-select,
+html.has-companion-theme .auto-status-pill {
+    background: var(--card-bg);
+}
+
+html.has-companion-theme .bar-logo {
+    border: 2.5px solid var(--scene-stroke);
+    border-radius: var(--scene-radius, 12px);
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.32), 0 3px 0 var(--scene-accent-lip);
+}
+
+html.has-companion-theme .dock-item,
+html.has-companion-theme .bar-icon-btn {
+    border-radius: calc(var(--scene-radius, 12px) - 2px);
+}
+
+html.has-companion-theme .dock-item.active {
+    border: 2px solid var(--scene-stroke);
+    border-radius: calc(var(--scene-radius, 12px) - 2px);
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.32);
+}
+
+html.has-companion-theme .btn-action-primary,
+html.has-companion-theme .btn-pomodoro-primary,
+html.has-companion-theme .btn-pomodoro-accept,
+html.has-companion-theme .btn-save {
+    border: 2.5px solid var(--scene-stroke);
+    border-radius: var(--scene-radius, 12px);
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.36), 0 4px 0 var(--scene-accent-lip);
+}
+
+html.has-companion-theme .btn-secondary,
+html.has-companion-theme .icon-action-btn,
+html.has-companion-theme .btn-ghost,
+html.has-companion-theme .btn-pomodoro.danger,
+html.has-companion-theme .btn-cancel,
+html.has-companion-theme .btn-calendar-nav,
+html.has-companion-theme .btn-join,
+html.has-companion-theme .controls button {
+    border: 2.5px solid var(--scene-stroke);
+    border-radius: var(--scene-radius, 12px);
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.28), 0 3px 0 var(--scene-lip);
+}
+
+html.has-companion-theme .btn-ghost,
+html.has-companion-theme .btn-calendar-nav {
+    background: var(--card-bg);
+    color: var(--text-primary);
+}
+
+html.has-companion-theme .btn-action-primary:active,
+html.has-companion-theme .btn-pomodoro:active,
+html.has-companion-theme .btn-secondary:active,
+html.has-companion-theme .icon-action-btn:active,
+html.has-companion-theme .btn-ghost:active,
+html.has-companion-theme .btn-join:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--scene-lip);
+}
+
+html.has-companion-theme .summary-progress,
+html.has-companion-theme .timer-goal-bar,
+html.has-companion-theme .pomodoro-progress,
+html.has-companion-theme .pomodoro-progress-bar {
+    height: 14px;
+    border: 2.5px solid var(--scene-stroke);
+    border-radius: var(--scene-radius, 10px);
+    background: var(--soft-surface);
+}
+
+html.has-companion-theme .orbis-switch-track {
+    width: 48px;
+    height: 28px;
+    border: 2.5px solid var(--scene-stroke);
+    border-radius: var(--scene-radius, 14px);
+    box-shadow: 0 2px 0 var(--scene-lip);
+}
+
+html.has-companion-theme .orbis-switch-track::after {
+    top: 2px;
+    left: 2px;
+    width: 18px;
+    height: 18px;
+    border-radius: calc(var(--scene-radius, 12px) - 2px);
+}
+
+html.has-companion-theme .orbis-switch input:checked + .orbis-switch-track::after {
+    transform: translateX(20px);
+}
+
+html.has-companion-theme .view-hero h2 {
+    padding: 4px 14px;
+    border-radius: var(--scene-radius, 12px);
+    background: var(--card-bg);
+    border: 2.5px solid var(--scene-stroke);
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.28), 0 3px 0 var(--scene-lip);
+    text-shadow: none;
+}
+
+html.has-companion-theme .summary-date,
+html.has-companion-theme .calendar-header h3 {
+    padding: 5px 12px;
+    border-radius: var(--scene-radius, 12px);
+    background: var(--card-bg);
+    color: var(--text-primary);
+    border: 2.5px solid var(--scene-stroke);
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.28), 0 3px 0 var(--scene-lip);
+    text-shadow: none;
+}
+
+.appearance-worlds-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.appearance-columns {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.appearance-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+    min-width: 0;
+}
+
+@media (min-width: 720px) {
+    #appearance-modal .appearance-content {
+        width: min(650px, 94vw);
+        max-width: 650px;
+        max-height: 94dvh;
+        overflow: visible;
+        padding: 1.25rem 1.4rem;
+    }
+
+    #appearance-modal .appearance-columns {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 1.25rem;
+        align-items: start;
+    }
+
+    #appearance-modal .appearance-wallpaper-preview {
+        height: 82px;
+    }
+
+    #appearance-modal .appearance-palette-btn {
+        min-height: 54px;
+        padding: 6px 5px;
+    }
+}
+
+/* Compañero vóxel y escenario */
+.companion-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    pointer-events: none;
+    display: none;
+}
+
+.companion-stage.is-active {
+    display: block;
+}
+
+.companion-stage.is-feeding {
+    z-index: 75;
+}
+
+.companion-actor {
+    position: fixed;
+    left: 0;
+    top: 0;
+    pointer-events: auto;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    will-change: transform;
+    transition: opacity 0.2s ease;
+}
+
+.companion-actor.is-hidden-overlap {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.companion-actor:focus-visible {
+    outline: 3px solid var(--accent-blue);
+    outline-offset: 4px;
+    border-radius: 12px;
+}
+
+.companion-sprite {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    transform-origin: center center;
+}
+
+.companion-sprite canvas,
+.treat-bucket-art canvas,
+.fx-celeb-canvas,
+.companion-sprite svg,
+.treat-bucket-art svg,
+.treat-svg,
+.fx-celeb-companion svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+/* Proporciones más grandes para Pikachu y la canasta en el mundo Pokémon */
+html[data-palette="pokemon"] .companion-sprite,
+html[data-palette="crew"] .companion-sprite {
+    transform: scale(1.28);
+    transform-origin: center bottom;
+}
+
+html[data-palette="pokemon"] .treat-bucket-art {
+    transform: scale(1.32);
+    transform-origin: center bottom;
+}
+
+html[data-palette="crew"] .treat-bucket-art {
+    transform: scale(1.62);
+    transform-origin: center bottom;
+}
+
+.companion-ground-shadow {
+    position: absolute;
+    left: 50%;
+    bottom: 6%;
+    width: 62%;
+    height: 12%;
+    border-radius: 50%;
+    background: rgba(24, 18, 12, 0.26);
+    transform: translateX(-50%) scaleX(0.96);
+    transition: transform 0.22s ease;
+    z-index: 1;
+    pointer-events: none;
+}
+
+[data-part="held-treat"][data-bite="1"] [data-bite-layer="0"] {
+    clip-path: inset(0 30% 0 0);
+}
+
+[data-part="held-treat"][data-bite="2"] [data-bite-layer="0"] {
+    clip-path: inset(0 58% 0 0);
+}
+
+.companion-bubble {
+    position: fixed;
+    max-width: min(230px, calc(100vw - 16px));
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: var(--card-bg);
+    color: var(--text-primary);
+    border: 2px solid var(--scene-stroke, var(--border-color));
+    box-shadow: 0 3px 0 var(--scene-lip, rgba(0, 0, 0, 0.2));
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.3;
+    pointer-events: none;
+    z-index: 76;
+    text-align: center;
+}
+
+.companion-bubble[hidden] {
+    display: none;
+}
+
+/* Cofre flotante de premios */
+.companion-treat-bucket {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    width: 84px;
+    height: 84px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: grab;
+    z-index: 45;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    transition: transform 0.15s ease;
+}
+
+.companion-treat-bucket.is-active {
+    display: flex;
+}
+
+.companion-treat-bucket:hover {
+    transform: translateY(-3px);
+}
+
+.companion-treat-bucket:active {
+    cursor: grabbing;
+    transform: scale(0.95);
+}
+
+.companion-treat-bucket.is-empty {
+    opacity: 0.72;
+    cursor: pointer;
+}
+
+.treat-bucket-art {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.treat-bucket-art svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.treat-bucket-count {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--scene-accent, var(--accent-blue));
+    color: var(--accent-on, #ffffff);
+    border: 2px solid var(--scene-stroke, #2b2119);
+    box-shadow: 0 2px 0 var(--scene-accent-lip, rgba(0, 0, 0, 0.25));
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.companion-drag-treat,
+.companion-dropped-treat {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 80;
+    pointer-events: none;
+    will-change: transform;
+}
+
+.companion-fx-dot {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    pointer-events: none;
+    z-index: 78;
+    animation: companionParticle 0.85s ease-out forwards;
+}
+
+.companion-fx-dot.is-heart {
+    background: #e84545;
+}
+
+.companion-fx-dot.is-crumb {
+    background: #f5efe4;
+    border: 1px solid #2b2119;
+}
+
+.companion-fx-dot.is-spark {
+    background: #ffd94a;
+}
+
+.companion-fx-dot.is-dust {
+    background: #d9d0c1;
+    border: 1px solid #665e53;
+}
+
+.companion-fx-dot.is-droplet {
+    background: #7ec8ff;
+    border: 1px solid #2b6ca3;
+}
+
+@keyframes companionParticle {
+    0% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate3d(var(--dx, 0px), var(--dy, -36px), 0) scale(0.45);
+    }
+}
+
+/* FX: confeti, XP flotante, banner y celebración a pantalla completa */
+.fx-confetti-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 160;
+    pointer-events: none;
+}
+
+.fx-xp-float {
+    position: fixed;
+    z-index: 155;
+    transform: translate(-50%, 0);
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--scene-accent, #4fa643);
+    color: var(--accent-on, #ffffff);
+    border: 2px solid var(--scene-stroke, #2b2119);
+    font-size: 0.82rem;
+    font-weight: 700;
+    pointer-events: none;
+    animation: xpFloatUp 1.15s ease-out forwards;
+}
+
+@keyframes xpFloatUp {
+    0% { opacity: 1; transform: translate(-50%, 0) scale(0.9); }
+    20% { opacity: 1; transform: translate(-50%, -14px) scale(1.06); }
+    100% { opacity: 0; transform: translate(-50%, -56px) scale(0.95); }
+}
+
+.fx-praise-banner {
+    position: fixed;
+    top: calc(14px + env(safe-area-inset-top, 0px));
+    left: 50%;
+    transform: translate(-50%, -18px);
+    opacity: 0;
+    z-index: 140;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: var(--card-bg);
+    color: var(--text-primary);
+    border: 2px solid var(--scene-stroke, var(--border-color));
+    box-shadow: 0 3px 0 var(--scene-lip, rgba(0, 0, 0, 0.2));
+    font-size: 0.88rem;
+    font-weight: 700;
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.fx-praise-banner.is-visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.modal.fx-celebration-screen {
+    position: fixed;
+    inset: 0;
+    padding: 24px 16px;
+    background: var(--window-body-bg);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    z-index: 150;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fx-celeb-inner {
+    width: min(520px, 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+}
+
+.fx-celeb-stage {
+    position: relative;
+    width: 220px;
+    height: 185px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fx-sunburst-svg {
+    position: absolute;
+    inset: -24px;
+    width: calc(100% + 48px);
+    height: calc(100% + 48px);
+    fill: var(--accent-blue-soft);
+    animation: celebSpin 26s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes celebSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.fx-celeb-companion {
+    position: relative;
+    z-index: 2;
+    width: 196px;
+    height: 164px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+}
+
+.fx-celeb-companion svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.fx-celeb-companion.is-hopping {
+    animation: companionHop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes companionHop {
+    0% { transform: translateY(0) scale(1); }
+    40% { transform: translateY(-20px) scale(1.04); }
+    70% { transform: translateY(2px) scale(0.97); }
+    100% { transform: translateY(0) scale(1); }
+}
+
+.fx-celeb-title {
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    color: var(--text-primary);
+}
+
+.fx-celeb-subtitle {
+    color: var(--text-secondary);
+    font-size: 0.98rem;
+}
+
+.fx-celeb-rewards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.fx-celeb-xp-pill,
+.fx-celeb-treat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 14px;
+    background: var(--card-bg);
+    border: 2px solid var(--scene-stroke, var(--border-color));
+    box-shadow: 0 3px 0 var(--scene-lip, rgba(0, 0, 0, 0.16));
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.fx-celeb-xp-pill small {
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.fx-celeb-treat-icon svg {
+    display: block;
+}
+
+.fx-celeb-goal {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--card-bg);
+    border: 2px solid var(--scene-stroke, var(--border-color));
+    box-shadow: 0 3px 0 var(--scene-lip, rgba(0, 0, 0, 0.15));
+}
+
+.fx-celeb-goal-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-secondary);
+}
+
+.fx-celeb-goal-track {
+    width: 100%;
+    height: 12px;
+    border-radius: 999px;
+    background: var(--soft-surface);
+    overflow: hidden;
+}
+
+.fx-celeb-goal-fill {
+    height: 100%;
+    background: var(--accent-blue);
+    transition: width 0.5s ease;
+}
+
+.fx-celeb-stats {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.fx-celeb-stat {
+    padding: 10px 8px;
+    border-radius: 12px;
+    background: var(--card-bg);
+    border: 2px solid var(--scene-stroke, var(--border-color));
+    box-shadow: 0 3px 0 var(--scene-lip, rgba(0, 0, 0, 0.14));
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    opacity: 0;
+    animation: celebStatIn 0.35s ease forwards;
+    animation-delay: var(--delay, 0ms);
+}
+
+.fx-celeb-stat-value {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.fx-celeb-stat-label {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+}
+
+@keyframes celebStatIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fx-celeb-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+/* Cascada móvil del compañero y cofre (después de reglas base) */
+@media (max-width: 767px) {
+    .companion-treat-bucket {
+        width: 68px;
+        height: 68px;
+        right: 10px;
+        bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .main-content {
+        --content-pad-bottom: 5.5rem;
+    }
+
+    .view-scroll {
+        padding-bottom: 5rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .companion-treat-bucket {
+        width: 58px;
+        height: 58px;
+        right: 10px;
+        bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .treat-bucket-count {
+        min-width: 20px;
+        height: 20px;
+        font-size: 0.7rem;
+    }
+
+    .bar-logo,
+    .bar-spacer,
+    .bar-clock {
+        display: none;
+    }
+
+    .bar-pill {
+        padding: 3px;
+        gap: 2px;
+    }
+
+    .bar-workspaces {
+        max-width: none;
+    }
+
+    .bar-icon-btn {
+        width: 32px;
+        height: 32px;
+    }
+}
+
+@media (max-width: 430px) {
+    .dock-item {
+        width: 29px;
+        height: 29px;
+    }
+
+    .dock-item.active {
+        width: 32px;
+        height: 29px;
+    }
+
+    .bar-icon-btn {
+        width: 29px;
+        height: 29px;
+        font-size: 0.95rem;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
+    }
+
+    .fx-sunburst-svg {
+        animation: none;
     }
 }
