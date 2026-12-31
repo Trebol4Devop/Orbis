@@ -4,6 +4,15 @@ Registro de cambios relevantes de **Orbis**. Sigue el formato [Keep a Changelog]
 
 ## [Unreleased]
 
+### Added
+- **Mundos interactivos**: 9 mundos (Pradera, Cerezo, Abismo, Santuario, Nube, Valle, Pokémon, Astro, Tripulación) con fondo ilustrado día/noche y compañero animado (`themes-registry.js`, `companion.js`, `companion-stage.js`, `voxel-renderer.js`, `companions-renderer.js`, `renderers/`, `fx.js`, `sfx.js`), integrados con Pomodoro y tareas.
+- Documentación en `docs/interactive-worlds.md`.
+
+### Changed
+- **Nube**: el compañero y todos sus objetos se dibujan en estilo acuarela + lápiz de color para combinar con el fondo (formas y animaciones intactas).
+- **Abismo**: compañero y objetos con estilo tinta + acuarela fría (contornos pizarra, grano de papel y bruma).
+- **Cerezo**: fondos día/noche rehechos con cerezos basados en *Prunus serrulata*, pétalos en el aire y sin parches ni bloques colgantes.
+
 ## [1.9.0] - 2026-12-29
 
 ### Added
